@@ -43,7 +43,76 @@ const SECTION_ICONS: Record<string, React.ElementType> = {
   reference: FolderGit2,
 };
 
-function InlineRenderer({ text, onNavigate }: { text: string; onNavigate?: (secId: string, pageId: string) => void }) {
+function parseDocTarget(href?: string): { secId: string; pageId: string; headingId?: string } | null {
+  if (!href) return null;
+  const isDoc =
+    href.startsWith('#/docs/') ||
+    href.startsWith('doc:') ||
+    href.startsWith('#') ||
+    href.startsWith('/docs#');
+
+  if (!isDoc) return null;
+
+  const [pathAndPage, headingId] = href
+    .replace(/^#\/docs\//, '')
+    .replace(/^doc:/, '')
+    .replace(/^#\/?/, '')
+    .replace(/^docs\//, '')
+    .replace(/^\/docs#\/?/, '')
+    .split('#');
+
+  const parts = pathAndPage.split('/').filter(Boolean);
+  if (parts.length === 0) return null;
+
+  if (parts.length >= 2) {
+    const secCandidate = parts[0];
+    const pageCandidate = parts[1];
+    const sectionMatch = sections.find((s) => s.id === secCandidate);
+    if (sectionMatch) {
+      const pageMatch = sectionMatch.pages.find((p) => p.id === pageCandidate);
+      return {
+        secId: secCandidate,
+        pageId: pageMatch ? pageMatch.id : sectionMatch.pages[0]?.id || '',
+        headingId,
+      };
+    }
+  }
+
+  const targetId = parts[0];
+  const sectionMatch = sections.find((s) => s.id === targetId);
+  if (sectionMatch && sectionMatch.pages[0]) {
+    return {
+      secId: sectionMatch.id,
+      pageId: sectionMatch.pages[0].id,
+      headingId,
+    };
+  }
+
+  const flatMatch = flatPages.find((f) => f.page.id === targetId);
+  if (flatMatch) {
+    return {
+      secId: flatMatch.section.id,
+      pageId: flatMatch.page.id,
+      headingId,
+    };
+  }
+
+  return null;
+}
+
+function scrollToTop() {
+  if (typeof window === 'undefined') return;
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  if (document.documentElement) document.documentElement.scrollTop = 0;
+  if (document.body) document.body.scrollTop = 0;
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  });
+}
+
+function InlineRenderer({ text, onNavigate }: { text: string; onNavigate?: (secId: string, pageId: string, headingId?: string) => void }) {
   const segments = useMemo(() => parseInline(text), [text]);
 
   return (
@@ -64,18 +133,14 @@ function InlineRenderer({ text, onNavigate }: { text: string; onNavigate?: (secI
           );
         }
         if (seg.kind === 'link') {
-          const isDocLink = seg.href.startsWith('#/docs/') || seg.href.startsWith('doc:');
-          if (isDocLink) {
-            const cleanPath = seg.href.replace(/^#\/docs\//, '').replace(/^doc:/, '');
-            const parts = cleanPath.split('#')[0].split('/');
-            const secId = parts[0];
-            const pageId = parts[1];
+          const target = parseDocTarget(seg.href);
+          if (target) {
             return (
               <button
                 key={i}
                 type="button"
-                onClick={() => onNavigate && onNavigate(secId, pageId)}
-                className="font-medium text-pb-goblue underline decoration-pb-goblue/40 underline-offset-2 hover:decoration-pb-goblue cursor-pointer"
+                onClick={() => onNavigate && onNavigate(target.secId, target.pageId, target.headingId)}
+                className="font-medium text-pb-goblue underline decoration-pb-goblue/40 underline-offset-2 hover:decoration-pb-goblue cursor-pointer inline text-left"
               >
                 {seg.text}
               </button>
@@ -169,7 +234,7 @@ function TabsRenderer({ tabs }: { tabs: CodeSample[] }) {
   );
 }
 
-function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId: string, pageId: string) => void }) {
+function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId: string, pageId: string, headingId?: string) => void }) {
   switch (block.type) {
     case 'p':
       return (
@@ -260,20 +325,40 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
     case 'cards':
       return (
         <div className="my-5 grid gap-3 sm:grid-cols-2">
-          {block.items.map((card, i) => (
-            <a
-              key={i}
-              href={card.href.startsWith('#/docs/') ? card.href.replace('#/docs/', '#') : card.href}
-              className="pb-card p-4 transition"
-            >
-              <div className="font-semibold text-sm text-pb-text dark:text-white">
-                {card.title}
-              </div>
-              <p className="mt-1 text-xs text-pb-hint dark:text-pb-dark-muted leading-relaxed">
-                {card.text}
-              </p>
-            </a>
-          ))}
+          {block.items.map((card, i) => {
+            const target = parseDocTarget(card.href);
+            if (target) {
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => onNavigate(target.secId, target.pageId, target.headingId)}
+                  className="pb-card p-4 transition text-left cursor-pointer group hover:border-pb-goblue/50"
+                >
+                  <div className="font-semibold text-sm text-pb-text dark:text-white group-hover:text-pb-goblue transition-colors">
+                    {card.title}
+                  </div>
+                  <p className="mt-1 text-xs text-pb-hint dark:text-pb-dark-muted leading-relaxed">
+                    {card.text}
+                  </p>
+                </button>
+              );
+            }
+            return (
+              <a
+                key={i}
+                href={card.href}
+                className="pb-card p-4 transition text-left block"
+              >
+                <div className="font-semibold text-sm text-pb-text dark:text-white">
+                  {card.title}
+                </div>
+                <p className="mt-1 text-xs text-pb-hint dark:text-pb-dark-muted leading-relaxed">
+                  {card.text}
+                </p>
+              </a>
+            );
+          })}
         </div>
       );
     case 'diagram':
@@ -300,26 +385,22 @@ export function DocsViewer() {
 
   useEffect(() => {
     const syncFromHash = () => {
-      const rawHash = window.location.hash.replace(/^#\/?/, '');
-      if (!rawHash) return;
-      const clean = rawHash.replace(/^docs\//, '');
-      const [secCandidate, pageCandidate] = clean.split('/');
+      const rawHash = window.location.hash;
+      if (!rawHash || rawHash === '#') return;
 
-      const sectionMatch = sections.find((s) => s.id === secCandidate);
-      if (sectionMatch) {
-        setSelectedSectionId(secCandidate);
-        if (pageCandidate && sectionMatch.pages.some((p) => p.id === pageCandidate)) {
-          setSelectedPageId(pageCandidate);
-        } else if (sectionMatch.pages[0]) {
-          setSelectedPageId(sectionMatch.pages[0].id);
+      const target = parseDocTarget(rawHash);
+      if (target) {
+        setSelectedSectionId(target.secId);
+        setSelectedPageId(target.pageId);
+        if (target.headingId) {
+          setTimeout(() => {
+            const el = document.getElementById(target.headingId!);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+            else scrollToTop();
+          }, 60);
+        } else {
+          scrollToTop();
         }
-        return;
-      }
-
-      const flatMatch = flatPages.find((f) => f.page.id === secCandidate);
-      if (flatMatch) {
-        setSelectedSectionId(flatMatch.section.id);
-        setSelectedPageId(flatMatch.page.id);
       }
     };
 
@@ -327,6 +408,24 @@ export function DocsViewer() {
     window.addEventListener('hashchange', syncFromHash);
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
+
+  useEffect(() => {
+    const rawHash = typeof window !== 'undefined' ? window.location.hash : '';
+    const secondHash = rawHash.indexOf('#', 1);
+    if (secondHash !== -1) {
+      const headingId = rawHash.slice(secondHash + 1);
+      setTimeout(() => {
+        const el = document.getElementById(headingId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          scrollToTop();
+        }
+      }, 60);
+    } else {
+      scrollToTop();
+    }
+  }, [selectedSectionId, selectedPageId]);
 
   const activeFlat = useMemo(() => {
     return (
@@ -338,14 +437,26 @@ export function DocsViewer() {
   const prevFlat = flatPages[currentIndex - 1];
   const nextFlat = flatPages[currentIndex + 1];
 
-  const handleNavigate = (secId: string, pageId: string) => {
+  const handleNavigate = (secId: string, pageId: string, headingId?: string) => {
     setSelectedSectionId(secId);
     setSelectedPageId(pageId);
     setMobileMenuOpen(false);
     if (typeof window !== 'undefined') {
-      window.history.replaceState(null, '', `#${secId}/${pageId}`);
+      const hashStr = headingId ? `#${secId}/${pageId}#${headingId}` : `#${secId}/${pageId}`;
+      window.history.pushState(null, '', hashStr);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (headingId) {
+      setTimeout(() => {
+        const el = document.getElementById(headingId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          scrollToTop();
+        }
+      }, 60);
+    } else {
+      scrollToTop();
+    }
   };
 
   const filteredSections = useMemo(() => {
