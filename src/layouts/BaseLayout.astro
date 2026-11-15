@@ -87,85 +87,85 @@ const {
             type="button"
             id="mobile-nav-toggle"
             aria-label="Toggle navigation drawer"
-            class="md:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-pb-alt1 text-pb-hint hover:text-pb-text dark:border-white/10 dark:text-zinc-400 cursor-pointer"
+            class="md:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-pb-alt1 bg-white text-pb-text hover:bg-pb-base dark:border-white/10 dark:bg-[#11141c] dark:text-white cursor-pointer transition-colors shadow-2xs"
           >
-            <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            <svg class="h-4 w-4" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
         </div>
       </div>
+    </header>
 
-            <div id="mobile-sidebar-drawer" class="fixed inset-0 z-50 hidden">
-                <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity cursor-pointer"></div>
+    <div id="mobile-sidebar-drawer" class="fixed inset-0 z-[100] hidden">
+      <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity cursor-pointer"></div>
 
-                <div class="fixed inset-y-0 right-0 z-50 w-72 bg-white p-5 shadow-2xl dark:bg-[#11141c] dark:border-l dark:border-white/10 flex flex-col justify-between">
-          <div>
-                        <div class="flex items-center justify-between pb-4 border-b border-pb-alt1 dark:border-white/10">
-              <div class="flex items-center gap-2">
-                <img src="/images/gophers/burton.svg" alt="HydroGo" class="h-6 w-auto" />
-                <span class="font-bold text-sm text-pb-text dark:text-white">Hydro<span class="text-[#00add8]">Go</span></span>
-              </div>
-              <button
-                type="button"
-                id="mobile-sidebar-close"
-                class="rounded-lg p-1 text-pb-hint hover:text-pb-text dark:text-zinc-400 dark:hover:text-white cursor-pointer"
-                aria-label="Close menu"
-              >
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+      <div class="fixed inset-y-0 right-0 z-[101] w-72 max-w-[85vw] bg-white p-5 shadow-2xl dark:bg-[#11141c] dark:border-l dark:border-white/10 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-pb-alt1 dark:border-white/10">
+            <div class="flex items-center gap-2">
+              <img src="/images/gophers/burton.svg" alt="HydroGo" class="h-6 w-auto" />
+              <span class="font-bold text-sm text-pb-text dark:text-white">Hydro<span class="text-[#00add8]">Go</span></span>
             </div>
-
-                        <nav class="mt-5 space-y-3 text-sm">
-              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-pb-hint dark:text-zinc-500">
-                Navigation
-              </div>
-              <a href="/docs" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
-                Documentation (Full Guide)
-              </a>
-              <a href="/#manifesto" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
-                Why HydroGo (Manifesto)
-              </a>
-              <a href="/#features" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
-                Core Engine Features
-              </a>
-              <a href="/#open-core" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
-                Open Core & Enterprise
-              </a>
-
-              <div class="pt-3 border-t border-pb-alt1 dark:border-white/10 text-[10px] font-mono font-semibold uppercase tracking-wider text-pb-hint dark:text-zinc-500">
-                Resources
-              </div>
-              <a href="/llms.txt" class="block font-mono text-xs text-[#00add8] hover:underline">
-                llms.txt Index
-              </a>
-              <a href="/llms-full.txt" class="block font-mono text-xs text-[#00add8] hover:underline">
-                llms-full.txt
-              </a>
-              <a
-                href="https://github.com/hydrohq/hydrogo"
-                target="_blank"
-                rel="noreferrer"
-                class="block font-medium text-xs text-pb-hint hover:text-pb-text dark:text-zinc-400 dark:hover:text-white"
-              >
-                GitHub Repository ↗
-              </a>
-            </nav>
+            <button
+              type="button"
+              id="mobile-sidebar-close"
+              class="rounded-lg p-1 text-pb-hint hover:text-pb-text dark:text-zinc-400 dark:hover:text-white cursor-pointer"
+              aria-label="Close menu"
+            >
+              <svg class="h-5 w-5" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
 
-                    <div class="pt-4 border-t border-pb-alt1 dark:border-white/10 space-y-2">
-            <a href="/docs" class="block w-full text-center pb-btn pb-btn-primary text-xs py-2 font-semibold">
-              Get Started →
-            </a>
-            <div class="text-center font-mono text-[10px] text-pb-hint dark:text-zinc-500">
-              v1.24 • Single Static Binary
+          <nav class="mt-5 space-y-3 text-sm">
+            <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-pb-hint dark:text-zinc-500">
+              Navigation
             </div>
+            <a href="/docs" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
+              Documentation (Full Guide)
+            </a>
+            <a href="/#manifesto" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
+              Why HydroGo (Manifesto)
+            </a>
+            <a href="/#features" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
+              Core Engine Features
+            </a>
+            <a href="/#open-core" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
+              Open Core & Enterprise
+            </a>
+
+            <div class="pt-3 border-t border-pb-alt1 dark:border-white/10 text-[10px] font-mono font-semibold uppercase tracking-wider text-pb-hint dark:text-zinc-500">
+              Resources
+            </div>
+            <a href="/llms.txt" class="block font-mono text-xs text-[#00add8] hover:underline">
+              llms.txt Index
+            </a>
+            <a href="/llms-full.txt" class="block font-mono text-xs text-[#00add8] hover:underline">
+              llms-full.txt
+            </a>
+            <a
+              href="https://github.com/hydrohq/hydrogo"
+              target="_blank"
+              rel="noreferrer"
+              class="block font-medium text-xs text-pb-hint hover:text-pb-text dark:text-zinc-400 dark:hover:text-white"
+            >
+              GitHub Repository ↗
+            </a>
+          </nav>
+        </div>
+
+        <div class="pt-4 border-t border-pb-alt1 dark:border-white/10 space-y-2">
+          <a href="/docs" class="block w-full text-center pb-btn pb-btn-primary text-xs py-2 font-semibold">
+            Get Started →
+          </a>
+          <div class="text-center font-mono text-[10px] text-pb-hint dark:text-zinc-500">
+            v1.24 • Single Static Binary
           </div>
         </div>
       </div>
-    </header>
+    </div>
 
     <script is:inline>
       (function () {
@@ -175,16 +175,26 @@ const {
         const closeBtn = document.getElementById('mobile-sidebar-close');
 
         function openDrawer() {
-          if (drawer) drawer.classList.remove('hidden');
+          if (drawer) {
+            drawer.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+          }
         }
 
         function closeDrawer() {
-          if (drawer) drawer.classList.add('hidden');
+          if (drawer) {
+            drawer.classList.add('hidden');
+            document.body.style.overflow = '';
+          }
         }
 
         if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
         if (backdrop) backdrop.addEventListener('click', closeDrawer);
         if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeDrawer();
+        });
 
         if (drawer) {
           drawer.querySelectorAll('nav a').forEach(function (link) {
