@@ -174,7 +174,7 @@ HydroGo is an enterprise-grade, single-binary headless CMS, commerce backend, an
 - **Repository:** https://github.com/hydrohq/hydrogo
 - **License:** PolyForm Shield 1.0.0
 - **Admin Panel:** Embedded Svelte 5 single-page application served directly from the Go binary.
-- **Performance:** 42,000+ requests/sec with 1.2ms average latency.
+- **Performance:** High concurrency compiled Go runtime with sub-millisecond local latency.
 - **Autonomous AI Layer:** Built-in Model Context Protocol (MCP) server for Claude, Cursor, and AI agent integration.
 - **Stewardship:** Built and maintained by Arda Labs (https://ardalabs.dev).
 

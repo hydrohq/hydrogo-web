@@ -40,7 +40,7 @@ if err != nil {
     return err
 }
 
-// 40,000+ req/s with sub-millisecond query execution`,
+// Sub-millisecond query execution with zero deadlock risk`,
   },
   {
     id: 'mcp',
