@@ -24,15 +24,13 @@ const {
     <link rel="canonical" href="https://hydrogo.dev" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content={title} />
+        <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content="https://hydrogo.dev" />
     <meta property="og:site_name" content="HydroGo" />
     <meta property="og:type" content="website" />
 
-    <!-- Single Self-Hosted Font: Inter Variable -->
-    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class="bg-pb-bg text-pb-text min-h-screen flex flex-col selection:bg-pb-goblue/20 selection:text-pb-goblue dark:bg-pb-dark-bg dark:text-pb-dark-text overflow-x-hidden w-full max-w-full">
     {/* Navigation Bar (PocketBase Style) */}
@@ -73,13 +71,11 @@ const {
             <span>Get Started</span>
           </a>
 
-          <!-- Mobile Direct Docs Button -->
-          <a href="/docs" class="sm:hidden pb-btn pb-btn-primary text-xs px-2.5 py-1 font-semibold">
+                    <a href="/docs" class="sm:hidden pb-btn pb-btn-primary text-xs px-2.5 py-1 font-semibold">
             <span>Docs</span>
           </a>
 
-          <!-- Mobile Sidebar Toggle -->
-          <button
+                    <button
             type="button"
             id="mobile-nav-toggle"
             aria-label="Toggle navigation drawer"
@@ -92,16 +88,12 @@ const {
         </div>
       </div>
 
-      <!-- Mobile Slide-over Sidebar Drawer -->
-      <div id="mobile-sidebar-drawer" class="fixed inset-0 z-50 hidden">
-        <!-- Backdrop -->
-        <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity cursor-pointer"></div>
+            <div id="mobile-sidebar-drawer" class="fixed inset-0 z-50 hidden">
+                <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity cursor-pointer"></div>
 
-        <!-- Drawer Content -->
-        <div class="fixed inset-y-0 right-0 z-50 w-72 bg-white p-5 shadow-2xl dark:bg-[#11141c] dark:border-l dark:border-white/10 flex flex-col justify-between">
+                <div class="fixed inset-y-0 right-0 z-50 w-72 bg-white p-5 shadow-2xl dark:bg-[#11141c] dark:border-l dark:border-white/10 flex flex-col justify-between">
           <div>
-            <!-- Drawer Header -->
-            <div class="flex items-center justify-between pb-4 border-b border-pb-alt1 dark:border-white/10">
+                        <div class="flex items-center justify-between pb-4 border-b border-pb-alt1 dark:border-white/10">
               <div class="flex items-center gap-2">
                 <img src="/images/gophers/burton.svg" alt="HydroGo" class="h-6 w-auto" />
                 <span class="font-bold text-sm text-pb-text dark:text-white">Hydro<span class="text-[#00add8]">Go</span></span>
@@ -118,8 +110,7 @@ const {
               </button>
             </div>
 
-            <!-- Drawer Links -->
-            <nav class="mt-5 space-y-3 text-sm">
+                        <nav class="mt-5 space-y-3 text-sm">
               <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-pb-hint dark:text-zinc-500">
                 Navigation
               </div>
@@ -156,8 +147,7 @@ const {
             </nav>
           </div>
 
-          <!-- Drawer Footer -->
-          <div class="pt-4 border-t border-pb-alt1 dark:border-white/10 space-y-2">
+                    <div class="pt-4 border-t border-pb-alt1 dark:border-white/10 space-y-2">
             <a href="/docs" class="block w-full text-center pb-btn pb-btn-primary text-xs py-2 font-semibold">
               Get Started →
             </a>
@@ -196,17 +186,14 @@ const {
       })();
     </script>
 
-    <!-- Main Content Slot -->
-    <main class="flex-1">
+        <main class="flex-1">
       <slot />
     </main>
 
-    <!-- Footer (PocketBase style with ArdaLabs Backlink & Gopher credits) -->
-    <footer class="border-t border-pb-alt1 bg-pb-base py-12 text-sm text-pb-hint dark:border-pb-dark-border dark:bg-pb-dark-bg">
+        <footer class="border-t border-pb-alt1 bg-pb-base py-12 text-sm text-pb-hint dark:border-pb-dark-border dark:bg-pb-dark-bg">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
-          <!-- Col 1 -->
-          <div>
+                    <div>
             <div class="flex items-center gap-2">
               <img src="/images/gophers/burton.svg" alt="HydroGo" class="h-6 w-auto" />
               <span class="font-bold text-base text-pb-text dark:text-white">Hydro<span class="text-pb-goblue">Go</span></span>
@@ -228,8 +215,7 @@ const {
             </div>
           </div>
 
-          <!-- Col 2 -->
-          <div>
+                    <div>
             <h5 class="text-xs font-bold uppercase tracking-wider text-pb-text dark:text-white">Product & Core</h5>
             <ul class="mt-3 space-y-2 text-xs">
               <li><a href="/#manifesto" class="hover:text-pb-text dark:hover:text-white">Why HydroGo (Manifesto)</a></li>
@@ -240,8 +226,7 @@ const {
             </ul>
           </div>
 
-          <!-- Col 3 -->
-          <div>
+                    <div>
             <h5 class="text-xs font-bold uppercase tracking-wider text-pb-text dark:text-white">Community & Source</h5>
             <ul class="mt-3 space-y-2 text-xs">
               <li><a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="hover:text-pb-text dark:hover:text-white">GitHub Repository</a></li>
@@ -251,8 +236,7 @@ const {
             </ul>
           </div>
 
-          <!-- Col 4 -->
-          <div>
+                    <div>
             <h5 class="text-xs font-bold uppercase tracking-wider text-pb-text dark:text-white">Credits & Legal</h5>
             <p class="mt-3 text-xs leading-relaxed">
               Gopher illustrations based on original artwork by Renee French, created by
@@ -271,7 +255,6 @@ const {
       </div>
     </footer>
 
-    <!-- Privacy & Edge Infrastructure Banner -->
-    <PrivacyBanner />
+        <PrivacyBanner />
   </body>
 </html>

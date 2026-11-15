@@ -75,14 +75,11 @@ const frameworks = [
 ---
 
 <div class="relative w-full overflow-hidden py-4 select-none">
-  <!-- Edge Fade Gradients -->
-  <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 sm:w-36 bg-gradient-to-r from-pb-bg to-transparent dark:from-pb-dark-bg"></div>
+    <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 sm:w-36 bg-gradient-to-r from-pb-bg to-transparent dark:from-pb-dark-bg"></div>
   <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 sm:w-36 bg-gradient-to-l from-pb-bg to-transparent dark:from-pb-dark-bg"></div>
 
-  <!-- Continuous Scrolling Marquee Track -->
-  <div class="marquee-track flex gap-4 w-max hover:[animation-play-state:paused]">
-    <!-- Set 1 -->
-    <div class="flex items-center gap-4 shrink-0">
+    <div class="marquee-track flex gap-4 w-max hover:[animation-play-state:paused]">
+        <div class="flex items-center gap-4 shrink-0">
       {frameworks.map((f) => (
         <div class="group flex items-center gap-3 rounded-lg border border-pb-alt1 bg-white px-3.5 py-2 transition-colors hover:border-[#00add8] dark:border-white/10 dark:bg-[#11141c]">
           <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gray-50 border border-gray-100/80 dark:bg-zinc-800/60 dark:border-zinc-700/50">
@@ -102,8 +99,7 @@ const frameworks = [
       ))}
     </div>
 
-    <!-- Set 2 (Duplicate for Seamless Loop) -->
-    <div class="flex items-center gap-4 shrink-0" aria-hidden="true">
+        <div class="flex items-center gap-4 shrink-0" aria-hidden="true">
       {frameworks.map((f) => (
         <div class="group flex items-center gap-3 rounded-lg border border-pb-alt1 bg-white px-3.5 py-2 transition-colors hover:border-[#00add8] dark:border-white/10 dark:bg-[#11141c]">
           <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gray-50 border border-gray-100/80 dark:bg-zinc-800/60 dark:border-zinc-700/50">

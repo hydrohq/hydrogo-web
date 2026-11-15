@@ -4,17 +4,14 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
 ---
 
 <BaseLayout>
-  <!-- Hero Section: Clean, Confident Open-Source Showcase -->
-  <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden w-full max-w-full">
+    <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden w-full max-w-full">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 text-center">
-      <!-- Quiet Context Eyebrow -->
-      <div class="inline-flex items-center gap-2 rounded-md border border-pb-alt1 bg-pb-base px-3 py-1 text-xs font-mono text-pb-hint dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 mb-6">
+            <div class="inline-flex items-center gap-2 rounded-md border border-pb-alt1 bg-pb-base px-3 py-1 text-xs font-mono text-pb-hint dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 mb-6">
         <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
         <span>Go 1.24 • Single Static Binary • Multi-Dialect</span>
       </div>
 
-      <!-- Main Headline (Crisp, sentence case, strong presence) -->
-      <h1 class="font-bold text-3xl sm:text-5xl lg:text-6xl text-pb-text dark:text-white tracking-tight leading-[1.12] max-w-4xl mx-auto">
+            <h1 class="font-bold text-3xl sm:text-5xl lg:text-6xl text-pb-text dark:text-white tracking-tight leading-[1.12] max-w-4xl mx-auto">
         Open source Go backend in 1 binary
       </h1>
 
@@ -22,8 +19,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
         Embedded multi-database engine (SQLite, PostgreSQL, MySQL), declarative YAML schemas, built-in Svelte 5 admin dashboard, and native AI agent tooling compiled into a single lightweight Go executable.
       </p>
 
-      <!-- Action Row: Quickstart Terminal + Buttons -->
-      <div class="mt-8 flex flex-wrap justify-center items-center gap-3">
+            <div class="mt-8 flex flex-wrap justify-center items-center gap-3">
         <div class="inline-flex max-w-[calc(100vw-2.5rem)] sm:max-w-none items-center gap-2 rounded-lg border border-pb-alt1 bg-pb-base px-3 py-2 font-mono text-xs text-pb-text dark:border-white/10 dark:bg-[#11141c] dark:text-zinc-300">
           <span class="text-[#00add8] font-bold select-none">$</span>
           <code class="truncate max-w-[210px] sm:max-w-none">curl -fsSL https://hydrogo.dev/install.sh | bash</code>
@@ -48,8 +44,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
         </a>
       </div>
 
-      <!-- Telemetry Specs Bar (Tabular figures, quiet) -->
-      <div class="mt-8 flex flex-wrap justify-center items-center gap-x-6 gap-y-2 font-mono text-xs text-pb-hint dark:text-zinc-400">
+            <div class="mt-8 flex flex-wrap justify-center items-center gap-x-6 gap-y-2 font-mono text-xs text-pb-hint dark:text-zinc-400">
         <span class="flex items-center gap-1.5">
           <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
           <strong class="font-bold text-pb-text dark:text-white tabular-nums">&lt;20 MB</strong> Idle RAM
@@ -68,17 +63,13 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
         </span>
       </div>
 
-      <!-- Hero Product Showcase: Real Svelte 5 Admin Window -->
-      <div class="relative max-w-5xl mx-auto mt-12 text-left">
-        <!-- Burton the Gopher Mascot (Resting cleanly on top ledge, shifted slightly right on desktop) -->
-        <div class="absolute -top-10 sm:-top-14 md:-top-16 right-3 sm:right-6 md:right-5 lg:right-6 z-20 w-12 sm:w-16 md:w-20 pointer-events-none drop-shadow-sm transition-transform hover:-translate-y-1">
+            <div class="relative max-w-5xl mx-auto mt-12 text-left">
+                <div class="absolute -top-10 sm:-top-14 md:-top-16 right-3 sm:right-6 md:right-5 lg:right-6 z-20 w-12 sm:w-16 md:w-20 pointer-events-none drop-shadow-sm transition-transform hover:-translate-y-1">
           <img src="/images/gophers/burton.svg" alt="HydroGo Gopher mascot" class="w-full h-auto block" />
         </div>
 
-        <!-- Window Container (Quiet Chrome, Hairline Border) -->
-        <div class="relative z-10 rounded-xl sm:rounded-2xl border border-pb-alt1 bg-white shadow-2xl overflow-hidden dark:border-white/10 dark:bg-[#11141c] w-full">
-          <!-- Window Header Bar -->
-          <div class="flex items-center justify-between border-b border-pb-alt1 bg-pb-base px-3.5 sm:px-4 py-2.5 sm:py-3 dark:border-white/10 dark:bg-[#161a22]">
+                <div class="relative z-10 rounded-xl sm:rounded-2xl border border-pb-alt1 bg-white shadow-2xl overflow-hidden dark:border-white/10 dark:bg-[#11141c] w-full">
+                    <div class="flex items-center justify-between border-b border-pb-alt1 bg-pb-base px-3.5 sm:px-4 py-2.5 sm:py-3 dark:border-white/10 dark:bg-[#161a22]">
             <div class="flex items-center gap-2">
               <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-red-400/80" />
               <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-400/80" />
@@ -94,8 +85,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
             </div>
           </div>
 
-          <!-- Real Panel Screenshot (Authentic, Sanitize, Crisp) -->
-          <div class="relative w-full overflow-hidden bg-[#0d1017]">
+                    <div class="relative w-full overflow-hidden bg-[#0d1017]">
             <img
               src="/images/hydro-admin-real.png"
               alt="HydroGo Embedded Svelte 5 Admin Panel Interface"
@@ -108,8 +98,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
     </div>
   </section>
 
-  <!-- Section 2: Architectural Contrast (The Bloat Tax vs. The HydroGo Model) -->
-  <section id="manifesto" class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14]">
+    <section id="manifesto" class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14]">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-3xl mb-12 text-left">
         <div class="font-mono text-xs font-semibold text-[#00add8] mb-2 uppercase tracking-wider">
@@ -123,10 +112,8 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
         </p>
       </div>
 
-      <!-- Side-by-Side Comparison Matrix -->
-      <div class="grid md:grid-cols-2 gap-6 items-stretch">
-        <!-- Side A: The Status Quo -->
-        <div class="rounded-xl border border-pb-alt1 bg-white p-6 dark:border-white/10 dark:bg-[#11141c]">
+            <div class="grid md:grid-cols-2 gap-6 items-stretch">
+                <div class="rounded-xl border border-pb-alt1 bg-white p-6 dark:border-white/10 dark:bg-[#11141c]">
           <div class="flex items-center justify-between pb-4 border-b border-pb-alt1 dark:border-white/10">
             <span class="text-xs font-mono font-semibold uppercase text-rose-600 dark:text-rose-400">
               The Status Quo
@@ -162,8 +149,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           </ul>
         </div>
 
-        <!-- Side B: The HydroGo Architecture -->
-        <div class="rounded-xl border border-[#00add8]/40 bg-white p-6 dark:border-[#00add8]/30 dark:bg-[#11141c] relative">
+                <div class="rounded-xl border border-[#00add8]/40 bg-white p-6 dark:border-[#00add8]/30 dark:bg-[#11141c] relative">
           <div class="flex items-center justify-between pb-4 border-b border-pb-alt1 dark:border-white/10">
             <span class="text-xs font-mono font-semibold uppercase text-[#00add8]">
               The HydroGo Model
@@ -202,8 +188,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
     </div>
   </section>
 
-  <!-- Section 3: Core Engine Capabilities -->
-  <section id="features" class="py-16 lg:py-20 border-t border-pb-alt1 bg-white dark:border-white/10 dark:bg-[#0d1017]">
+    <section id="features" class="py-16 lg:py-20 border-t border-pb-alt1 bg-white dark:border-white/10 dark:bg-[#0d1017]">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-3xl mb-12 text-left">
         <div class="font-mono text-xs font-semibold text-[#00add8] mb-2 uppercase tracking-wider">
@@ -217,10 +202,8 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
         </p>
       </div>
 
-      <!-- 3 Technical Pillars -->
-      <div class="grid md:grid-cols-3 gap-6">
-        <!-- Pillar 1: Multi-Dialect DAO -->
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
           <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">01 / STORAGE</div>
           <h3 class="font-bold text-base text-pb-text dark:text-white">Multi-Dialect Database DAO</h3>
           <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
@@ -231,8 +214,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           </div>
         </div>
 
-        <!-- Pillar 2: Declarative Schemas -->
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+                <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
           <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">02 / MODELING</div>
           <h3 class="font-bold text-base text-pb-text dark:text-white">Declarative YAML Schemas</h3>
           <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
@@ -243,8 +225,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           </div>
         </div>
 
-        <!-- Pillar 3: Native MCP -->
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+                <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
           <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">03 / AI TOOLING</div>
           <h3 class="font-bold text-base text-pb-text dark:text-white">Autonomous MCP Agent Layer</h3>
           <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
@@ -258,8 +239,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
     </div>
   </section>
 
-  <!-- Section 4: Open Core & Commercial Licensing -->
-  <section id="open-core" class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14]">
+    <section id="open-core" class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14]">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-3xl mb-12 text-left">
         <div class="font-mono text-xs font-semibold text-[#00add8] mb-2 uppercase tracking-wider">
@@ -273,10 +253,8 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
         </p>
       </div>
 
-      <!-- 2 Tiers -->
-      <div class="grid md:grid-cols-2 gap-6 items-stretch">
-        <!-- Community Core -->
-        <div class="rounded-xl border border-pb-alt1 bg-white p-6 dark:border-white/10 dark:bg-[#11141c] flex flex-col justify-between">
+            <div class="grid md:grid-cols-2 gap-6 items-stretch">
+                <div class="rounded-xl border border-pb-alt1 bg-white p-6 dark:border-white/10 dark:bg-[#11141c] flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between pb-3 border-b border-pb-alt1 dark:border-white/10">
               <span class="text-xs font-mono font-semibold uppercase text-pb-text dark:text-white">
@@ -321,8 +299,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           </div>
         </div>
 
-        <!-- Enterprise Modules & Cloud -->
-        <div class="rounded-xl border border-[#00add8]/40 bg-white p-6 dark:border-[#00add8]/30 dark:bg-[#11141c] flex flex-col justify-between">
+                <div class="rounded-xl border border-[#00add8]/40 bg-white p-6 dark:border-[#00add8]/30 dark:bg-[#11141c] flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between pb-3 border-b border-pb-alt1 dark:border-white/10">
               <span class="text-xs font-mono font-semibold uppercase text-[#00add8]">
@@ -369,8 +346,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
     </div>
   </section>
 
-  <!-- Section 5: Frontend Framework Integration Marquee -->
-  <section class="py-14 lg:py-16 border-t border-pb-alt1 text-center overflow-hidden dark:border-white/10">
+    <section class="py-14 lg:py-16 border-t border-pb-alt1 text-center overflow-hidden dark:border-white/10">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-pb-text dark:text-white">
         Works with your favorite frontend stack
@@ -380,14 +356,12 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
       </p>
     </div>
 
-    <!-- Infinite Marquee Loop -->
-    <div class="mt-8">
+        <div class="mt-8">
       <FrameworkMarquee />
     </div>
   </section>
 
-  <!-- Bottom CTA Section -->
-  <section class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14] text-center">
+    <section class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14] text-center">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h2 class="font-bold text-2xl sm:text-3xl text-pb-text dark:text-white tracking-tight">
         Build with HydroGo

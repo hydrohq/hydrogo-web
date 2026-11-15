@@ -4,6 +4,7 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   site: 'https://hydrogo.dev',
+  compressHTML: true,
   integrations: [
     tailwind({
       applyBaseStyles: false,
