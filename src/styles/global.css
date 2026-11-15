@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-Hosted Inter Variable Font (1 Single Font Family for the entire site) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-variable.woff2') format('woff2-variations');
+}
+
+@layer base {
+  :root {
+    --color-bg: #ffffff;
+    --color-base: #f6f7f9;
+    --color-text: #25272d;
+    --color-hint: #617079;
+    --color-border: #e8eaee;
+    --color-goblue: #00add8;
+    --color-mint: #00add8;
+  }
+
+  .dark {
+    --color-bg: #10141d;
+    --color-base: #181d2a;
+    --color-text: #f2f4f8;
+    --color-hint: #8c95a5;
+    --color-border: #252d40;
+    --color-goblue: #00add8;
+    --color-mint: #00add8;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* System Monospace (Zero webfont downloads for code) */
+.code-font, code, pre, kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+/* Craft Buttons (Quiet Chrome, Zero Glow, Top Highlight) */
+.pb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  cursor: pointer;
+}
+
+.pb-btn-primary {
+  background-color: #00add8;
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.pb-btn-primary:hover {
+  background-color: #0090b4;
+}
+
+.pb-btn-outline {
+  border: 1px solid #e8eaee;
+  background-color: #ffffff;
+  color: #25272d;
+}
+
+.pb-btn-outline:hover {
+  background-color: #f6f7f9;
+  border-color: #d1d6dc;
+  color: #111827;
+}
+
+.dark .pb-btn-outline {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #161b24;
+  color: #eef0f5;
+}
+
+.dark .pb-btn-outline:hover {
+  background-color: #1f2533;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Craft Card (Quiet Chrome, Hairline Borders, No Neon Glows) */
+.pb-card {
+  border: 1px solid #e8eaee;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dark .pb-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  background-color: #11141c;
+}
+
+.pb-card:hover {
+  border-color: #d1d6dc;
+}
+
+.dark .pb-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}

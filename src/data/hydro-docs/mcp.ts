@@ -1,0 +1,91 @@
+import { type DocSection, page, p, h2, h3, code, note, tip, table, ul, ol } from './types';
+
+export const mcp: DocSection = {
+  id: 'mcp',
+  title: 'AI & MCP Agent Guide',
+  pages: [
+    page(
+      'overview',
+      'AI Control Plane & MCP',
+      "How HydroGo's native Model Context Protocol (MCP) server enables AI coding agents to inspect, model, and mutate schemas at runtime.",
+      p("HydroGo includes a built-in **Model Context Protocol (MCP)** server. This allows AI development agents—such as Cursor, Claude Code, and Claude Desktop—to introspect active collections, generate schema definitions, and mutate records in real time without restarting the Go server."),
+      p("Every action executed through the MCP interface respects tenant isolation boundaries, runs validations against content schemas, and writes cryptographic audit trails."),
+      h2('Why Native MCP?'),
+      ul(
+        "**Zero Server Reboots:** AI agents add new content types or modify fields dynamically; HydroGo registers the routes and database migrations on the fly.",
+        "**Type-Safe Tool Contracts:** Agents communicate through structured JSON-RPC over stdio or HTTP/SSE, eliminating hallucinations and invalid SQL queries.",
+        "**Cryptographic Ledger:** Every mutation is cryptographically hashed with SHA-256 in `hydro_audit_logs`, providing a tamper-evident audit history of all agent modifications.",
+      ),
+      tip("You can inspect the complete MCP setup guide in the official repository at `docs/guides/mcp-agent-guide.md`."),
+    ),
+
+    page(
+      'setup',
+      'Connecting AI Agents',
+      "Step-by-step instructions to configure Cursor, Claude Desktop, and Claude Code with HydroGo MCP in under 30 seconds.",
+      h2('1. Generate MCP Config'),
+      p("Run the following command in your HydroGo project root:"),
+      code('bash', "hydro mcp config"),
+      p("This prints the formatted JSON configuration required by AI clients:"),
+      code('json', `{
+  "mcpServers": {
+    "hydrogo": {
+      "command": "/path/to/bin/hydro",
+      "args": ["mcp"]
+    }
+  }
+}`),
+      h2('2. Client Configuration'),
+      h3('Cursor'),
+      p("Add the configuration to `.cursor/mcp.json` in your project root or configure in **Cursor Settings > Features > MCP**:"),
+      ul(
+        "**Name:** `hydrogo`",
+        "**Type:** `command`",
+        "**Command:** `hydro mcp`",
+      ),
+      h3('Claude Desktop'),
+      p("Add the `hydrogo` server block to your `claude_desktop_config.json`:"),
+      ul(
+        "**macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`",
+        "**Windows:** `%APPDATA%\\Claude\\claude_desktop_config.json`",
+        "**Linux:** `~/.config/Claude/claude_desktop_config.json`",
+      ),
+      h3('Claude Code (CLI)'),
+      p("Connect HydroGo directly from the command line:"),
+      code('bash', "claude mcp add hydrogo -- hydro mcp"),
+    ),
+
+    page(
+      'tools-and-security',
+      'Available Tools & Audit',
+      "The 4 core tools exposed by HydroGo's MCP server and the SHA-256 cryptographic audit chain.",
+      h2('Core MCP Tools'),
+      table(
+        ['Tool Name', 'Alias', 'Description'],
+        ['`list_content_types`', '`schema_list`', 'Introspects all active collection schemas, field validations, and declarative access rules.'],
+        ['`define_content_type`', '`schema_apply`', 'Dynamically creates or updates a YAML collection schema at runtime without server restart.'],
+        ['`query_collection`', '`content_query`', 'Queries records in any collection with filtering, sorting, pagination, and full-text search.'],
+        ['`mutate_record`', '`content_mutate`', 'Creates, updates, or deletes records in dynamic collections with cryptographic audit logging.'],
+      ),
+      h2('Prompt Example: Dynamic Collection Scaffolding'),
+      p("Give this prompt to Cursor or Claude Code:"),
+      code('markdown', `Connect to HydroGo MCP. Create a new collection schema for 'vehicles' with fields:
+- brand (text, required)
+- model (text, required)
+- daily_rate (number, required)
+- available (boolean)
+
+Then insert 2 sample rental cars.`),
+      h2('What Happens Under the Hood'),
+      ol(
+        "The AI agent invokes `define_content_type` with the structured schema JSON.",
+        "HydroGo writes `content-types/vehicles.yaml`, runs an atomic zero-downtime database migration across SQLite, Postgres, or MySQL, and registers `/api/v1/content/vehicles`.",
+        "The agent calls `mutate_record` with `operation: \"create\"` to seed the initial rows.",
+        "The new collection and records appear instantly inside the Svelte 5 Admin Studio under `/admin/content/vehicles` with zero build step.",
+      ),
+      h2('Cryptographic Audit Trail'),
+      p("All agent mutations are recorded into the `hydro_audit_logs` ledger. Each log entry contains the actor identity, timestamp, JSON diff payload, and a SHA-256 hash chained to the previous entry, ensuring an unalterable history of AI actions."),
+      note("To inspect agent mutations via CLI: `hydro audit list --limit 20 --json`"),
+    ),
+  ],
+};

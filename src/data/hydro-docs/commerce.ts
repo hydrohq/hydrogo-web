@@ -1,0 +1,116 @@
+import { type DocSection, page, p, h2, code, note, tip, warn, table, ul } from './types';
+
+export const commerce: DocSection = {
+  id: 'commerce',
+  title: 'Commerce',
+  pages: [
+    page(
+      'overview',
+      'Commerce Overview',
+      "How HydroGo models catalogs, carts, checkout, inventory reservation, and payment providers in a single compiled Go binary.",
+      p("The `commerce` module adds a shopping cart, guest and member checkout, order lifecycle management, payment gateway integration, shipping provider adapters, and automated invoicing on top of a catalog defined as standard content types."),
+      p("Commerce is opt-in: activate it by adding `commerce` to the `modules:` list in `config.yaml`, or initialize a new project with `hydro new mysite --preset commerce`."),
+      h2('Catalog as Content Types'),
+      p("Unlike rigid legacy commerce platforms, products and variants in HydroGo are declarative YAML schemas in `content-types/commerce/`:"),
+      ul(
+        "`products.yaml`: Main product attributes (title, slug, description, base price, categories).",
+        "`variants.yaml`: Color, size, SKU, barcode, and per-variant pricing overrides.",
+        "`categories.yaml`: Product groupings, hierarchical trees, and featured banners.",
+        "`product_images.yaml`: Gallery photos with focal point cropping and WebP optimization.",
+      ),
+      p("Because the catalog uses standard content types, products automatically receive admin management screens under `/admin/commerce` and public cached read APIs under `/api/v1/content/products`."),
+      h2('Transactional SQL Core'),
+      p("While the catalog is modeled as content types, operational transactional data lives in dedicated SQL tables optimized for ACID concurrency:"),
+      table(
+        ['Component', 'Storage', 'Concurrency Guarantee'],
+        ['Catalog (Products, Categories)', 'YAML + Content Engine', 'Cached edge reads, instant zero-build publish'],
+        ['Cart & Line Items', 'SQL (`commerce_carts`, `items`)', 'Session or anonymous cart cookie with atomic updates'],
+        ['Inventory & Stock', 'SQL (`commerce_stock`)', 'Deterministic variant locking to eliminate 40P01 deadlocks'],
+        ['Orders & Payments', 'SQL (`commerce_orders`)', 'Atomic `ClaimCart` serialization with idempotent retry keys'],
+      ),
+      tip("HydroGo serializes concurrent multi-tab checkout attempts via atomic cart claims, preventing duplicate orders or inventory race conditions."),
+    ),
+
+    page(
+      'cart-and-checkout',
+      'Cart & Checkout API',
+      "REST endpoints for customer carts, server-side pricing verification, and atomic checkout submission.",
+      h2('Public Cart & Checkout Endpoints'),
+      table(
+        ['Method', 'Endpoint', 'Description'],
+        ['`GET`', '`/api/v1/commerce/cart`', "Retrieve the active shopper's cart (via member auth or cart session cookie)."],
+        ['`POST`', '`/api/v1/commerce/cart/items`', 'Add a SKU/variant to cart. Prices are always calculated server-side.'],
+        ['`DELETE`', '`/api/v1/commerce/cart/items/{id}`', 'Remove a line item from the cart.'],
+        ['`GET`', '`/api/v1/commerce/stock/{variantID}`', 'Check real-time available and reserved inventory for a variant.'],
+        ['`GET`', '`/api/v1/commerce/currencies`', 'List supported display currencies and configured exchange rates.'],
+        ['`GET`', '`/api/v1/commerce/checkout-config`', 'Retrieve active payment providers, shipping rules, and tax settings.'],
+        ['`POST`', '`/api/v1/commerce/checkout`', 'Place order from current cart. Supports `idempotency_key` header.'],
+        ['`GET`', '`/api/v1/commerce/orders/{id}`', 'Inspect placed order status, items, and tracking info (owner only).'],
+        ['`POST`', '`/api/v1/commerce/orders/{id}/payment`', 'Initiate payment session or retry payment for an existing unpaid order.'],
+      ),
+      h2('Server-Side Price Integrity'),
+      warn("The client never specifies prices. When calling `POST /api/v1/commerce/cart/items`, the frontend sends only `{variant_id, quantity}`. HydroGo inspects the database catalog, verifies active promotional rules, and calculates line totals server-side."),
+      h2('Idempotent Checkout Example'),
+      code('bash', `curl -X POST https://cms.example.com/api/v1/commerce/checkout \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: 8a7f92b4-5c1e-43a9-b36d-1092837465ab" \\
+  -d '{
+    "customer": {
+      "name": "Ahmet Yılmaz",
+      "email": "ahmet@example.com",
+      "phone": "+905551234567"
+    },
+    "shipping_address": {
+      "address_line1": "Büyükdere Cad. No: 122",
+      "city": "İstanbul",
+      "district": "Şişli",
+      "postal_code": "34394",
+      "country": "TR"
+    },
+    "payment_method": "paytr"
+  }'`),
+      h2('Admin Commerce API'),
+      p("Requires `admin.commerce.read` or `admin.commerce.write` permissions:"),
+      table(
+        ['Method', 'Endpoint', 'Purpose'],
+        ['`GET`', '`/api/v1/admin/commerce/orders`', 'Search, filter, and paginate through customer orders.'],
+        ['`GET`', '`/api/v1/admin/commerce/orders/{id}`', 'Detailed order breakdown with line items and audit log.'],
+        ['`GET`', '`/api/v1/admin/commerce/stock`', 'Overview of inventory levels across all catalog variants.'],
+        ['`POST`', '`/api/v1/admin/commerce/stock`', 'Adjust physical stock count or trigger inventory replenishment.'],
+        ['`POST`', '`/api/v1/admin/commerce/discount-codes`', 'Create percentage or fixed-amount promotional voucher codes.'],
+        ['`POST`', '`/api/v1/admin/commerce/orders/{id}/shipment`', 'Mark an order as dispatched and attach tracking details.'],
+      ),
+    ),
+
+    page(
+      'payments-and-integrations',
+      'Payments & Integrations',
+      "Pluggable enterprise gateways: Hosted 3DS checkout, bank wire transfers, multi-carrier shipping, and fiscal invoicing.",
+      h2('Payment Orchestration'),
+      p("HydroGo's payment module supports multi-provider checkout with automated webhook callbacks, idempotent transaction processing, and fractional currency rounding:"),
+      ul(
+        "**Hosted Card Gateways:** 3D Secure card processing, installment matrices, and server-to-server HMAC-verified callbacks at `/api/v1/commerce/payments/{provider}/callback`.",
+        "**Tokenized Recurring Billing:** Secure customer card tokenization and automated subscription renewals via `/api/v1/payments/{provider}/webhook`.",
+        "**Direct Bank Transfer (Wire / EFT):** Manual wire transfer with order reference matching. Operators confirm receipt in one click via `POST /api/v1/admin/commerce/orders/{id}/confirm-transfer`.",
+      ),
+      note("Basket totals are calculated in integer currency cents and assign any fractional penny remainder to the largest line item, ensuring third-party provider sums strictly match TotalCents without rounding discrepancies."),
+      h2('Multi-Carrier Shipping Connectors'),
+      p("The built-in logistics adapter connects to multi-carrier shipping APIs and parcel brokers:"),
+      ul(
+        "**Multi-carrier rate comparison:** Fetches real-time shipping quotes across connected couriers inside the admin order drawer.",
+        "**One-click barcode PDF:** Automatically generates shipping barcode labels and tracking IDs upon order fulfillment.",
+        "**Automated delivery webhooks:** Carrier webhook endpoints update order transit and delivery milestones in real time.",
+      ),
+      h2('Automated Fiscal & ERP Invoicing'),
+      p("The accounting integration issues electronic invoices and syncs ledgers as transactions settle:"),
+      ul(
+        "**Automated invoice drafts:** Pushes validated customer tax IDs, line items, and tax rates directly to connected ERP systems.",
+        "**Date & Ledger Standardization:** Invoices are pinned to the operational timezone so financial records remain audit-consistent.",
+      ),
+      h2('Commerce Reconcile CLI'),
+      p("HydroGo includes a built-in consistency engine to detect stale unpaid reservations or missed webhooks:"),
+      code('bash', `hydro commerce reconcile --hold 30m --stale-after 15m --limit 100 --json`),
+      p("The reconciliation sweep also runs automatically in the background every 5 minutes, logging warnings if an order status is out of sync with payment providers."),
+    ),
+  ],
+};

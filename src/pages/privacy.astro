@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — HydroGo"
+  description="Privacy policy and data governance practices for HydroGo open-core software and hydrogo.dev."
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-16 lg:py-24">
+    <!-- Header -->
+    <div class="border-b border-pb-alt1 pb-8 dark:border-pb-dark-border">
+      <a href="/" class="text-xs font-semibold text-[#00add8] hover:underline mb-4 inline-block">
+        ← Back to HydroGo Home
+      </a>
+      <h1 class="font-extrabold text-3xl sm:text-5xl text-pb-text dark:text-white tracking-tight">
+        Privacy Policy
+      </h1>
+      <p class="mt-3 text-sm text-pb-hint dark:text-pb-dark-muted font-mono">
+        Last updated: November 15, 2026 • Effective immediately
+      </p>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="mt-10 space-y-10 text-sm leading-relaxed text-pb-text dark:text-zinc-300">
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          1. Open-Source Zero Telemetry Commitment
+        </h2>
+        <p>
+          HydroGo is an open-core software engine built with transparency and data sovereignty in mind.
+        </p>
+        <div class="mt-3 p-4 rounded-xl border border-[#00add8]/30 bg-[#00add8]/5 text-xs text-pb-text dark:text-zinc-200">
+          <strong>Important for Self-Hosted Deployments:</strong> The HydroGo executable (binary), Docker images, and community source code do <strong>NOT</strong> contain analytics trackers, telemetry reporters, or phone-home beacons. Your database (SQLite, PostgreSQL), media files, customer records, and API traffic remain strictly on your own hardware or cloud infrastructure.
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          2. Scope of this Policy
+        </h2>
+        <p>
+          This Privacy Policy applies solely to information collected through the website <strong>https://hydrogo.dev</strong> (and related documentation sub-paths) operated by Arda Labs ("we", "us", or "our"). It governs how developer inquiries, documentation telemetry, and website logs are handled.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          3. Hosting Infrastructure & Cloudflare Edge Network
+        </h2>
+        <p>
+          <strong>We are not the physical host:</strong> Arda Labs does not operate its own data centers or physical web hosting servers for <code>hydrogo.dev</code>. The static documentation and portal are hosted, served, and globally routed by <strong>Cloudflare, Inc.</strong> (Cloudflare Pages).
+        </p>
+        <ul class="list-disc pl-5 space-y-2 mt-3">
+          <li>
+            <strong>Cloudflare Edge Telemetry:</strong> When you connect to <code>hydrogo.dev</code>, Cloudflare's edge servers automatically inspect and log incoming network packets. This transient technical connection data includes your IP address, browser user-agent, TLS cipher suite, request timestamp, and Cloudflare Ray ID. Cloudflare retains this data in accordance with their privacy policy strictly to defend against DDoS attacks, enforce edge security rules, and optimize routing.
+          </li>
+          <li>
+            <strong>Zero HydroGo Analytics:</strong> HydroGo does not run Google Analytics, PostHog, Mixpanel, or any user session tracking scripts on this site.
+          </li>
+          <li>
+            <strong>Voluntary Inquiries:</strong> If you reach out to us via email or GitHub, we retain your communication history solely to answer technical support or partnership questions.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          4. Cookies and Local Storage Policy
+        </h2>
+        <p>
+          We do not deploy marketing, advertising, or third-party tracking cookies. We utilize strictly necessary browser <code>localStorage</code> keys exclusively to store non-identifying client preferences:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 mt-2 font-mono text-xs text-pb-hint dark:text-zinc-400">
+          <li><code>hydrogo_privacy_ack</code>: Remembers that you acknowledged our hosting and privacy banner.</li>
+          <li><code>theme</code>: Remembers your dark/light color scheme choice.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          5. Legal Basis and Data Governance (GDPR / KVKK / CCPA)
+        </h2>
+        <p>
+          We process minimal technical logs based on our legitimate interest in securing our website and open-source infrastructure (GDPR Art. 6(1)(f)). For direct communications, data is processed based on your consent or pre-contractual requests.
+        </p>
+        <p class="mt-2">
+          You have the right to request access to, rectification of, or deletion of any personal data you have voluntarily provided to us.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          6. Enterprise Modules & Third-Party Gateways
+        </h2>
+        <p>
+          If you license production add-ons from <code>hydro-modules</code> (such as third-party payment gateways, multi-carrier shipping connectors, or automated ERP sync adapters), data processed during payment or logistics transactions is governed directly between your business, your customers, and the respective third-party provider or carrier. HydroGo core acts as an un-hosted software provider.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          7. Contact Information
+        </h2>
+        <p>
+          For privacy inquiries, data requests, or compliance questions regarding HydroGo or Arda Labs:
+        </p>
+        <div class="mt-3 p-4 rounded-xl border border-pb-alt1 bg-pb-base dark:border-pb-dark-border dark:bg-pb-dark-card font-mono text-xs">
+          Arda Labs Legal & Privacy Governance<br />
+          Email: <a href="mailto:info@ardalabs.dev" class="text-[#00add8] underline">info@ardalabs.dev</a><br />
+          Website: <a href="https://ardalabs.dev" class="text-[#00add8] underline">https://ardalabs.dev</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+// Privacy & Cloudflare Edge Infrastructure Banner
+---
+
+<aside
+  id="privacy-banner"
+  aria-label="Privacy and Edge Infrastructure Notice"
+  class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 rounded-xl border border-pb-alt1 bg-white/95 p-4 shadow-xl backdrop-blur-md dark:border-pb-dark-border dark:bg-[#151a26]/95 hidden transition-all duration-200"
+>
+  <div class="flex items-start gap-3">
+    <div class="mt-0.5 shrink-0 text-pb-goblue">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+      </svg>
+    </div>
+    <div class="flex-1 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold text-pb-text dark:text-white">Privacy & Infrastructure Notice</span>
+      </div>
+      <p class="text-xs leading-relaxed text-pb-hint dark:text-zinc-400">
+        HydroGo software and this website set zero tracking or advertising cookies. This site is hosted on <strong>Cloudflare Pages edge network</strong>, which processes edge telemetry (IP address, Ray ID) strictly for DDoS mitigation, edge caching, and DNS routing.
+      </p>
+      <div class="flex items-center gap-3 pt-1">
+        <button
+          type="button"
+          id="privacy-accept-btn"
+          class="inline-flex items-center justify-center rounded-lg bg-pb-goblue px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-pb-goblue-hover focus:outline-none focus:ring-2 focus:ring-pb-goblue/50 cursor-pointer"
+        >
+          Accept & Continue
+        </button>
+        <a
+          href="/privacy"
+          class="text-xs font-medium text-pb-hint hover:text-pb-text dark:text-zinc-400 dark:hover:text-white underline underline-offset-2 transition"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    try {
+      if (!localStorage.getItem('hydrogo_privacy_ack')) {
+        var banner = document.getElementById('privacy-banner');
+        if (banner) {
+          banner.classList.remove('hidden');
+        }
+      }
+    } catch (e) {}
+
+    var btn = document.getElementById('privacy-accept-btn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        try {
+          localStorage.setItem('hydrogo_privacy_ack', 'true');
+        } catch (e) {}
+        var banner = document.getElementById('privacy-banner');
+        if (banner) {
+          banner.classList.add('hidden');
+        }
+      });
+    }
+  })();
+</script>
