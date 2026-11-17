@@ -23,7 +23,7 @@ export const reference: DocSection = {
       h2('Start a project'),
       table(
         ['Command', 'What it does'],
-        ['`hydro new DIR [--preset minimal|blog|corporate|news|docs] [--admin-email EMAIL [--admin-password-stdin]]`', 'Create a new project folder: config, preset content types, SQLite database and, with `--admin-email`, the first admin. Refuses to overwrite an existing folder.'],
+        ['`hydro new DIR [--preset minimal|blog|corporate|news|tr-news|crm|erp-lite|docs|commerce|boutique|restaurant|saas] [--admin-email EMAIL [--admin-password-stdin]]`', 'Create a new project folder: config, preset content types, SQLite database and, with `--admin-email`, the first admin. Refuses to overwrite an existing folder.'],
         ['`hydro new --list-presets`', 'List presets.'],
         ['`hydro init [same options]`', 'Scaffold in the current directory.'],
       ),
