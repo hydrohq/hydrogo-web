@@ -10,7 +10,7 @@ export const frontends: DocSection = {
       "A typed, dependency-free fetch client for the public API. Works in browsers, Node 20+, Deno, Bun and edge runtimes.",
       p("`@hydrogo/client` wraps the public endpoints with TypeScript types, request timeouts, size-capped responses and a proper error class. You can also call the API with plain `fetch`; the client just removes boilerplate."),
       h2('Install'),
-      p("The client is not published to a public registry. Use the copy bundled with the SvelteKit starter (`hydro new --starter sveltekit` puts it at `frontend/src/lib/hydrogo.ts`), or install it from a HydroGo checkout:"),
+      p("The client is not published to a public registry. Install it from `packages/client` in a HydroGo checkout, or copy `packages/client/src/index.ts` (as the SvelteKit starter in `hydrohq/cloud` bundles at `src/lib/hydrogo.ts`):"),
       code('bash', "npm install ../path/to/hydrogo/packages/client"),
       h2('Create a client'),
       code('ts', `import { createHydroGoClient } from '@hydrogo/client';
@@ -80,9 +80,9 @@ const { data } = await res.json();`),
       'sveltekit-starter',
       'SvelteKit starter',
       "A small server-rendered site on the HydroGo API: the recommended shape for a real frontend.",
-      p("`examples/sveltekit-starter` in the repository is a minimal, intentionally unstyled SvelteKit app that renders on the server with `adapter-node`. Search engines and link-preview bots receive complete HTML, and a publish in the admin is live on the next request. It contains no build step for content."),
+      p("Frontend starters (`sveltekit-starter`, `commerce-starter`, `boutique-starter`, `crm-starter`, `hydropost-news-starter`) are maintained in the `hydrohq/cloud` repository (`examples/`), keeping `hydrohq/hydrogo` focused as a clean headless CMS core. `examples/sveltekit-starter` is a minimal, intentionally unstyled SvelteKit app that renders on the server with `adapter-node`: search engines and link-preview bots receive complete HTML, and a publish in the admin is live on the next request without any content build step."),
       h2('Run it'),
-      code('bash', `cd examples/sveltekit-starter
+      code('bash', `cd path/to/hydrohq-cloud/examples/sveltekit-starter
 cp .env.example .env     # point HYDRO_API_ORIGIN at your HydroGo
 npm install
 npm run dev              # http://localhost:5173
