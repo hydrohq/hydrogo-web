@@ -13,7 +13,6 @@ interface Scenario {
     validation: string;
     security: string;
     persistence: string;
-    totalMs: string;
   };
   product: {
     badge: string;
@@ -43,10 +42,9 @@ const SCENARIOS: Scenario[] = [
       },
     },
     trace: {
-      validation: 'Schema validated against Go struct (0.2ms)',
-      security: 'PostgreSQL RLS verified: role "agent_ea" (0.4ms)',
-      persistence: 'Atomic mutation committed to WAL (0.3ms)',
-      totalMs: '0.9ms',
+      validation: 'Schema validated against Go struct',
+      security: 'PostgreSQL RLS verified: role "agent_ea"',
+      persistence: 'Atomic mutation committed to WAL',
     },
     product: {
       badge: 'FLASH CAMPAIGN -20%',
@@ -74,10 +72,9 @@ const SCENARIOS: Scenario[] = [
       },
     },
     trace: {
-      validation: 'Dealer matrix rule validated (0.3ms)',
-      security: 'Enterprise authorization token confirmed (0.3ms)',
-      persistence: 'B2B price book re-indexed in memory (0.3ms)',
-      totalMs: '0.9ms',
+      validation: 'Dealer matrix rule validated',
+      security: 'Enterprise authorization token confirmed',
+      persistence: 'B2B price book re-indexed in memory',
     },
     product: {
       badge: 'B2B CORPORATE DEALER',
@@ -104,10 +101,9 @@ const SCENARIOS: Scenario[] = [
       },
     },
     trace: {
-      validation: 'ECB rate table fetched & cached (0.4ms)',
-      security: 'Fiscal audit logger triggered (0.3ms)',
-      persistence: 'Storefront currency stream broadcasted (0.4ms)',
-      totalMs: '1.1ms',
+      validation: 'ECB rate table fetched & cached',
+      security: 'Fiscal audit logger triggered',
+      persistence: 'Storefront currency stream broadcasted',
     },
     product: {
       badge: 'EUR MARKET (VAT INCL.)',
@@ -219,9 +215,6 @@ export function InteractiveAssistantDemo() {
                   <span className="text-[11px] font-bold text-zinc-200">MCP Tool Dispatch:</span>
                   <span className="text-[#00add8] font-bold">{scenario.toolCall.tool}</span>
                 </div>
-                <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                  ⚡ {scenario.trace.totalMs}
-                </span>
               </div>
 
               {/* Arguments JSON */}
