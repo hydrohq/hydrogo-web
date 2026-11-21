@@ -51,15 +51,15 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
         </span>
         <span class="flex items-center gap-1.5">
           <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
-          <strong class="font-bold text-pb-text dark:text-white">Instant</strong> Cold Boot
-        </span>
-        <span class="flex items-center gap-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
           <strong class="font-bold text-pb-text dark:text-white">Zero</strong> Runtime Bloat
         </span>
         <span class="flex items-center gap-1.5">
           <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
           <strong class="font-bold text-pb-text dark:text-white">Embedded</strong> SQLite WAL
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
+          <strong class="font-bold text-pb-text dark:text-white">One YAML file</strong> = Admin panel + API
         </span>
       </div>
 
@@ -87,8 +87,10 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
 
                     <div class="relative w-full overflow-hidden bg-[#0d1017]">
             <img
-              src="/images/hydro-admin-real.png"
+              src="/images/hydro-admin.webp"
               alt="HydroGo Embedded Svelte 5 Admin Panel Interface"
+              width="2000"
+              height="1069"
               class="w-full h-auto block"
               loading="eager"
             />
@@ -131,7 +133,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
             <li class="flex items-start gap-3">
               <span class="text-rose-500 shrink-0 font-bold">✕</span>
               <div>
-                <strong class="text-pb-text dark:text-zinc-200">Multi-gigabyte idle memory:</strong> Python, Ruby, and Node runtimes consume 800MB–2GB just idling, demanding large VPS clusters.
+                <strong class="text-pb-text dark:text-zinc-200">Heavy idle memory:</strong> Interpreted runtimes with heavy dependency trees often need large VPS instances just to idle.
               </div>
             </li>
             <li class="flex items-start gap-3">
@@ -216,12 +218,12 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
 
                 <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
           <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">02 / MODELING</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">Declarative YAML Schemas</h3>
+          <h3 class="font-bold text-base text-pb-text dark:text-white">One YAML file, a full admin panel</h3>
           <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
-            Model collections, field types, validations, and relations in clean YAML. HydroGo automatically derives database tables, Svelte admin form controls, and REST APIs.
+            Describe a content type in one YAML file. HydroGo derives the storage, validation, admin screens (list, search, filters, edit form, drafts, revisions) and a public REST API from it. No Go or Svelte code needed.
           </p>
           <div class="mt-4 pt-3 border-t border-pb-alt1 dark:border-white/10 font-mono text-[11px] text-pb-hint dark:text-zinc-500">
-            <span>YAML configs • Auto-migrated schema</span>
+            <span>1 YAML file • Admin screens • REST API</span>
           </div>
         </div>
 
