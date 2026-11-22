@@ -67,7 +67,7 @@ export const commerce: DocSection = {
       "postal_code": "34394",
       "country": "TR"
     },
-    "payment_method": "paytr"
+    "payment_method": "card"
   }'`),
       h2('Admin Commerce API'),
       p("Requires `admin.commerce.read` or `admin.commerce.write` permissions:"),
