@@ -36,11 +36,8 @@ const {
     {/* Navigation Bar (PocketBase Style) */}
     <header class="sticky top-0 z-50 border-b border-pb-alt1 bg-white/90 backdrop-blur-md dark:border-pb-dark-border dark:bg-pb-dark-bg/90">
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="/" class="flex items-center gap-2.5 group shrink-0">
-          <svg class="h-7 w-7 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="#0f172a" class="dark:fill-[#182235]" />
-            <path d="M8.5 7.5v13M19.5 7.5v13M8.5 14h11" stroke="#00add8" stroke-width="2.6" stroke-linecap="round" />
-          </svg>
+        <a href="/" class="flex items-center gap-2 group shrink-0">
+          <img src="/images/gophers/burton.svg" alt="HydroGo Gopher Mascot" class="h-8 sm:h-9 w-auto transition-transform group-hover:scale-105" />
           <div class="flex items-baseline gap-1.5">
             <span class="font-bold text-base sm:text-lg tracking-tight text-pb-text dark:text-white">Hydro<span class="text-pb-goblue font-extrabold">Go</span></span>
             <span class="hidden sm:inline-block rounded bg-pb-base border border-pb-alt1 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-pb-hint dark:border-pb-dark-border dark:bg-pb-dark-card dark:text-pb-dark-muted">v0.5.0</span>
@@ -48,7 +45,7 @@ const {
         </a>
 
         <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-pb-hint dark:text-pb-dark-muted">
-          <a href="/#quickstart-code" class="transition hover:text-pb-text dark:hover:text-white">Quick Start</a>
+          <a href="/docs/getting-started/quick-start" class="transition hover:text-pb-text dark:hover:text-white">Quick Start</a>
           <a href="/#features" class="transition hover:text-pb-text dark:hover:text-white">Features</a>
           <a href="/#open-core" class="transition hover:text-pb-text dark:hover:text-white">License</a>
           <a href="/docs" class="transition hover:text-pb-text dark:hover:text-white">Documentation</a>
@@ -107,10 +104,7 @@ const {
         <div>
           <div class="flex items-center justify-between pb-4 border-b border-pb-alt1 dark:border-white/10">
             <div class="flex items-center gap-2">
-              <svg class="h-6 w-6 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <rect width="28" height="28" rx="7" fill="#0f172a" class="dark:fill-[#182235]" />
-                <path d="M8.5 7.5v13M19.5 7.5v13M8.5 14h11" stroke="#00add8" stroke-width="2.6" stroke-linecap="round" />
-              </svg>
+              <img src="/images/gophers/burton.svg" alt="HydroGo" class="h-6 w-auto" />
               <span class="font-bold text-sm text-pb-text dark:text-white">Hydro<span class="text-[#00add8]">Go</span></span>
             </div>
             <button
@@ -132,7 +126,7 @@ const {
             <a href="/docs" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
               Documentation (Full Guide)
             </a>
-            <a href="/#quickstart-code" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
+            <a href="/docs/getting-started/quick-start" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">
               Quick Start
             </a>
             <a href="/#features" class="block font-medium text-pb-text hover:text-[#00add8] dark:text-zinc-200">

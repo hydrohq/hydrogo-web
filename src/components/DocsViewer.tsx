@@ -22,11 +22,22 @@ import {
   Sparkles,
   ArrowLeft,
 } from 'lucide-react';
-import { sections, flatPages } from '../data/hydro-docs';
-import type { Block, CodeSample } from '../data/hydro-docs/types';
+import type { Block, CodeSample, DocPage } from '../data/hydro-docs/types';
 import { parseInline } from '../data/hydro-docs/inline';
 import { highlightCode } from '../lib/highlight';
 import 'prismjs/themes/prism-tomorrow.css';
+
+export interface NavSection {
+  id: string;
+  title: string;
+  pages: Array<{ id: string; title: string }>;
+}
+
+export interface PageNeighbour {
+  sectionId: string;
+  pageId: string;
+  title: string;
+}
 
 const SECTION_ICONS: Record<string, React.ElementType> = {
   introduction: BookOpen,
@@ -45,7 +56,10 @@ const SECTION_ICONS: Record<string, React.ElementType> = {
   reference: FolderGit2,
 };
 
-function parseDocTarget(href?: string): { secId: string; pageId: string; headingId?: string } | null {
+function parseDocTarget(
+  href: string | undefined,
+  navSections: NavSection[]
+): { secId: string; pageId: string; headingId?: string } | null {
   if (!href) return null;
   const isDoc =
     href.startsWith('#/docs/') ||
@@ -69,7 +83,7 @@ function parseDocTarget(href?: string): { secId: string; pageId: string; heading
   if (parts.length >= 2) {
     const secCandidate = parts[0];
     const pageCandidate = parts[1];
-    const sectionMatch = sections.find((s) => s.id === secCandidate);
+    const sectionMatch = navSections.find((s) => s.id === secCandidate);
     if (sectionMatch) {
       const pageMatch = sectionMatch.pages.find((p) => p.id === pageCandidate);
       return {
@@ -81,7 +95,7 @@ function parseDocTarget(href?: string): { secId: string; pageId: string; heading
   }
 
   const targetId = parts[0];
-  const sectionMatch = sections.find((s) => s.id === targetId);
+  const sectionMatch = navSections.find((s) => s.id === targetId);
   if (sectionMatch && sectionMatch.pages[0]) {
     return {
       secId: sectionMatch.id,
@@ -90,16 +104,22 @@ function parseDocTarget(href?: string): { secId: string; pageId: string; heading
     };
   }
 
-  const flatMatch = flatPages.find((f) => f.page.id === targetId);
-  if (flatMatch) {
-    return {
-      secId: flatMatch.section.id,
-      pageId: flatMatch.page.id,
-      headingId,
-    };
+  for (const sec of navSections) {
+    const pageMatch = sec.pages.find((p) => p.id === targetId);
+    if (pageMatch) {
+      return {
+        secId: sec.id,
+        pageId: pageMatch.id,
+        headingId,
+      };
+    }
   }
 
   return null;
+}
+
+function docHref(secId: string, pageId: string, headingId?: string): string {
+  return headingId ? `/docs/${secId}/${pageId}#${headingId}` : `/docs/${secId}/${pageId}`;
 }
 
 function scrollToTop() {
@@ -114,7 +134,7 @@ function scrollToTop() {
   });
 }
 
-function InlineRenderer({ text, onNavigate }: { text: string; onNavigate?: (secId: string, pageId: string, headingId?: string) => void }) {
+function InlineRenderer({ text, navSections }: { text: string; navSections: NavSection[] }) {
   const segments = useMemo(() => parseInline(text), [text]);
 
   return (
@@ -135,17 +155,16 @@ function InlineRenderer({ text, onNavigate }: { text: string; onNavigate?: (secI
           );
         }
         if (seg.kind === 'link') {
-          const target = parseDocTarget(seg.href);
+          const target = parseDocTarget(seg.href, navSections);
           if (target) {
             return (
-              <button
+              <a
                 key={i}
-                type="button"
-                onClick={() => onNavigate && onNavigate(target.secId, target.pageId, target.headingId)}
-                className="font-medium text-pb-goblue underline decoration-pb-goblue/40 underline-offset-2 hover:decoration-pb-goblue cursor-pointer inline text-left"
+                href={docHref(target.secId, target.pageId, target.headingId)}
+                className="font-medium text-pb-goblue underline decoration-pb-goblue/40 underline-offset-2 hover:decoration-pb-goblue"
               >
                 {seg.text}
-              </button>
+              </a>
             );
           }
           return (
@@ -245,24 +264,24 @@ function TabsRenderer({ tabs }: { tabs: CodeSample[] }) {
   );
 }
 
-function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId: string, pageId: string, headingId?: string) => void }) {
+function BlockRenderer({ block, navSections }: { block: Block; navSections: NavSection[] }) {
   switch (block.type) {
     case 'p':
       return (
         <p className="my-3 text-sm leading-relaxed text-pb-text dark:text-zinc-300">
-          <InlineRenderer text={block.text} onNavigate={onNavigate} />
+          <InlineRenderer text={block.text} navSections={navSections} />
         </p>
       );
     case 'h2':
       return (
         <h2 id={block.id} className="mt-8 mb-3 scroll-mt-24 text-xl font-bold tracking-tight text-pb-text dark:text-white">
-          <InlineRenderer text={block.text} onNavigate={onNavigate} />
+          <InlineRenderer text={block.text} navSections={navSections} />
         </h2>
       );
     case 'h3':
       return (
         <h3 id={block.id} className="mt-6 mb-2 scroll-mt-24 text-base font-semibold text-pb-text dark:text-zinc-100">
-          <InlineRenderer text={block.text} onNavigate={onNavigate} />
+          <InlineRenderer text={block.text} navSections={navSections} />
         </h3>
       );
     case 'code':
@@ -280,7 +299,7 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
         <div className={`my-4 rounded-xl border p-4 text-xs sm:text-sm leading-relaxed ${styles}`}>
           {block.title && <div className="mb-1 font-semibold text-pb-text dark:text-white">{block.title}</div>}
           <div>
-            <InlineRenderer text={block.text} onNavigate={onNavigate} />
+            <InlineRenderer text={block.text} navSections={navSections} />
           </div>
         </div>
       );
@@ -303,7 +322,7 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
                 <tr key={rIdx} className="hover:bg-pb-base/50 dark:hover:bg-white/5">
                   {row.map((cell, cIdx) => (
                     <td key={cIdx} className="px-4 py-3 text-pb-hint dark:text-zinc-300">
-                      <InlineRenderer text={cell} onNavigate={onNavigate} />
+                      <InlineRenderer text={cell} navSections={navSections} />
                     </td>
                   ))}
                 </tr>
@@ -318,7 +337,7 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
           <ol className="my-3 list-decimal space-y-1.5 pl-6 text-sm text-pb-text dark:text-zinc-300">
             {block.items.map((item, i) => (
               <li key={i}>
-                <InlineRenderer text={item} onNavigate={onNavigate} />
+                <InlineRenderer text={item} navSections={navSections} />
               </li>
             ))}
           </ol>
@@ -328,7 +347,7 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
         <ul className="my-3 list-disc space-y-1.5 pl-6 text-sm text-pb-text dark:text-zinc-300">
           {block.items.map((item, i) => (
             <li key={i}>
-              <InlineRenderer text={item} onNavigate={onNavigate} />
+              <InlineRenderer text={item} navSections={navSections} />
             </li>
           ))}
         </ul>
@@ -337,13 +356,12 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
       return (
         <div className="my-5 grid gap-3 sm:grid-cols-2">
           {block.items.map((card, i) => {
-            const target = parseDocTarget(card.href);
+            const target = parseDocTarget(card.href, navSections);
             if (target) {
               return (
-                <button
+                <a
                   key={i}
-                  type="button"
-                  onClick={() => onNavigate(target.secId, target.pageId, target.headingId)}
+                  href={docHref(target.secId, target.pageId, target.headingId)}
                   className="pb-card p-4 transition text-left cursor-pointer group hover:border-pb-goblue/50"
                 >
                   <div className="font-semibold text-sm text-pb-text dark:text-white group-hover:text-pb-goblue transition-colors">
@@ -352,7 +370,7 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
                   <p className="mt-1 text-xs text-pb-hint dark:text-pb-dark-muted leading-relaxed">
                     {card.text}
                   </p>
-                </button>
+                </a>
               );
             }
             return (
@@ -493,128 +511,44 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
 }
 
 export function DocsViewer({
-  initialSectionId = 'introduction',
-  initialPageId = 'what-is-hydrogo',
+  navSections,
+  sectionId,
+  sectionTitle,
+  page,
+  prev,
+  next,
 }: {
-  initialSectionId?: string;
-  initialPageId?: string;
+  navSections: NavSection[];
+  sectionId: string;
+  sectionTitle: string;
+  page: DocPage;
+  prev?: PageNeighbour;
+  next?: PageNeighbour;
 }) {
-  const [selectedSectionId, setSelectedSectionId] = useState<string>(initialSectionId);
-  const [selectedPageId, setSelectedPageId] = useState<string>(initialPageId);
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const syncFromLocation = () => {
-      const pathname = window.location.pathname.replace(/\/+$/, '');
-      if (pathname.startsWith('/docs/')) {
-        const parts = pathname.slice('/docs/'.length).split('/').filter(Boolean);
-        if (parts.length >= 2) {
-          const secMatch = sections.find((s) => s.id === parts[0]);
-          const pageMatch = secMatch?.pages.find((p) => p.id === parts[1]);
-          if (secMatch && pageMatch) {
-            setSelectedSectionId(secMatch.id);
-            setSelectedPageId(pageMatch.id);
-          }
-        }
-      }
-
-      const rawHash = window.location.hash;
-      if (!rawHash || rawHash === '#') return;
-
-      const target = parseDocTarget(rawHash);
+    const rawHash = window.location.hash;
+    if (!rawHash || rawHash === '#') return;
+    if (rawHash.startsWith('#/docs/') || rawHash.includes('/')) {
+      const target = parseDocTarget(rawHash, navSections);
       if (target) {
-        setSelectedSectionId(target.secId);
-        setSelectedPageId(target.pageId);
-        if (target.headingId) {
-          setTimeout(() => {
-            const el = document.getElementById(target.headingId!);
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-            else scrollToTop();
-          }, 60);
-        } else {
-          scrollToTop();
-        }
+        window.location.replace(docHref(target.secId, target.pageId, target.headingId));
       }
-    };
-
-    syncFromLocation();
-    window.addEventListener('hashchange', syncFromLocation);
-    window.addEventListener('popstate', syncFromLocation);
-    return () => {
-      window.removeEventListener('hashchange', syncFromLocation);
-      window.removeEventListener('popstate', syncFromLocation);
-    };
-  }, []);
-
-  useEffect(() => {
-    const rawHash = typeof window !== 'undefined' ? window.location.hash : '';
-    const secondHash = rawHash.indexOf('#', 1);
-    if (secondHash !== -1) {
-      const headingId = rawHash.slice(secondHash + 1);
-      setTimeout(() => {
-        const el = document.getElementById(headingId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          scrollToTop();
-        }
-      }, 60);
-    } else {
-      scrollToTop();
     }
-  }, [selectedSectionId, selectedPageId]);
-
-  const activeFlat = useMemo(() => {
-    return (
-      flatPages.find((f) => f.section.id === selectedSectionId && f.page.id === selectedPageId) || flatPages[0]
-    );
-  }, [selectedSectionId, selectedPageId]);
-
-  const currentIndex = activeFlat ? activeFlat.index : 0;
-  const prevFlat = flatPages[currentIndex - 1];
-  const nextFlat = flatPages[currentIndex + 1];
-
-  const handleNavigate = (secId: string, pageId: string, headingId?: string) => {
-    setSelectedSectionId(secId);
-    setSelectedPageId(pageId);
-    setMobileMenuOpen(false);
-    if (typeof window !== 'undefined') {
-      const url = headingId ? `/docs/${secId}/${pageId}#${headingId}` : `/docs/${secId}/${pageId}`;
-      window.history.pushState(null, '', url);
-    }
-    if (headingId) {
-      setTimeout(() => {
-        const el = document.getElementById(headingId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          scrollToTop();
-        }
-      }, 60);
-    } else {
-      scrollToTop();
-    }
-  };
+  }, [navSections]);
 
   const filteredSections = useMemo(() => {
-    if (!searchQuery.trim()) return sections;
+    if (!searchQuery.trim()) return navSections;
     const q = searchQuery.toLowerCase();
-    return sections
-      .map((sec) => {
-        const matchingPages = sec.pages.filter(
-          (p) =>
-            p.title.toLowerCase().includes(q) ||
-            p.description.toLowerCase().includes(q) ||
-            p.blocks.some((b) => 'text' in b && typeof b.text === 'string' && b.text.toLowerCase().includes(q))
-        );
-        return {
-          ...sec,
-          pages: matchingPages,
-        };
-      })
+    return navSections
+      .map((sec) => ({
+        ...sec,
+        pages: sec.pages.filter((p) => p.title.toLowerCase().includes(q) || sec.title.toLowerCase().includes(q)),
+      }))
       .filter((sec) => sec.pages.length > 0);
-  }, [searchQuery]);
+  }, [searchQuery, navSections]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8">
@@ -689,7 +623,7 @@ export function DocsViewer({
           <div className="space-y-6 text-xs pr-2">
             {filteredSections.map((sec) => {
               const Icon = SECTION_ICONS[sec.id] || BookOpen;
-              const isSecActive = sec.id === selectedSectionId;
+              const isSecActive = sec.id === sectionId;
               return (
                 <div key={sec.id}>
                   <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-pb-hint dark:text-pb-dark-muted mb-2">
@@ -698,16 +632,12 @@ export function DocsViewer({
                   </div>
                   <ul className="space-y-1 pl-5 border-l border-pb-alt1 dark:border-pb-dark-border">
                     {sec.pages.map((p) => {
-                      const isPageActive = isSecActive && p.id === selectedPageId;
+                      const isPageActive = isSecActive && p.id === page.id;
                       return (
                         <li key={p.id}>
                           <a
                             href={`/docs/${sec.id}/${p.id}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handleNavigate(sec.id, p.id);
-                            }}
-                            className={`block w-full text-left py-1 px-2 rounded-lg transition cursor-pointer text-xs ${
+                            className={`block w-full text-left py-1 px-2 rounded-lg transition text-xs ${
                               isPageActive
                                 ? 'bg-pb-goblue/15 font-semibold text-pb-goblue'
                                 : 'text-pb-hint hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white'
@@ -729,51 +659,43 @@ export function DocsViewer({
         <article className="lg:col-span-9 min-w-0">
           <div className="border-b border-pb-alt1 pb-6 dark:border-pb-dark-border">
             <div className="flex items-center gap-2 font-mono text-xs text-pb-goblue font-semibold mb-2">
-              <span>{activeFlat.section.title}</span>
+              <span>{sectionTitle}</span>
               <ChevronRight className="h-3 w-3" />
-              <span>{activeFlat.page.title}</span>
+              <span>{page.title}</span>
             </div>
             <h1 className="font-extrabold text-3xl sm:text-4xl text-pb-text dark:text-white tracking-tight">
-              {activeFlat.page.title}
+              {page.title}
             </h1>
-            {activeFlat.page.description && (
+            {page.description && (
               <p className="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-                {activeFlat.page.description}
+                {page.description}
               </p>
             )}
           </div>
 
           <div className="mt-6">
-            {activeFlat.page.blocks.map((block, idx) => (
-              <BlockRenderer key={idx} block={block} onNavigate={handleNavigate} />
+            {page.blocks.map((block, idx) => (
+              <BlockRenderer key={idx} block={block} navSections={navSections} />
             ))}
           </div>
 
           {/* Next / Prev Pagination */}
           <div className="mt-12 flex items-center justify-between border-t border-pb-alt1 pt-6 dark:border-pb-dark-border text-xs">
-            {prevFlat ? (
+            {prev ? (
               <a
-                href={`/docs/${prevFlat.section.id}/${prevFlat.page.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavigate(prevFlat.section.id, prevFlat.page.id);
-                }}
+                href={`/docs/${prev.sectionId}/${prev.pageId}`}
                 className="pb-btn pb-btn-outline cursor-pointer"
               >
-                <span>← {prevFlat.page.title}</span>
+                <span>← {prev.title}</span>
               </a>
             ) : <span />}
 
-            {nextFlat ? (
+            {next ? (
               <a
-                href={`/docs/${nextFlat.section.id}/${nextFlat.page.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavigate(nextFlat.section.id, nextFlat.page.id);
-                }}
+                href={`/docs/${next.sectionId}/${next.pageId}`}
                 className="pb-btn pb-btn-primary cursor-pointer"
               >
-                <span>{nextFlat.page.title} →</span>
+                <span>{next.title} →</span>
               </a>
             ) : <span />}
           </div>
