@@ -113,7 +113,7 @@ hydro doctor --config /srv/mysite/config.yaml`),
       'Docker',
       "Run the published image, or the production Compose stack with Caddy, PostgreSQL and Redis.",
       h2('Run the image'),
-      code('bash', "docker run -p 8080:8080 -v hydro-data:/app/data ghcr.io/hydrohq/hydrogo:latest"),
+      code('bash', 'docker run -p 8080:8080 -v "$PWD/config.yaml:/app/config.yaml:ro" -v hydro-data:/app/data ghcr.io/hydrohq/hydrogo:latest'),
       p("Images are published to `ghcr.io/hydrohq/hydrogo` for linux/amd64 and arm64. Tags follow releases (`v0.2.0`) and `latest`; pre-release tags (with a hyphen, like `v0.2.0-rc.1`) never move `latest`. Pin a version in production."),
       p("Mount a project folder at `/app` (it holds `config.yaml`, `content-types/` and `data/`), or just a config file at `/app/config.yaml`, and keep the data on a volume:"),
       code('bash', `docker run -d --name hydrogo -p 8080:8080 \\

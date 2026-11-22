@@ -22,10 +22,10 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
             <div class="mt-8 flex flex-wrap justify-center items-center gap-3">
         <div class="inline-flex max-w-[calc(100vw-2.5rem)] sm:max-w-none items-center gap-2 rounded-lg border border-pb-alt1 bg-pb-base px-3 py-2 font-mono text-xs text-pb-text dark:border-white/10 dark:bg-[#11141c] dark:text-zinc-300">
           <span class="text-[#00add8] font-bold select-none">$</span>
-          <code class="truncate max-w-[210px] sm:max-w-none">curl -fsSL https://hydrogo.dev/install.sh | bash</code>
+          <code class="truncate max-w-[210px] sm:max-w-none">curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh</code>
           <button
             type="button"
-            onclick="navigator.clipboard.writeText('curl -fsSL https://hydrogo.dev/install.sh | bash'); this.innerText = 'Copied';"
+            onclick="navigator.clipboard.writeText('curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh'); this.innerText = 'Copied';"
             class="ml-1 shrink-0 rounded bg-white px-2 py-0.5 text-[11px] font-semibold border border-pb-alt1 hover:bg-pb-alt1 dark:bg-white/10 dark:border-white/10 dark:text-zinc-200 cursor-pointer transition"
           >
             Copy
@@ -75,7 +75,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
               <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-400/80" />
               <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-400/80" />
               <span class="ml-2 font-mono text-[11px] sm:text-xs text-pb-hint dark:text-zinc-400 hidden sm:inline">
-                https://127.0.0.1:8090/admin/ • HydroGo Studio
+                http://127.0.0.1:8080/admin • HydroGo Studio
               </span>
             </div>
             <div class="flex items-center gap-2 pr-14 sm:pr-24">

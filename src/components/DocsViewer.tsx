@@ -362,13 +362,117 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
         </div>
       );
     case 'diagram':
-      return (
-        <div className="my-5 rounded-2xl border border-dashed border-pb-goblue/40 bg-pb-goblue/5 p-6 text-center">
-          <div className="font-mono text-xs uppercase tracking-wider text-pb-goblue font-bold">
-            Architecture: {block.name}
+      if (block.name === 'publish-flow') {
+        return (
+          <div className="my-6 rounded-2xl border border-pb-alt1 bg-white p-5 sm:p-6 dark:border-pb-dark-border dark:bg-pb-dark-card">
+            <div className="mb-4 flex items-center justify-between">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-pb-goblue">
+                Zero-Build Publish Flow
+              </span>
+              <span className="font-mono text-[11px] text-pb-hint dark:text-pb-dark-muted">
+                Sub-10ms live propagation
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+              {[
+                { step: '01', title: 'Editor Publishes', desc: 'Save or Publish in /admin Svelte 5 Studio' },
+                { step: '02', title: 'Single Transaction', desc: 'Content + Outbox event + SHA-256 audit row' },
+                { step: '03', title: 'Cache & SSE Bus', desc: 'ETag invalidated; SSE subscribers notified' },
+                { step: '04', title: 'Live Everywhere', desc: 'Frontends read /api/v1 with zero SSG rebuild' },
+              ].map((item, idx) => (
+                <div
+                  key={item.step}
+                  className="relative rounded-xl border border-pb-alt1 bg-pb-base/60 p-3.5 dark:border-white/10 dark:bg-[#11141c]"
+                >
+                  <div className="font-mono text-[10px] font-bold text-pb-goblue">STEP {item.step}</div>
+                  <div className="mt-1 text-xs font-bold text-pb-text dark:text-white">{item.title}</div>
+                  <div className="mt-1 text-[11px] leading-relaxed text-pb-hint dark:text-zinc-400">{item.desc}</div>
+                  {idx < 3 && (
+                    <span className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 font-mono text-xs font-bold text-pb-goblue">
+                      →
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="mt-2 text-xs text-pb-hint dark:text-pb-dark-muted">
-            HydroGo single-binary layout: Embedded SQLite + Memory Buffer + Gin Router + Svelte Admin SPA
+        );
+      }
+
+      return (
+        <div className="my-6 rounded-2xl border border-pb-alt1 bg-white p-5 sm:p-6 dark:border-pb-dark-border dark:bg-pb-dark-card">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-pb-goblue">
+              HydroGo Single-Binary Architecture
+            </span>
+            <span className="font-mono text-[11px] text-pb-hint dark:text-pb-dark-muted">
+              cmd/hydro → internal/* + modules/*
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            {/* Layer 1: Surfaces */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <div className="rounded-xl border border-pb-alt1 bg-pb-base/70 p-3 dark:border-white/10 dark:bg-[#11141c]">
+                <div className="font-mono text-[10px] font-bold uppercase text-pb-goblue">Admin UI</div>
+                <div className="mt-0.5 text-xs font-bold text-pb-text dark:text-white">Embedded Svelte 5 SPA</div>
+                <div className="mt-0.5 text-[11px] text-pb-hint dark:text-zinc-400">Compiled via //go:embed into /admin</div>
+              </div>
+              <div className="rounded-xl border border-pb-alt1 bg-pb-base/70 p-3 dark:border-white/10 dark:bg-[#11141c]">
+                <div className="font-mono text-[10px] font-bold uppercase text-pb-goblue">HTTP & Realtime</div>
+                <div className="mt-0.5 text-xs font-bold text-pb-text dark:text-white">Stdlib Router + SSE Bus</div>
+                <div className="mt-0.5 text-[11px] text-pb-hint dark:text-zinc-400">REST /api/v1, OpenAPI, ETag, Rate Limit</div>
+              </div>
+              <div className="rounded-xl border border-pb-alt1 bg-pb-base/70 p-3 dark:border-white/10 dark:bg-[#11141c]">
+                <div className="font-mono text-[10px] font-bold uppercase text-pb-goblue">AI Control Plane</div>
+                <div className="mt-0.5 text-xs font-bold text-pb-text dark:text-white">Native MCP Server</div>
+                <div className="mt-0.5 text-[11px] text-pb-hint dark:text-zinc-400">hydro mcp stdio for Cursor & Claude</div>
+              </div>
+            </div>
+
+            <div className="text-center font-mono text-xs text-pb-goblue">↓</div>
+
+            {/* Layer 2: Core Engine */}
+            <div className="rounded-xl border border-pb-goblue/30 bg-pb-goblue/5 p-3.5 dark:border-pb-goblue/25 dark:bg-pb-goblue/10">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-pb-text dark:text-white">
+                  Core Engine, Collections & Domain Modules
+                </span>
+                <span className="font-mono text-[10px] text-pb-goblue">
+                  Singleflight • Transactional Outbox • SHA-256 Audit
+                </span>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                {['collections (YAML)', 'pages', 'news', 'members', 'commerce', 'media', 'auth/RLS'].map((mod) => (
+                  <span
+                    key={mod}
+                    className="rounded-md border border-pb-alt1 bg-white px-2 py-0.5 text-pb-text dark:border-white/10 dark:bg-[#11141c] dark:text-zinc-200"
+                  >
+                    {mod}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="text-center font-mono text-xs text-pb-goblue">↓</div>
+
+            {/* Layer 3: Storage */}
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {[
+                { name: 'SQLite WAL', sub: 'Zero-dep default' },
+                { name: 'PostgreSQL', sub: 'Forced RLS multi-tenant' },
+                { name: 'MySQL / MariaDB', sub: 'Full dialect parity' },
+                { name: 'Redis (Optional)', sub: 'Cluster SSE pub/sub' },
+              ].map((db) => (
+                <div
+                  key={db.name}
+                  className="rounded-xl border border-pb-alt1 bg-pb-base/70 p-2.5 text-center dark:border-white/10 dark:bg-[#11141c]"
+                >
+                  <div className="text-xs font-bold text-pb-text dark:text-white">{db.name}</div>
+                  <div className="text-[10px] text-pb-hint dark:text-zinc-400">{db.sub}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       );
