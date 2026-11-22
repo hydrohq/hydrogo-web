@@ -25,6 +25,8 @@ import {
 import { sections, flatPages } from '../data/hydro-docs';
 import type { Block, CodeSample } from '../data/hydro-docs/types';
 import { parseInline } from '../data/hydro-docs/inline';
+import { highlightCode } from '../lib/highlight';
+import 'prismjs/themes/prism-tomorrow.css';
 
 const SECTION_ICONS: Record<string, React.ElementType> = {
   introduction: BookOpen,
@@ -167,6 +169,7 @@ function InlineRenderer({ text, onNavigate }: { text: string; onNavigate?: (secI
 
 function CodeBlockRenderer({ code, lang, title }: { code: string; lang: string; title?: string }) {
   const [copied, setCopied] = useState(false);
+  const highlighted = useMemo(() => highlightCode(code, lang), [code, lang]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(code);
@@ -181,7 +184,7 @@ function CodeBlockRenderer({ code, lang, title }: { code: string; lang: string; 
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-zinc-400 transition hover:bg-white/10 hover:text-white cursor-pointer"
         >
           {copied ? (
             <>
@@ -197,7 +200,9 @@ function CodeBlockRenderer({ code, lang, title }: { code: string; lang: string; 
         </button>
       </div>
       <div className="overflow-x-auto p-4 text-xs font-mono leading-relaxed">
-        <pre>{code}</pre>
+        <pre className="m-0 bg-transparent p-0">
+          <code className={`language-${lang}`} dangerouslySetInnerHTML={{ __html: highlighted }} />
+        </pre>
       </div>
     </div>
   );
@@ -206,6 +211,10 @@ function CodeBlockRenderer({ code, lang, title }: { code: string; lang: string; 
 function TabsRenderer({ tabs }: { tabs: CodeSample[] }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const activeTab = tabs[selectedIdx] || tabs[0];
+  const highlighted = useMemo(
+    () => (activeTab ? highlightCode(activeTab.code, activeTab.lang) : ''),
+    [activeTab]
+  );
 
   return (
     <div className="my-5 overflow-hidden rounded-xl border border-pb-alt1 bg-[#1a1e28] text-zinc-100 dark:border-pb-dark-border">
@@ -227,7 +236,9 @@ function TabsRenderer({ tabs }: { tabs: CodeSample[] }) {
       </div>
       {activeTab && (
         <div className="overflow-x-auto p-4 text-xs font-mono leading-relaxed">
-          <pre>{activeTab.code}</pre>
+          <pre className="m-0 bg-transparent p-0">
+            <code className={`language-${activeTab.lang}`} dangerouslySetInnerHTML={{ __html: highlighted }} />
+          </pre>
         </div>
       )}
     </div>
@@ -481,14 +492,33 @@ function BlockRenderer({ block, onNavigate }: { block: Block; onNavigate: (secId
   }
 }
 
-export function DocsViewer() {
-  const [selectedSectionId, setSelectedSectionId] = useState<string>('introduction');
-  const [selectedPageId, setSelectedPageId] = useState<string>('what-is-hydrogo');
+export function DocsViewer({
+  initialSectionId = 'introduction',
+  initialPageId = 'what-is-hydrogo',
+}: {
+  initialSectionId?: string;
+  initialPageId?: string;
+}) {
+  const [selectedSectionId, setSelectedSectionId] = useState<string>(initialSectionId);
+  const [selectedPageId, setSelectedPageId] = useState<string>(initialPageId);
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const syncFromHash = () => {
+    const syncFromLocation = () => {
+      const pathname = window.location.pathname.replace(/\/+$/, '');
+      if (pathname.startsWith('/docs/')) {
+        const parts = pathname.slice('/docs/'.length).split('/').filter(Boolean);
+        if (parts.length >= 2) {
+          const secMatch = sections.find((s) => s.id === parts[0]);
+          const pageMatch = secMatch?.pages.find((p) => p.id === parts[1]);
+          if (secMatch && pageMatch) {
+            setSelectedSectionId(secMatch.id);
+            setSelectedPageId(pageMatch.id);
+          }
+        }
+      }
+
       const rawHash = window.location.hash;
       if (!rawHash || rawHash === '#') return;
 
@@ -508,9 +538,13 @@ export function DocsViewer() {
       }
     };
 
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    syncFromLocation();
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
   }, []);
 
   useEffect(() => {
@@ -546,8 +580,8 @@ export function DocsViewer() {
     setSelectedPageId(pageId);
     setMobileMenuOpen(false);
     if (typeof window !== 'undefined') {
-      const hashStr = headingId ? `#${secId}/${pageId}#${headingId}` : `#${secId}/${pageId}`;
-      window.history.pushState(null, '', hashStr);
+      const url = headingId ? `/docs/${secId}/${pageId}#${headingId}` : `/docs/${secId}/${pageId}`;
+      window.history.pushState(null, '', url);
     }
     if (headingId) {
       setTimeout(() => {
@@ -667,17 +701,20 @@ export function DocsViewer() {
                       const isPageActive = isSecActive && p.id === selectedPageId;
                       return (
                         <li key={p.id}>
-                          <button
-                            type="button"
-                            onClick={() => handleNavigate(sec.id, p.id)}
-                            className={`w-full text-left py-1 px-2 rounded-lg transition cursor-pointer text-xs ${
+                          <a
+                            href={`/docs/${sec.id}/${p.id}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleNavigate(sec.id, p.id);
+                            }}
+                            className={`block w-full text-left py-1 px-2 rounded-lg transition cursor-pointer text-xs ${
                               isPageActive
                                 ? 'bg-pb-goblue/15 font-semibold text-pb-goblue'
                                 : 'text-pb-hint hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white'
                             }`}
                           >
                             {p.title}
-                          </button>
+                          </a>
                         </li>
                       );
                     })}
@@ -715,23 +752,29 @@ export function DocsViewer() {
           {/* Next / Prev Pagination */}
           <div className="mt-12 flex items-center justify-between border-t border-pb-alt1 pt-6 dark:border-pb-dark-border text-xs">
             {prevFlat ? (
-              <button
-                type="button"
-                onClick={() => handleNavigate(prevFlat.section.id, prevFlat.page.id)}
+              <a
+                href={`/docs/${prevFlat.section.id}/${prevFlat.page.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate(prevFlat.section.id, prevFlat.page.id);
+                }}
                 className="pb-btn pb-btn-outline cursor-pointer"
               >
                 <span>← {prevFlat.page.title}</span>
-              </button>
+              </a>
             ) : <span />}
 
             {nextFlat ? (
-              <button
-                type="button"
-                onClick={() => handleNavigate(nextFlat.section.id, nextFlat.page.id)}
+              <a
+                href={`/docs/${nextFlat.section.id}/${nextFlat.page.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate(nextFlat.section.id, nextFlat.page.id);
+                }}
                 className="pb-btn pb-btn-primary cursor-pointer"
               >
                 <span>{nextFlat.page.title} →</span>
-              </button>
+              </a>
             ) : <span />}
           </div>
         </article>

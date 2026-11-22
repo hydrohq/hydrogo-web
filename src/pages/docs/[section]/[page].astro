@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { DocsViewer } from '../../../components/DocsViewer';
+import { sections } from '../../../data/hydro-docs';
+
+export function getStaticPaths() {
+  const paths: Array<{
+    params: { section: string; page: string };
+    props: { sectionTitle: string; pageTitle: string; pageDescription: string };
+  }> = [];
+
+  for (const sec of sections) {
+    for (const p of sec.pages) {
+      paths.push({
+        params: { section: sec.id, page: p.id },
+        props: {
+          sectionTitle: sec.title,
+          pageTitle: p.title,
+          pageDescription: p.description,
+        },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { section, page } = Astro.params;
+const { sectionTitle, pageTitle, pageDescription } = Astro.props;
+---
+
+<BaseLayout
+  title={`${pageTitle} — ${sectionTitle} — HydroGo Docs`}
+  description={pageDescription || `HydroGo documentation: ${pageTitle}`}
+>
+  <DocsViewer client:load initialSectionId={section} initialPageId={page} />
+</BaseLayout>
