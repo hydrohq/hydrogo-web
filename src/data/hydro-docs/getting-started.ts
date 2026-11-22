@@ -151,7 +151,7 @@ export const gettingStarted: DocSection = {
         ['`content-types/`', 'Stock YAML content types.'],
         ['`migrations/`', 'SQL migrations for SQLite, PostgreSQL and MySQL.'],
         ['`packages/client`', '`@hydrogo/client`, the typed API client.'],
-        ['`examples/`', 'Benchmark and side-service examples (`hydrohq/cloud` hosts the frontend starters).'],
+        ['`examples/`', 'Benchmark and side-service examples.'],
         ['`deploy/`, `scripts/`', 'Docker, Caddy, nginx, hosting examples, install scripts, Windows installer.'],
         ['`docs/`', 'Guides, API baselines, JSON Schema and decision records.'],
       ),
