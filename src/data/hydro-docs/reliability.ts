@@ -1,4 +1,4 @@
-import { type DocSection, page, p, h2, table, note } from './types';
+import { type DocSection, page, p, h2, h3, table, note } from './types';
 
 export const reliability: DocSection = {
   id: 'reliability',
@@ -36,7 +36,19 @@ export const reliability: DocSection = {
       h2('AI-native control plane'),
       p("`hydro mcp` serves the Model Context Protocol over stdio, and the HTTP/SSE endpoint exposes the same tools (`schema_list`, `schema_apply`, `content_query`, `content_mutate`). Tool calls run inside the caller's tenant scope and are recorded in the audit log. See the MCP guide."),
       h2('Performance benchmarks & test conditions'),
-      p("Measured against a compiled `hydro` binary (`go build ./cmd/hydro`) running `hydro new --preset minimal` + `hydro migrate` + `hydro serve --dev` on **Apple M4 (macOS, Go 1.27.3 `darwin/arm64`)** backed by **SQLite WAL**, over `127.0.0.1` loopback with **10,000 requests at concurrency 50** (HTTP keep-alive, 100 warmup requests, `errors=0`):"),
+      p("We publish both **Linux VPS load tests** (`k6` and `go run ./tools/bench`) and **local Apple Silicon loopback microbenchmarks**, always with exact test conditions."),
+      h3('1. Oracle Linux VPS (4 vCPU ARM64, 23 GiB RAM) - k6 & `tools/bench`'),
+      p("Measured on an Oracle Cloud Linux ARM64 VPS (`4 vCPU`, `23 GiB RAM`) against compiled Go binaries over loopback (`errors=0`):"),
+      table(
+        ['Workload / Tool', 'Throughput', 'Latency / Memory', 'Notes'],
+        ['`k6` public/commerce reads (250 req/s)', '`250 req/s`', '`p95 0.48 ms`', '`0.00%` error rate'],
+        ['`k6` public/commerce burst (19,372 reqs)', '`1,500 req/s`', '`p95 0.56 ms` (max `7.9 ms`)', '`0.00%` error rate'],
+        ['`tools/bench` read workload', '`2,499.5 req/s`', '-', '`0%` error rate'],
+        ['`tools/bench` concurrent writes', '`864.3 req/s`', '`p95 99.96 ms`', '`0%` error rate + `20/20` SSE'],
+        ['Go binary RSS memory', '-', '`~38-42 MB` RSS', 'Full Go + Node SSR cgroup peak `186.5 MB`'],
+      ),
+      h3('2. Local Apple M4 (macOS, Go 1.27.3 `darwin/arm64`) - SQLite WAL loopback'),
+      p("Measured against a compiled `hydro` binary (`go build ./cmd/hydro`) running `hydro new --preset minimal` + `hydro migrate` + `hydro serve --dev` over `127.0.0.1` loopback with **10,000 requests at concurrency 50** (HTTP keep-alive, 100 warmup requests, `errors=0`):"),
       table(
         ['Endpoint / Metric', 'Throughput / Value', 'p50', 'p95', 'p99'],
         ['Cold start to `/healthz` 200', '`59 ms`', '-', '-', '-'],
@@ -45,7 +57,7 @@ export const reliability: DocSection = {
         ['`GET /api/v1/pages?locale=en`', '`16,351 req/s`', '`2.73 ms`', '`6.31 ms`', '`8.28 ms`'],
         ['`GET /api/v1/site/themes`', '`7,569 req/s`', '`5.92 ms`', '`13.30 ms`', '`17.72 ms`'],
       ),
-      note("Loopback read benchmarks isolate Go HTTP routing, middleware, JSON serialization, and SQLite WAL read overhead without WAN latency or TLS termination. Write-heavy workloads, large filtered PostgreSQL/MySQL datasets, and authenticated checkout flows should be benchmarked against your target database and network topology."),
+      note("Loopback benchmarks isolate Go HTTP routing, middleware, JSON serialization, and database read/write overhead without WAN latency, TLS termination, or external payment gateway calls (in real-world bursts, external payment APIs and worker pools become the bottleneck before HTTP serving)."),
       note("Some features in this list are available only with the add-on modules or Hydro Cloud (coming soon). The mechanisms above are part of the core."),
     ),
   ],

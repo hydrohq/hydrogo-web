@@ -184,31 +184,31 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           Single-binary speed, measured transparently
         </h2>
         <p class="mt-3 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-          Measured on <strong class="text-pb-text dark:text-white">Apple M4 (macOS, Go 1.27.3)</strong> with <strong class="text-pb-text dark:text-white">SQLite WAL</strong>, <code class="font-mono text-xs">10,000</code> HTTP keep-alive requests at concurrency <code class="font-mono text-xs">50</code> over <code class="font-mono text-xs">127.0.0.1</code> (<code class="font-mono text-xs">0</code> errors).
+          Tested on <strong class="text-pb-text dark:text-white">Oracle Linux VPS (4 vCPU ARM64, 23 GiB RAM)</strong> with <code class="font-mono text-xs">k6</code> &amp; <code class="font-mono text-xs">tools/bench</code>, and on <strong class="text-pb-text dark:text-white">Apple M4 (SQLite WAL)</strong> at concurrency <code class="font-mono text-xs">50</code> (<code class="font-mono text-xs">0%</code> errors).
           <a href="/docs/reliability/engineering-guarantees" class="underline underline-offset-2 hover:text-pb-text dark:hover:text-white">Read full conditions in docs</a>.
         </p>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Cold start</div>
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">VPS k6 burst (19.3k reqs)</div>
+          <div class="mt-2 text-2xl font-bold text-[#00add8]">1,500 req/s</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p95 0.56 ms · 0.00% errors</div>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">VPS writes &amp; footprint</div>
+          <div class="mt-2 text-2xl font-bold text-[#00add8]">864 req/s</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p95 99.96 ms · ~38-42 MB RSS</div>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Cold start (M4)</div>
           <div class="mt-2 text-2xl font-bold text-pb-text dark:text-white">59 ms</div>
           <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">Process start to /healthz 200</div>
         </div>
         <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">GET /healthz</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">21,705 req/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p50 2.03 ms · p99 6.60 ms</div>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">GET /api/v1/site/settings</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">20,018 req/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p50 2.23 ms · p99 6.78 ms</div>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">GET /api/v1/pages</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">16,351 req/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p50 2.73 ms · p99 8.28 ms</div>
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Loopback API (M4)</div>
+          <div class="mt-2 text-2xl font-bold text-[#00add8]">16.3k - 21.7k/s</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p50 2.0-2.7 ms · 10k reqs</div>
         </div>
       </div>
     </div>
