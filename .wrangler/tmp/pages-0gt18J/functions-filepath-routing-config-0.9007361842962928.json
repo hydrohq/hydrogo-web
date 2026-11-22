@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "routePath": "/demo/:path*",
+      "mountPath": "/demo",
+      "method": "",
+      "module": [
+        "demo/[[path]].ts:onRequest"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

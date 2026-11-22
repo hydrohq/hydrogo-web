@@ -74,11 +74,11 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
               http://127.0.0.1:8080/admin
             </span>
             <span class="rounded bg-[#00add8]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#00add8]">
-              v0.5.0 Embedded Svelte 5 Studio
+              v0.5.1 Embedded Svelte 5 Studio
             </span>
           </div>
 
-                    <div class="relative w-full overflow-hidden bg-[#0d1017]">
+          <div class="group relative w-full overflow-hidden bg-[#0d1017]">
             <img
               src="/images/hydro-admin.webp"
               alt="HydroGo Embedded Svelte 5 Admin Panel Interface"
@@ -87,6 +87,14 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
               class="w-full h-auto block"
               loading="eager"
             />
+            <div class="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+              <a
+                href="/demo/"
+                class="pb-btn pb-btn-primary px-5 py-2.5 text-sm font-semibold shadow-lg"
+              >
+                <span>Open Live Demo →</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
