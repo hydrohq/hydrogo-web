@@ -7,7 +7,7 @@ export const reliability: DocSection = {
     page(
       'engineering-guarantees',
       'Engineering guarantees',
-      'How HydroGo keeps data correct when networks, processes and third parties misbehave: outbox, idempotency, retries, dead letters, tenant isolation and a tamper-evident audit log.',
+      'How HydroGo keeps data correct when networks, processes and third parties misbehave: outbox, idempotency, retries, dead letters, tenant isolation and a hash-chained audit log.',
       p("This page names the mechanisms HydroGo uses to stay correct under failure. Each row says what the mechanism does and where it lives, so you can check it in the code or the linked decision record."),
       h2('Consistency and delivery'),
       table(
@@ -23,7 +23,7 @@ export const reliability: DocSection = {
       table(
         ['Mechanism', 'What it does'],
         ['**Tenant isolation**', 'Application-layer tenant-scoped query filters (`RequireTenantScope`) across SQLite, MySQL, and PostgreSQL, backed on PostgreSQL by forced row-level security (`RLS`) that fails closed (decision 0032).'],
-        ['**Tamper-evident audit log**', 'Every audit event is linked into a per-tenant hash chain (`prev_hash`, `chain_hash`). `hydro audit verify` recomputes the chains and exits non-zero when they do not add up; a head printed earlier can be used as an anchor to prove the chain was not truncated.'],
+        ['**Hash-chained audit log**', 'Every audit event is linked into a per-tenant hash chain (`prev_hash`, `chain_hash`). `hydro audit verify` recomputes the chains and exits non-zero when they do not add up; a head printed earlier can be used as an anchor to prove the chain was not truncated.'],
       ),
       h2('Architecture'),
       table(

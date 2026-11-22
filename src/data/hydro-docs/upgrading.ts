@@ -61,7 +61,7 @@ hydro serve --config config.yaml`),
       h2('Zero-downtime notes'),
       ul(
         "Run `hydro migrate` as a separate step before starting new instances, then roll instances one at a time behind your load balancer using `/readyz`.",
-        "Keep the previous image tag so you can switch back quickly.",
+        "Keep the previous image tag so you can switch back quickly if the new release's schema migrations remain backwards-compatible (migrations are forward-only; see [Docker deployment](doc:deployment/docker) for snapshot restores).",
         "Because HydroGo is stateless apart from the database and media, a blue/green switch is a proxy change.",
       ),
       h2('Signed self-update (`hydro upgrade`)'),

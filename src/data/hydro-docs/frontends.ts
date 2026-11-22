@@ -82,7 +82,7 @@ const { data } = await res.json();`),
       "Pair HydroGo with the SvelteKit starter (embeddable into the Go binary for single-binary deploys), selectable storefront themes, or any external headless framework.",
       p("HydroGo supports both **turnkey storefronts** (customizable presets + selectable themes + SvelteKit starter embedded directly into the Go binary via `embed.FS` or `ExternalStorefront`) and **pure headless API** setups (Next.js, Astro, Nuxt, or mobile apps). Publishing content or switching themes in the admin takes effect on the next request without rebuilding."),
       h2('Selectable storefront themes & block blueprints'),
-      p("Storefronts can read the active theme, validated CSS design tokens, and live preview overrides (`?theme_preview=<id>`) from `GET /api/v1/site/themes`, and convert them into CSS custom properties with `themeTokensToCSSVars` or `themeTokensToStyleString` from `@hydrogo/client`:"),
+      p("Storefronts can read the active theme, validated CSS design tokens, and live preview overrides (`?theme_preview=<id>`) from `GET /api/v1/site/themes`, and convert them into CSS custom properties with `themeTokensToStyleString` from `@hydrogo/client`:"),
       code('ts', `import { themeTokensToStyleString } from '@hydrogo/client';
 
 const res = await fetch(\`\${HYDRO_API_ORIGIN}/api/v1/site/themes\`);
@@ -143,14 +143,15 @@ export function toHttpError(err: unknown): never {
       h2('Using another framework'),
       p("Nothing here is specific to SvelteKit. In Next.js, Nuxt, Astro, Remix or Express, fetch from server-side code on each request (or with a short revalidate window), render HTML and set cache headers as described in [Caching and webhooks](doc:frontends/caching-and-webhooks)."),
       code('ts', `// Next.js (app router): revalidate every 30 seconds
+import DOMPurify from 'isomorphic-dompurify';
+
 export default async function Page({ params }: { params: { slug: string } }) {
   const res = await fetch(
     \`\${process.env.HYDRO_API_ORIGIN}/api/v1/pages/by-slug?locale=en&slug=\${params.slug}\`,
     { next: { revalidate: 30 } },
   );
   const { data } = await res.json();
-  // Sanitize rich-text HTML with DOMPurify/sanitize-html before rendering.
-  return <article dangerouslySetInnerHTML={{ __html: sanitize(data.body) }} />;
+  return <article dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(data.body) }} />;
 }`),
     ),
 
@@ -218,7 +219,7 @@ export async function load({ setHeaders }) {
 }`),
       tip("Need instant updates for a specific page? Skip the cache for it, or purge the CDN from a webhook (below)."),
       h2('Webhooks'),
-      p("HydroGo can POST signed JSON events to your systems when content changes, for example to purge a CDN, trigger a static rebuild or notify a chat room."),
+      p("HydroGo can POST signed JSON events to your systems when content changes, for example to purge a CDN, trigger a static rebuild or notify a chat room. Internally, transactional outbox events (such as `content.updated` and `site.updated`) are mapped to the external webhook topics below (such as `page.*` and `news.*`)."),
       code('yaml', `webhooks:
   - id: frontend
     url: https://ci.example.com/hooks/hydrogo

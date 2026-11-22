@@ -44,7 +44,7 @@ export const restApi: DocSection = {
         ['401', '`unauthorized`', 'Missing, expired or invalid credential.'],
         ['403', '`forbidden`', 'Authenticated but not allowed (role, permission, scope or missing CSRF token).'],
         ['404', '`not_found`', 'Unknown route, record, or a type that is not `public`.'],
-        ['409', '`conflict`', 'Version conflict: someone saved a newer version first.'],
+        ['409', '`conflict`', 'Version conflict (someone saved a newer version first) or checkout `idempotency_key` reused with a different cart.'],
         ['413', '`request_entity_too_large`', 'Body larger than the endpoint accepts (JSON bodies default to 1 MiB).'],
         ['422', '`unprocessable_entity`', 'Validation failed. `fields` maps field ids to codes such as `required`, `invalid`, `taken`.'],
         ['429', '`too_many_requests`', 'Rate limited. Honour the `Retry-After` header (seconds).'],
@@ -120,7 +120,7 @@ await fetch('/api/v1/admin/pages', {
         },
       ),
       h2('Bearer tokens (personal)'),
-      p("A personal token acts as its owner with admin-level API access. Create one in the admin under **My Account** or via the API from a browser session (tokens cannot mint tokens). The plaintext token is shown **once**."),
+      p("A personal token acts as its owner with their assigned role and permissions. Create one in the admin under **My Account** or via the API from a browser session (tokens cannot mint tokens). The plaintext token is shown **once**."),
       code('bash', `curl -X POST https://cms.example.com/api/v1/admin/account/tokens \\
   -b jar.txt -H "X-CSRF-Token: $TOKEN" -H 'Content-Type: application/json' \\
   -d '{"name":"deploy script","expires_in_days":90}'

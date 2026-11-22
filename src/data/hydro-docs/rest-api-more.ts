@@ -96,7 +96,7 @@ await hydro.memberLogout(tokens.access_token, /* allDevices */ false);`,
   "expires_in": 900,
   "expires_at": "2026-04-01T12:15:00Z"
 }`),
-    note("Member endpoints return their own documents (token pair, profile) directly rather than inside `data`. @hydrogo/client already handles each shape for you."),
+    note("Unlike `{ data, metadata }` content endpoints, member endpoints return top-level JSON fields (`access_token`, `refresh_token`, or the profile object directly). `@hydrogo/client` already handles each shape for you."),
     h2('Authenticated calls'),
     code('bash', "curl https://cms.example.com/api/v1/mobile/member/me -H 'Authorization: Bearer <access_token>'"),
     p("Browser-based member sign-in (cookie sessions) and OAuth routes exist at `/member/login`, `/member/register` and `/member/oauth/{provider}/start`; they are meant for same-origin apps. The mobile OpenAPI contracts are stored in the repository under `docs/api/`."),

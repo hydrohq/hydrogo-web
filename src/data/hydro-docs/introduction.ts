@@ -31,7 +31,7 @@ export const introduction: DocSection = {
       p("HydroGo suits marketing sites, blogs, documentation portals, e-commerce storefronts, mobile app backends, and **internal operations tools such as CRM and ERP-Lite**."),
       ul(
         "**CRM (`hydro new --preset crm`):** Ships with `companies`, `contacts`, `deals`, and `activities` schemas plus full request-body audit logging.",
-        "**ERP-Lite (`hydro new --preset erp-lite`):** Ships with `products`, `warehouses`, `accounts`, `sales_orders`, `order_lines`, `invoices`, `invoice_lines`, `payments`, and `period_closings`, backed by tamper-evident hash-chained audit logs (`hydro audit verify`), RBAC, PostgreSQL RLS, and CSV/XLSX import/export.",
+        "**ERP-Lite (`hydro new --preset erp-lite`):** Ships with `products`, `warehouses`, `accounts`, `sales_orders`, `order_lines`, `invoices`, `invoice_lines`, `payments`, and `period_closings`, backed by hash-chained audit logs (`hydro audit verify`), RBAC, PostgreSQL RLS, and CSV/XLSX import/export.",
       ),
       tip("For SMB CRM, dealer/inventory tracking, and order workflows, start directly with the `crm` or `erp-lite` YAML presets. For heavy statutory double-entry accounting or MRP manufacturing, add custom Go modules or regional e-invoicing bridges."),
       h2('Where to go next'),

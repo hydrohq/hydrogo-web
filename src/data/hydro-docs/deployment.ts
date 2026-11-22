@@ -160,6 +160,7 @@ exec /path/to/private/hydro serve --cgi --config /path/to/private/config.yaml`, 
       warn("Under CGI every request opens its own database connection. SQLite's single-writer lock is risky under concurrency, so prefer MySQL or PostgreSQL when your plan offers it, and keep SQLite for low-traffic, single-editor sites."),
       h3('Running migrate without SSH'),
       p("If you have no shell, a one-shot CGI script can run `hydro migrate`. Protect it with a long random token, return 404 on mismatch, and delete it right after use."),
+      warn("Because the token is passed in the URL query string, it will appear in web server access logs and browser history. Generate a single-use random token and remove `migrate.cgi` immediately after migration finishes."),
       code('bash', `#!/bin/sh
 TOKEN="<random-hex>"
 case "$QUERY_STRING" in

@@ -44,7 +44,7 @@ export const commerce: DocSection = {
         ['`GET`', '`/api/v1/commerce/stock/{variantID}`', 'Check real-time available and reserved inventory for a variant.'],
         ['`GET`', '`/api/v1/commerce/currencies`', 'List supported display currencies and configured exchange rates.'],
         ['`GET`', '`/api/v1/commerce/checkout-config`', 'Retrieve active payment providers, shipping rules, and tax settings.'],
-        ['`POST`', '`/api/v1/commerce/checkout`', 'Place order from current cart. Supports `idempotency_key` header.'],
+        ['`POST`', '`/api/v1/commerce/checkout`', 'Place order from current cart. Supports `idempotency_key` in the JSON body (returns `409 Conflict` if reused with a different cart).'],
         ['`GET`', '`/api/v1/commerce/orders/{id}`', 'Inspect placed order status, items, and tracking info (owner only).'],
         ['`POST`', '`/api/v1/commerce/orders/{id}/payment`', 'Initiate payment session or retry payment for an existing unpaid order.'],
       ),
@@ -69,6 +69,8 @@ export const commerce: DocSection = {
     },
     "payment_method": "card"
   }'`),
+      h2('Catalog reads & Admin screens'),
+      p("Public product catalog reads use the collection endpoint `GET /api/v1/content/products` (the `products` collection must have `public: true` in its YAML schema). In the admin panel, commerce views live under `/admin/commerce` (orders, products, inventory reservations, discounts, and reconciliation)."),
       h2('Admin Commerce API'),
       p("Requires `admin.commerce.read` or `admin.commerce.write` permissions:"),
       table(
@@ -87,11 +89,11 @@ export const commerce: DocSection = {
       'Payments & Integrations',
       "Pluggable enterprise gateways: Hosted 3DS checkout, bank wire transfers, multi-carrier shipping, and fiscal invoicing.",
       h2('Payment Orchestration'),
-      p("HydroGo's payment module supports multi-provider checkout with automated webhook callbacks, idempotent transaction processing, and fractional currency rounding:"),
+      p("The core `commerce` module handles bank transfers, checkout state, and inventory holds. Commercial `hydro-modules` add-ons (`-tags hydromodules`) plug in regional card gateways (PayTR, iyzico), shipping carriers, and fiscal invoicing:"),
       ul(
-        "**Hosted Card Gateways:** 3D Secure card processing, installment matrices, and server-to-server HMAC-verified callbacks at `/api/v1/commerce/payments/{provider}/callback`.",
-        "**Tokenized Recurring Billing:** Secure customer card tokenization and automated subscription renewals via `/api/v1/payments/{provider}/webhook`.",
-        "**Direct Bank Transfer (Wire / EFT):** Manual wire transfer with order reference matching. Operators confirm receipt in one click via `POST /api/v1/admin/commerce/orders/{id}/confirm-transfer`.",
+        "**Hosted Card Gateways (`-tags hydromodules`):** 3D Secure card processing, installment matrices, and server-to-server HMAC-verified checkout callbacks at `/api/v1/commerce/payments/{provider}/callback`.",
+        "**Async Provider Webhooks & Recurring Billing (`-tags hydromodules`):** Asynchronous payment status webhooks and tokenized subscription renewals at `/api/v1/payments/{provider}/webhook`.",
+        "**Direct Bank Transfer (Wire / EFT, built-in):** Manual wire transfer with order reference matching. Operators confirm receipt in one click via `POST /api/v1/admin/commerce/orders/{id}/confirm-transfer`.",
       ),
       note("Basket totals are calculated in integer currency cents and assign any fractional penny remainder to the largest line item, ensuring third-party provider sums strictly match TotalCents without rounding discrepancies."),
       h2('Multi-Carrier Shipping Connectors'),

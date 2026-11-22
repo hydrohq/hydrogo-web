@@ -122,8 +122,8 @@ data/hydro.db`, 'DSN examples'),
         ['`geoip.database_path`, `geoip.trusted_proxy_cidrs`', 'Optional offline GeoIP database and the proxy ranges that may supply location headers.'],
         ['`observability.sentry_dsn`', 'Sentry or GlitchTip DSN for error reporting.'],
       ),
-      h2('webhooks and backup'),
-      p("`webhooks` is a list of outgoing endpoints; see [Caching and webhooks](doc:frontends/caching-and-webhooks). Scheduled cloud backups use the `backup` block."),
+      h2('audit, webhooks and backup'),
+      p("`audit.chain: true` enables the SHA-256 hash chain verified by `hydro audit verify`. `webhooks` is a list of outgoing endpoints (set `allow_pii: true` on an endpoint to allow topics that carry user PII); see [Caching and webhooks](doc:frontends/caching-and-webhooks). Scheduled cloud backups use the `backup` block."),
       code('yaml', `audit:
   log_request_bodies: true
   chain: true               # SHA-256 hash chain verified via hydro audit verify
@@ -138,6 +138,11 @@ backup:
   retention_days: 30
   hour_utc: 3`),
       note("`backup.enabled: true` requires configured S3-compatible credentials, a `retention_days` between 1 and 3650 and an `hour_utc` between 0 and 23. Otherwise the config fails validation."),
+      h2('commerce'),
+      p("Order and cart guardrails for the commerce module:"),
+      code('yaml', `commerce:
+  max_pending_orders_per_ip: 10
+  max_line_quantity: 100`),
       h2('Other blocks'),
       ul(
         "`tenancy` (`enabled`, `require_host`, `hosts`) maps hostnames to tenants for multi-tenant deployments.",
@@ -208,6 +213,7 @@ backup:
         ['`HYDRO_WEBHOOK_URL`, `HYDRO_WEBHOOK_SECRET`, `HYDRO_WEBHOOK_TOPICS`', 'A single webhook endpoint without editing YAML'],
         ['`HYDRO_SEO_OG_CACHE_DIR`, `HYDRO_SEO_FONTS_DIR`', '`seo.og_cache_dir`, `seo.fonts_dir`'],
         ['`HYDRO_ANALYTICS_NO_COOKIE_ENABLED`, `HYDRO_ANALYTICS_HASH_KEY`', '`analytics.*`'],
+        ['`HYDRO_COMMERCE_MAX_PENDING_ORDERS_PER_IP`', '`commerce.max_pending_orders_per_ip`'],
         ['`HYDRO_SENTRY_DSN`', '`observability.sentry_dsn`'],
         ['`HYDRO_BACKUP_SIGNING_SEED`', 'Hex seed (64 characters) that signs backup manifests'],
       ),
@@ -248,6 +254,8 @@ HYDRO_SMTP_FROM=noreply@example.com`, '.env'),
         ['`site`', 'Site settings, navigation, redirects, forms, sitemap and maintenance mode.'],
         ['`news`', 'News articles, categories, tags and scheduled publishing.'],
         ['`collections`', 'The engine behind YAML content types.'],
+        ['`commerce`', 'Cart, checkout, orders, inventory reservations, and payment reconciliation.'],
+        ['`seo`', 'Open Graph image rendering cache and custom font configuration.'],
         ['`analytics`', 'Opt-in, privacy-friendly traffic summaries.'],
       ),
       h2('Capacity profiles'),
