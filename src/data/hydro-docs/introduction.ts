@@ -28,8 +28,12 @@ export const introduction: DocSection = {
         ['Zero build on content publish', 'Publishing in the admin is live on the next request without rebuilding your backend or frontend. See [Zero build on publish](doc:introduction/architecture#zero-build-on-publish).'],
       ),
       h2('Is it a fit?'),
-      p("HydroGo suits marketing sites, blogs, documentation sites, news portals and mobile app backends where editors need a friendly admin and developers want a small, predictable API and a simple deployment."),
-      tip("If your need is \"a few structured collections plus pages and media\", start with a preset and a couple of YAML files. Reach for custom Go modules only when behaviour, not just data, is different."),
+      p("HydroGo suits marketing sites, blogs, documentation portals, e-commerce storefronts, mobile app backends, and **internal operations tools such as CRM and ERP-Lite**."),
+      ul(
+        "**CRM (`hydro new --preset crm`):** Ships with `companies`, `contacts`, `deals`, and `activities` schemas plus full request-body audit logging.",
+        "**ERP-Lite (`hydro new --preset erp-lite`):** Ships with `products`, `warehouses`, `accounts`, `sales_orders`, `order_lines`, `invoices`, `invoice_lines`, `payments`, and `period_closings`, backed by tamper-evident hash-chained audit logs (`hydro audit verify`), RBAC, PostgreSQL RLS, and CSV/XLSX import/export.",
+      ),
+      tip("For SMB CRM, dealer/inventory tracking, and order workflows, start directly with the `crm` or `erp-lite` YAML presets. For heavy statutory double-entry accounting or MRP manufacturing, add custom Go modules or regional e-invoicing bridges."),
       h2('Where to go next'),
       cards(
         { title: 'Install', text: 'Windows installer, install script, Docker or build from source.', href: '#/docs/getting-started/install' },

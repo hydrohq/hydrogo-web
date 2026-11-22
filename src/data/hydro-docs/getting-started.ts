@@ -86,7 +86,7 @@ export const gettingStarted: DocSection = {
       'Presets',
       "The twelve starting points for hydro new, which modules they enable and which content types they copy into your project.",
       p("A preset is a starting point: a list of enabled modules and a set of stock content types copied into your project's `content-types/` folder. Everything is plain files afterwards, so you can delete types you do not need and add your own."),
-      note("`commerce`, `blog`, and `news` enable dedicated domain modules (`commerce`, `news`, `members`). `crm`, `erp-lite`, `boutique`, `restaurant`, and `saas` are **starter YAML schema packs** built on `collections` so you can customize or extend them without fixed module logic."),
+      note("`commerce`, `blog`, and `news` enable dedicated domain modules (`commerce`, `news`, `members`). `crm`, `erp-lite`, `boutique`, `restaurant`, and `saas` are **starter YAML schema packs** built on `collections` (with `audit.log_request_bodies` enabled on `crm`, and tamper-evident `audit.chain` enabled on `erp-lite`) so you can customize or extend them without fixed module logic."),
       code('bash', "hydro new --list-presets"),
       table(
         ['Preset', 'For', 'Content types copied'],
