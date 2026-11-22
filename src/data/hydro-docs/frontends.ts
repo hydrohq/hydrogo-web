@@ -78,15 +78,16 @@ const { data } = await res.json();`),
 
     page(
       'sveltekit-starter',
-      'SvelteKit starter',
-      "A small server-rendered site on the HydroGo API: the recommended shape for a real frontend.",
-      p("HydroGo Core ships no frontend starters; it is a headless CMS you pair with any frontend. A server-rendered frontend (for example SvelteKit with `adapter-node`) gives search engines and link-preview bots complete HTML, and a publish in the admin is live on the next request without any content build step."),
-      h2('Run it'),
-      code('bash', `cd path/to/hydrohq-cloud/examples/sveltekit-starter
-cp .env.example .env     # point HYDRO_API_ORIGIN at your HydroGo
+      'SSR frontend guide',
+      "How to pair a server-rendered frontend (SvelteKit, Next.js, Astro, Nuxt) with the HydroGo API.",
+      p("HydroGo Core ships as a headless backend CMS without bundled frontend themes, so you can pair it with any framework. A server-rendered frontend gives search engines and link-preview bots complete HTML, and a publish in the admin is live on the next request without a rebuild."),
+      h2('Quick setup with AI assistants'),
+      p("Every project created with `hydro new` includes an `AGENTS.md` file describing your `content-types/*.yaml`, API endpoints, and CSRF rules. You can also feed `https://hydrogo.dev/llms-full.txt` or connect the HydroGo MCP server directly to your AI editor to scaffold your frontend."),
+      code('bash', `npm create svelte@latest my-frontend
+cd my-frontend
+# Point HYDRO_API_ORIGIN=http://127.0.0.1:8080 in your server env
 npm install
-npm run dev              # http://localhost:5173
-npm run build && npm start   # production server on :3000`),
+npm run dev`),
       table(
         ['Variable', 'Meaning'],
         ['`HYDRO_API_ORIGIN`', 'Where HydroGo runs. Server-side only, never sent to the browser.'],

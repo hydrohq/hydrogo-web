@@ -74,7 +74,7 @@ export const gettingStarted: DocSection = {
       code('bash', "hydro content-type new recipes\n# edit content-types/recipes.yaml, then:\nhydro content-type validate\nhydro serve --config config.yaml"),
       p("The admin now has screens at `/admin/content/recipes` and, with `public: true`, the API serves `/api/v1/content/recipes`. See [Content types](doc:content-types/overview)."),
       h2('5. Build your site'),
-      p("Use the API from any frontend. Two starting points are the typed [`@hydrogo/client`](doc:frontends/client) and the server-rendered [SvelteKit starter](doc:frontends/sveltekit-starter)."),
+      p("Use the API from any frontend. Every scaffolded project includes an `AGENTS.md` guide for AI coding assistants, and you can pair it with [`@hydrogo/client`](doc:frontends/client) or the [SSR frontend guide](doc:frontends/sveltekit-starter)."),
       h2('Use it in the current directory'),
       p("`hydro init` does the same as `hydro new` but scaffolds into the current directory and accepts the same options."),
       code('bash', "mkdir mysite && cd mysite\nhydro init --preset corporate --admin-email you@example.com"),
