@@ -191,24 +191,24 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">JSON API (c=32..256)</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">3,198 req/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p50 8.9 ms · 144% CPU · 115 MB RSS</div>
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Sub-Millisecond k6 Reads</div>
+          <div class="mt-2 text-2xl font-bold text-[#00add8]">0.48 ms p95</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">250 req/s k6 (0.56 ms @ 1,500/s) · predictable cached &amp; public reads.</div>
         </div>
         <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Cached HTML (PublicHTMLCache)</div>
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Shedding, Not Crashing</div>
+          <div class="mt-2 text-2xl font-bold text-pb-text dark:text-white">503 Backpressure</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">MaxInFlightHTTP=300 · no OOM crashes or unbounded queues on spikes.</div>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Low-Footprint Efficiency</div>
+          <div class="mt-2 text-2xl font-bold text-[#00add8]">38-42 MB RSS</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">k6 Go binary RSS · 186 MB full Go + SSR cgroup peak under heavy burst.</div>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Cached HTML &amp; JSON API</div>
           <div class="mt-2 text-2xl font-bold text-[#00add8]">5,581 req/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">wrk c=128 · p50 21.1 ms · Postgres 16</div>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Node SSR + Go API</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">1,604 req/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p50 18.5 ms · Node 4.6% CPU / 89 MB</div>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">k6 burst &amp; writes</div>
-          <div class="mt-2 text-2xl font-bold text-pb-text dark:text-white">1,500 / 864/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">k6 p95 0.56 ms · writes p95 99.9 ms</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">PublicHTMLCache (3,153/s uncached JSON) · wrk c=128 on Postgres 16.</div>
         </div>
       </div>
     </div>
