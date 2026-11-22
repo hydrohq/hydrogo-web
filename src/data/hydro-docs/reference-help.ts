@@ -95,7 +95,7 @@ export const referenceHelp: DocPage[] = [
     h3('How do I move from SQLite to PostgreSQL?'),
     p("Export with `hydro portable export`, create and migrate the new database, then `hydro portable import --dry-run` followed by `--confirm`."),
     h3('Is there a hosted version?'),
-    p("HydroGo is software you run yourself on a VPS, container, or shared server. For organizations wanting turnkey managed infrastructure with zero DevOps, Hydro Cloud provides an official multi-tenant cloud overlay."),
+    p("HydroGo is software you run yourself on a VPS, container, or shared server. For organizations wanting turnkey managed infrastructure with zero DevOps, Hydro Cloud will provide an official multi-tenant cloud overlay. It is not available yet and is coming soon."),
     h2('Admin'),
     h3('Which languages does the admin support?'),
     p("English and Turkish today. Each user picks theirs in My Account, and an administrator sets the project default in Site settings. See [Admin interface language](doc:multi-language/admin-language)."),
