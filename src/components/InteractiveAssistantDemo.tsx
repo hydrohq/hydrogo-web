@@ -55,7 +55,7 @@ const SCENARIOS: Scenario[] = [
       finalPrice: '$256.00',
       stock: 25,
       shippingInfo: 'Global Express • 2-Day Air Available',
-      alertBanner: '⚡ Flash Campaign Active: 20% promotional discount automatically applied at checkout.',
+      alertBanner: 'Flash Campaign Active: 20% promotional discount automatically applied at checkout.',
     },
   },
   {
@@ -85,7 +85,7 @@ const SCENARIOS: Scenario[] = [
       finalPrice: '$208.00 (Net-30)',
       stock: 120,
       shippingInfo: 'Freight Carrier Dispatch • Pallet Delivery',
-      alertBanner: '🏢 Verified Dealer Account: Net-30 credit terms and volume discount applied.',
+      alertBanner: 'Verified Dealer Account: Net-30 credit terms and volume discount applied.',
     },
   },
   {
@@ -114,7 +114,7 @@ const SCENARIOS: Scenario[] = [
       finalPrice: '€295.00',
       stock: 45,
       shippingInfo: 'DHL Express Europe • Duty-Paid',
-      alertBanner: '🌍 European Union Storefront: Localized VAT and EUR settlement enabled.',
+      alertBanner: 'European Union Storefront: Localized VAT and EUR settlement enabled.',
     },
   },
 ];
@@ -154,7 +154,7 @@ export function InteractiveAssistantDemo() {
 
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>MCP Daemon: Ready</span>
           </div>
           <span className="hidden sm:inline font-mono text-[11px] text-pb-hint dark:text-zinc-500">
@@ -317,7 +317,7 @@ export function InteractiveAssistantDemo() {
                 </div>
 
                 {/* Product Visual Mockup (Clean Minimalist Vector Geometry) */}
-                <div className="mt-3 relative h-32 rounded-lg bg-gradient-to-b from-gray-50 to-gray-100 dark:from-zinc-900 dark:to-zinc-950 flex items-center justify-center border border-pb-alt1 dark:border-zinc-800 overflow-hidden">
+                <div className="mt-3 relative h-32 rounded-lg bg-gray-50 dark:bg-zinc-900 flex items-center justify-center border border-pb-alt1 dark:border-zinc-800 overflow-hidden">
                   <svg viewBox="0 0 160 100" className="h-24 w-auto stroke-[#00add8] fill-none" strokeWidth="1.5">
                     {/* Watch case / hardware silhouette */}
                     <circle cx="80" cy="50" r="32" stroke="currentColor" className="text-zinc-400 dark:text-zinc-600" />
@@ -346,7 +346,7 @@ export function InteractiveAssistantDemo() {
                 {/* Price Row */}
                 <div className="mt-3 pt-3 border-t border-pb-alt1 dark:border-pb-dark-border flex items-baseline justify-between">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-mono text-xl font-extrabold text-pb-text dark:text-white">
+                    <span className="font-mono text-xl font-bold text-pb-text dark:text-white">
                       {scenario.product.finalPrice}
                     </span>
                     {scenario.product.originalPrice !== scenario.product.finalPrice && (

@@ -25,8 +25,9 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           <code class="truncate max-w-[210px] sm:max-w-none">curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh</code>
           <button
             type="button"
-            onclick="navigator.clipboard.writeText('curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh'); this.innerText = 'Copied';"
-            class="ml-1 shrink-0 rounded bg-white px-2 py-0.5 text-[11px] font-semibold border border-pb-alt1 hover:bg-pb-alt1 dark:bg-white/10 dark:border-white/10 dark:text-zinc-200 cursor-pointer transition"
+            id="copy-install-btn"
+            data-copy="curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh"
+            class="ml-1 shrink-0 rounded bg-white px-2 py-0.5 text-[11px] font-semibold border border-pb-alt1 hover:bg-pb-alt1 dark:bg-white/10 dark:border-white/10 dark:text-zinc-200 cursor-pointer transition-colors"
           >
             Copy
           </button>
@@ -40,7 +41,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           rel="noreferrer"
           class="pb-btn pb-btn-outline px-4 py-2"
         >
-          <span>GitHub ★</span>
+          <span>GitHub</span>
         </a>
       </div>
 
@@ -310,9 +311,22 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           <span>Read the Documentation →</span>
         </a>
         <a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="pb-btn pb-btn-outline px-6 py-2">
-          <span>Star on GitHub ★</span>
+          <span>Star on GitHub</span>
         </a>
       </div>
     </div>
   </section>
+
+  <script>
+    const copyBtn = document.getElementById('copy-install-btn');
+    if (copyBtn instanceof HTMLButtonElement) {
+      copyBtn.addEventListener('click', () => {
+        const text = copyBtn.dataset.copy;
+        if (!text) return;
+        navigator.clipboard?.writeText(text).then(() => {
+          copyBtn.textContent = 'Copied';
+        });
+      });
+    }
+  </script>
 </BaseLayout>
