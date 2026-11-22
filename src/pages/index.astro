@@ -65,25 +65,14 @@ import { HeroCodeTabs } from '../components/HeroCodeTabs';
       </div>
 
             <div class="relative max-w-5xl mx-auto mt-12 text-left">
-                <div class="absolute -top-10 sm:-top-14 md:-top-16 right-3 sm:right-6 md:right-5 lg:right-6 z-20 w-12 sm:w-16 md:w-20 pointer-events-none drop-shadow-sm transition-transform hover:-translate-y-1">
-          <img src="/images/gophers/burton.svg" alt="HydroGo Gopher mascot" class="w-full h-auto block" />
-        </div>
-
-                <div class="relative z-10 rounded-xl sm:rounded-2xl border border-pb-alt1 bg-white shadow-2xl overflow-hidden dark:border-white/10 dark:bg-[#11141c] w-full">
-                    <div class="flex items-center justify-between border-b border-pb-alt1 bg-pb-base px-3.5 sm:px-4 py-2.5 sm:py-3 dark:border-white/10 dark:bg-[#161a22]">
-            <div class="flex items-center gap-2">
-              <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-red-400/80" />
-              <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-400/80" />
-              <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-400/80" />
-              <span class="ml-2 font-mono text-[11px] sm:text-xs text-pb-hint dark:text-zinc-400 hidden sm:inline">
-                http://127.0.0.1:8080/admin • HydroGo Studio
-              </span>
-            </div>
-            <div class="flex items-center gap-2 pr-14 sm:pr-24">
-              <span class="rounded bg-[#00add8]/15 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#00add8]">
-                v0.5.0 Embedded Svelte 5 SPA
-              </span>
-            </div>
+                <div class="relative z-10 rounded-xl sm:rounded-2xl border border-pb-alt1 bg-white shadow-xl overflow-hidden dark:border-white/10 dark:bg-[#11141c] w-full">
+                    <div class="flex items-center justify-between border-b border-pb-alt1 bg-pb-base px-4 py-2.5 dark:border-white/10 dark:bg-[#161a22]">
+            <span class="font-mono text-xs text-pb-hint dark:text-zinc-400">
+              http://127.0.0.1:8080/admin
+            </span>
+            <span class="rounded bg-[#00add8]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#00add8]">
+              v0.5.0 Embedded Svelte 5 Studio
+            </span>
           </div>
 
                     <div class="relative w-full overflow-hidden bg-[#0d1017]">
@@ -134,37 +123,25 @@ import { HeroCodeTabs } from '../components/HeroCodeTabs';
       </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">01 / STORAGE</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">Multi-Dialect Database DAO</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
-            Run embedded SQLite in WAL mode for local prototypes, or plug in native PostgreSQL and MySQL/MariaDB for large transactional systems without changing application code.
+                <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">Multi-dialect storage</h3>
+          <p class="mt-2.5 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
+            Start with embedded SQLite in WAL mode, or connect PostgreSQL (with forced Row-Level Security) and MySQL without changing application code.
           </p>
-          <div class="mt-4 pt-3 border-t border-pb-alt1 dark:border-white/10 font-mono text-[11px] text-pb-hint dark:text-zinc-500">
-            <span>SQLite WAL • Postgres • MySQL • Adapters</span>
-          </div>
         </div>
 
-                <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">02 / MODELING</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">One YAML file, a full admin panel</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
-            Describe a content type in one YAML file. HydroGo derives the storage, validation, admin screens (list, search, filters, edit form, drafts, revisions) and a public REST API from it. No Go or Svelte code needed.
+                <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">Declarative YAML schemas</h3>
+          <p class="mt-2.5 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
+            Describe a content type in one YAML file. HydroGo derives the storage, validation, admin screens (drafts, revisions, filters) and REST + SSE APIs.
           </p>
-          <div class="mt-4 pt-3 border-t border-pb-alt1 dark:border-white/10 font-mono text-[11px] text-pb-hint dark:text-zinc-500">
-            <span>1 YAML file • Admin screens • REST API</span>
-          </div>
         </div>
 
-                <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">03 / AI TOOLING</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">Autonomous MCP Agent Layer</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
-            Native Model Context Protocol server lets AI agents (Claude, Cursor, Copilot) inspect schemas, execute filtered queries, and invoke actions with authorization guards.
+                <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">Native MCP server</h3>
+          <p class="mt-2.5 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
+            Built-in <code class="font-mono text-xs">hydro mcp</code> lets Cursor, Windsurf, and Claude Desktop inspect schemas, manage records, and verify audit chains.
           </p>
-          <div class="mt-4 pt-3 border-t border-pb-alt1 dark:border-white/10 font-mono text-[11px] text-pb-hint dark:text-zinc-500">
-            <span>Model Context Protocol • SSE & stdio</span>
-          </div>
         </div>
       </div>
     </div>
@@ -185,35 +162,29 @@ import { HeroCodeTabs } from '../components/HeroCodeTabs';
         </p>
       </div>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">01 / DELIVERY</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">Transactional outbox</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Events and webhooks are written in the same database transaction as the change, then delivered by a worker. A crash never leaves a change without its event.</p>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">Transactional outbox</h3>
+          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Events and webhooks are written in the same database transaction as the change, then delivered by a worker. A crash never leaves a change without its event.</p>
         </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">02 / SAFE RETRIES</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">Idempotent checkout</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">A client-supplied key is bound to the cart that used it. A retried request returns the same order instead of creating a second one.</p>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">Idempotent checkout</h3>
+          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">A client-supplied key is bound to the cart that used it. A retried request returns the same order instead of creating a second one.</p>
         </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">03 / FAILURE HANDLING</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">Backoff and dead letters</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Failed deliveries retry with exponential backoff. Jobs that keep failing are set aside for operator review and can be requeued from the admin.</p>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">Backoff and dead letters</h3>
+          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Failed deliveries retry with exponential backoff. Jobs that keep failing are set aside for operator review and can be requeued from the admin.</p>
         </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">04 / ISOLATION</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">Tenant isolation</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Tenant filters in every query, backed on PostgreSQL by forced row-level security that fails closed.</p>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">Tenant isolation</h3>
+          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Tenant filters in every query, backed on PostgreSQL by forced row-level security that fails closed.</p>
         </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">05 / INTEGRITY</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">Tamper-evident audit log</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Audit events are linked into a hash chain. hydro audit verify recomputes it and fails loudly when anything was changed.</p>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">Tamper-evident audit log</h3>
+          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Audit events are linked into a hash chain. <code class="font-mono text-xs">hydro audit verify</code> recomputes it and fails loudly when anything was changed.</p>
         </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">06 / DEPLOYMENT</div>
-          <h3 class="font-bold text-base text-pb-text dark:text-white">One binary, checked at compile time</h3>
-          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Server, embedded Svelte admin and assets in one Go executable over SQLite, PostgreSQL or MySQL. Type errors surface at build, not in production.</p>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
+          <h3 class="font-semibold text-base text-pb-text dark:text-white">One binary, checked at build</h3>
+          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Server, embedded Svelte admin and assets in one Go executable over SQLite, PostgreSQL or MySQL. Type errors surface at build, not in production.</p>
         </div>
       </div>
     </div>
