@@ -124,9 +124,13 @@ data/hydro.db`, 'DSN examples'),
       ),
       h2('webhooks and backup'),
       p("`webhooks` is a list of outgoing endpoints; see [Caching and webhooks](doc:frontends/caching-and-webhooks). Scheduled cloud backups use the `backup` block."),
-      code('yaml', `webhooks:
+      code('yaml', `audit:
+  log_request_bodies: true
+  chain: true               # SHA-256 hash chain verified via hydro audit verify
+webhooks:
   - id: frontend-rebuild
     url: https://ci.example.com/hooks/rebuild
+    allow_pii: false        # required true for topics carrying user PII (e.g. user.invited)
     topics: [page.published, news.published, news.retracted]
 backup:
   enabled: false
@@ -161,6 +165,9 @@ backup:
         ['`HYDRO_DATABASE_DSN`', '`database.dsn`'],
         ['`HYDRO_SQLITE_EXTERNAL_WRITE_WATCH`', '`database.sqlite_external_write_watch`'],
         ['`HYDRO_REDIS_URL`, `HYDRO_REDIS_KEY_PREFIX`', '`redis.url`, `redis.key_prefix`'],
+        ['`HYDRO_HEALTHCHECK_URL`', 'Target URL probed by `hydro healthcheck` (default `http://127.0.0.1:8080/healthz`).'],
+        ['`HYDRO_OTEL_ENABLED`', 'Enable OpenTelemetry tracing export when configured.'],
+        ['`HYDRO_OAUTH_*`, `HYDRO_MEMBER_OAUTH_*`', 'Staff and member OAuth/OIDC provider client IDs, secrets, and redirect URLs.'],
         ['`HYDRO_ADMIN_PASSWORD`', 'Password for the admin user created by `hydro new` or `hydro init`.'],
       ),
       h2('Security'),

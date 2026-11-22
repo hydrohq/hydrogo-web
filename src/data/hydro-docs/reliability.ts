@@ -22,7 +22,7 @@ export const reliability: DocSection = {
       h2('Isolation and integrity'),
       table(
         ['Mechanism', 'What it does'],
-        ['**Tenant isolation**', 'Tenant filters in every query, backed on PostgreSQL by row-level security that is forced on the tenant tables and fails closed (decision 0032).'],
+        ['**Tenant isolation**', 'Application-layer tenant-scoped query filters (`RequireTenantScope`) across SQLite, MySQL, and PostgreSQL, backed on PostgreSQL by forced row-level security (`RLS`) that fails closed (decision 0032).'],
         ['**Tamper-evident audit log**', 'Every audit event is linked into a per-tenant hash chain (`prev_hash`, `chain_hash`). `hydro audit verify` recomputes the chains and exits non-zero when they do not add up; a head printed earlier can be used as an anchor to prove the chain was not truncated.'],
       ),
       h2('Architecture'),

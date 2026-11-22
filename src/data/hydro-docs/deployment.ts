@@ -113,25 +113,26 @@ hydro doctor --config /srv/mysite/config.yaml`),
       'Docker',
       "Run the published image, or the production Compose stack with Caddy, PostgreSQL and Redis.",
       h2('Run the image'),
-      code('bash', 'docker run -p 8080:8080 -v "$PWD/config.yaml:/app/config.yaml:ro" -v hydro-data:/app/data ghcr.io/hydrohq/hydrogo:latest'),
+      code('bash', 'docker run -p 8080:8080 -e HYDRO_HTTP_ADDRESS=0.0.0.0:8080 -v "$PWD/config.yaml:/app/config.yaml:ro" -v hydro-data:/app/data ghcr.io/hydrohq/hydrogo:latest'),
       p("Images are published to `ghcr.io/hydrohq/hydrogo` for linux/amd64 and arm64. Tags follow releases (`v0.2.0`) and `latest`; pre-release tags (with a hyphen, like `v0.2.0-rc.1`) never move `latest`. Pin a version in production."),
-      p("Mount a project folder at `/app` (it holds `config.yaml`, `content-types/` and `data/`), or just a config file at `/app/config.yaml`, and keep the data on a volume:"),
+      p("Mount a project folder at `/app` (it holds `config.yaml`, `content-types/` and `data/`), or just a config file at `/app/config.yaml`, and set `HYDRO_HTTP_ADDRESS=0.0.0.0:8080` so Docker port forwarding can reach the container (the binary defaults to `127.0.0.1:8080`):"),
       code('bash', `docker run -d --name hydrogo -p 8080:8080 \\
   -v "$(pwd)":/app \\
+  -e HYDRO_HTTP_ADDRESS=0.0.0.0:8080 \\
   -e HYDRO_PUBLIC_ORIGIN=https://cms.example.com \\
   ghcr.io/hydrohq/hydrogo:v0.2.0`),
-      note("The Dockerfile in `deploy/` builds a non-root image whose working directory is `/var/lib/hydrogo`. Whichever image you use, the rule is the same: mount a persistent volume where your `database.dsn` and `media.dir` point."),
+      note("The `Dockerfile` uses `WORKDIR /app` and runs as non-root user `hydro`. Always mount a persistent volume where your `database.dsn` and `media.dir` point."),
       h2('Production Compose stack'),
       p("`deploy/docker-compose.prod.yml` is a complete example: Caddy for TLS, HydroGo, PostgreSQL and Redis on a private network, with credentials supplied as Docker secrets. The entrypoint reads secret files and exports the matching `HYDRO_*` variables (database DSN, Redis URL, MFA key, S3 and SMTP credentials)."),
       code('bash', `cd deploy
-export HYDRO_PUBLIC_HOST=cms.example.com
+export HYDRO_PUBLIC_ORIGIN=https://cms.example.com
 docker compose -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.prod.yml ps`),
       ul(
-        "The app container runs as a non-root user (`10001`).",
+        "The app container runs as a non-root user.",
         "Its health check calls `GET /readyz`; Caddy waits for it before accepting traffic.",
         "Run `hydro migrate` as an explicit operator step before starting a new version; runtime start-up does not apply schema changes on its own in this stack.",
-        "Roll back by redeploying the previous image tag, never by deleting tables.",
+        "Because migrations are forward-only, rolling back an image tag only works if the database schema is backwards-compatible; otherwise restore a database snapshot/backup first.",
       ),
       h2('Docker health check'),
       p("The binary has a built-in probe usable in `HEALTHCHECK` lines without curl: `hydro healthcheck` requests `http://127.0.0.1:8080/healthz` (override with `HYDRO_HEALTHCHECK_URL`)."),

@@ -50,7 +50,7 @@ hydro serve --config config.yaml`),
       p("Pin a version in automation instead of taking whatever is newest:"),
       code('bash', "HYDRO_VERSION=v0.2.0 sh install.sh\n# or the matching image tag\ndocker pull ghcr.io/hydrohq/hydrogo:v0.2.0"),
       h2('Rolling back'),
-      p("`hydro migrate` takes a snapshot of a **SQLite** database before it applies anything. If the upgrade misbehaves, restore it:"),
+      p("`hydro rollback` restores a pre-migration **SQLite database snapshot** (whereas `hydro upgrade rollback` restores the previous `.prev` **Go binary**). `hydro migrate` takes a snapshot of a **SQLite** database before it applies anything. If the upgrade misbehaves, restore it:"),
       code('bash', "hydro rollback --snapshot PATH --confirm --config config.yaml"),
       ul(
         "Reinstall the previous binary version first, then run the rollback.",

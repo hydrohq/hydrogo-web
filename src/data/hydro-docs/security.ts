@@ -21,7 +21,7 @@ export const security: DocSection = {
         ['`security.public_api_origins`', 'Your frontend origins', 'Allow cross-origin browser reads of published content only from these origins.'],
         ['`database.dsn`', 'From environment', 'Keep credentials out of files you commit.'],
       ),
-      code('bash', "# generate a suitable 32 byte secret\nopenssl rand -hex 16     # 32 hex characters = 32 bytes of text\nopenssl rand -base64 32"),
+      code('bash', "# generate a 32-byte secret\nopenssl rand -hex 32     # 64 hex characters = 32 bytes\nopenssl rand -base64 32"),
       h2('CSRF protection'),
       p("Browser sessions are protected against cross-site request forgery. The server sets a `hydro_csrf` cookie and requires its value in the `X-CSRF-Token` header on every unsafe request (`POST`, `PUT`, `PATCH`, `DELETE`) that authenticates with the session cookie. Fetch the current token from `GET /csrf-token` or `GET /api/v1/admin/me`. Requests authenticated with a Bearer token or API key do not use cookies and are not subject to CSRF."),
       h2('Cookies'),

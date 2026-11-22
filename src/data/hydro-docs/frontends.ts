@@ -82,7 +82,7 @@ const { data } = await res.json();`),
       "Pair HydroGo with the SvelteKit starter (embeddable into the Go binary for single-binary deploys), selectable storefront themes, or any external headless framework.",
       p("HydroGo supports both **turnkey storefronts** (customizable presets + selectable themes + SvelteKit starter embedded directly into the Go binary via `embed.FS` or `ExternalStorefront`) and **pure headless API** setups (Next.js, Astro, Nuxt, or mobile apps). Publishing content or switching themes in the admin takes effect on the next request without rebuilding."),
       h2('Selectable storefront themes & block blueprints'),
-      p("Storefronts can read the active theme, validated CSS design tokens, and live preview overrides (`?theme_preview=<id>`) from `GET /api/v1/site/themes`, and convert them into CSS custom properties with `themeTokensToCSSVars` from `@hydrogo/client`:"),
+      p("Storefronts can read the active theme, validated CSS design tokens, and live preview overrides (`?theme_preview=<id>`) from `GET /api/v1/site/themes`, and convert them into CSS custom properties with `themeTokensToCSSVars` or `themeTokensToStyleString` from `@hydrogo/client`:"),
       code('ts', `import { themeTokensToStyleString } from '@hydrogo/client';
 
 const res = await fetch(\`\${HYDRO_API_ORIGIN}/api/v1/site/themes\`);
@@ -128,6 +128,9 @@ export async function load({ params }) {
   }
 }`, '+page.server.ts'),
       code('ts', `// src/lib/server/hydro.ts
+import { error } from '@sveltejs/kit';
+import { HydroGoError } from '@hydrogo/client';
+
 export function toHttpError(err: unknown): never {
   if (err instanceof HydroGoError) {
     if (err.status === 404) error(404, 'Not found');
@@ -146,7 +149,8 @@ export default async function Page({ params }: { params: { slug: string } }) {
     { next: { revalidate: 30 } },
   );
   const { data } = await res.json();
-  return <article dangerouslySetInnerHTML={{ __html: data.body }} />;
+  // Sanitize rich-text HTML with DOMPurify/sanitize-html before rendering.
+  return <article dangerouslySetInnerHTML={{ __html: sanitize(data.body) }} />;
 }`),
     ),
 

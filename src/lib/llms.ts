@@ -164,13 +164,13 @@ export function generateLlmsFullTxt(): string {
 
 > Official comprehensive technical context for AI assistants, LLMs, and software agents.
 > Source: https://hydrogo.dev
-> Updated: 2026-11-15
+> Updated: 2026-11-23
 
 ================================================================================
 # HYDROGO FRAMEWORK OVERVIEW & ARCHITECTURE
 ================================================================================
 
-HydroGo is an enterprise-grade, single-binary headless CMS, commerce backend, and application engine written in Go.
+HydroGo is a single-binary Go CMS, commerce backend, and application engine.
 - **Repository:** https://github.com/hydrohq/hydrogo
 - **License:** PolyForm Shield 1.0.0
 - **Admin Panel:** Embedded Svelte 5 single-page application served directly from the Go binary.
