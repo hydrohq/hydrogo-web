@@ -122,19 +122,19 @@ export function generateLlmsTxt(): string {
 
 > The high-performance Go commerce and headless application engine for modern brands.
 
-HydroGo is an open-core, single-binary application engine written in Go. It combines an embedded SQLite/PostgreSQL database, declarative YAML content types, universal shopping cart pipelines, an embedded Svelte admin panel, and an autonomous Model Context Protocol (MCP) AI layer.
+HydroGo is a source-available (PolyForm Shield), single-binary application engine written in Go. It combines an embedded SQLite/PostgreSQL database, declarative YAML content types, universal shopping cart pipelines, an embedded Svelte admin panel, and an autonomous Model Context Protocol (MCP) AI layer.
 
 ## Core URLs
 - [HydroGo Home](https://hydrogo.dev/): Product overview, live interactive demo, architecture, benchmarks.
 - [HydroGo Documentation](https://hydrogo.dev/docs): Full developer guide and API documentation.
-- [GitHub (Open Core)](https://github.com/hydrohq/hydrogo): Community open-core source repository.
+- [GitHub](https://github.com/hydrohq/hydrogo): Source repository.
 - [Arda Labs Studio](https://ardalabs.dev/): Engineering studio and creator of HydroGo.
 
 ## Comprehensive Full Text Context for LLMs
 - [Full Documentation (llms-full.txt)](https://hydrogo.dev/llms-full.txt): Complete, unified markdown export containing all 14 HydroGo sections, code samples, REST API tables, YAML schemas, and MCP specifications.
 
-## Open Core & Modules Ecosystem
-- **Open Core (Free / PolyForm Shield):** Single-binary executable, SQLite WAL / Postgres RLS, REST API, embedded admin panel, cart & catalog.
+## Core & Add-on Modules
+- **Core (free to use under PolyForm Shield):** Single-binary executable, SQLite WAL / Postgres RLS, REST API, embedded admin panel, cart & catalog.
 - **Add-on modules (sold separately):** Payment orchestration gateways, multi-carrier logistics connectors, automated fiscal e-invoicing bridges, B2B wholesale pricing matrices, and ERP sync adapters.
 
 ## Documentation Index

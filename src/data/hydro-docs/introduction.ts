@@ -62,7 +62,7 @@ export const introduction: DocSection = {
         ['Commerce module (`modules/commerce`)', 'Cart, stock reservation, checkout and orders, with provider interfaces for payment gateways, shipping and invoicing.'],
       ),
       h2('Core and optional extensions'),
-      p("HydroGo follows an open-core architecture:"),
+      p("HydroGo is source-available: a core under the PolyForm Shield license plus optional add-ons."),
       ul(
         "**HydroGo Core:** The standalone, PolyForm Shield licensed engine containing the complete CMS, embedded Svelte 5 admin studio, YAML content engine, and commerce core.",
         "**Add-on modules:** Optional commercial extensions (payment gateways, shipping carriers, e-invoicing) distributed separately and applied at build time. Core works without them.",

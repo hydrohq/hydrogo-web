@@ -12,7 +12,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
       </div>
 
             <h1 class="font-bold text-3xl sm:text-5xl lg:text-6xl text-pb-text dark:text-white tracking-tight leading-[1.12] max-w-4xl mx-auto">
-        Open source Go backend in 1 binary
+        Source-available Go backend in 1 binary
       </h1>
 
       <p class="mt-5 text-sm sm:text-base lg:text-lg text-pb-hint dark:text-zinc-400 leading-relaxed max-w-2xl mx-auto">
@@ -241,6 +241,55 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
     </div>
   </section>
 
+    <section id="reliability" class="py-16 lg:py-20 border-t border-pb-alt1 dark:border-white/10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl mb-12 text-left">
+        <div class="font-mono text-xs font-semibold text-[#00add8] mb-2 uppercase tracking-wider">
+          Reliability
+        </div>
+        <h2 class="font-bold text-2xl sm:text-3xl text-pb-text dark:text-white tracking-tight">
+          Built to stay correct when things fail
+        </h2>
+        <p class="mt-3 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
+          Networks drop, processes crash and third parties time out. These are the mechanisms HydroGo uses so your data stays consistent anyway.
+          <a href="/docs" class="underline underline-offset-2 hover:text-pb-text dark:hover:text-white">Read the engineering guarantees in the docs</a>.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">01 / DELIVERY</div>
+          <h3 class="font-bold text-base text-pb-text dark:text-white">Transactional outbox</h3>
+          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Events and webhooks are written in the same database transaction as the change, then delivered by a worker. A crash never leaves a change without its event.</p>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">02 / SAFE RETRIES</div>
+          <h3 class="font-bold text-base text-pb-text dark:text-white">Idempotent checkout</h3>
+          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">A client-supplied key is bound to the cart that used it. A retried request returns the same order instead of creating a second one.</p>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">03 / FAILURE HANDLING</div>
+          <h3 class="font-bold text-base text-pb-text dark:text-white">Backoff and dead letters</h3>
+          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Failed deliveries retry with exponential backoff. Jobs that keep failing are set aside for operator review and can be requeued from the admin.</p>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">04 / ISOLATION</div>
+          <h3 class="font-bold text-base text-pb-text dark:text-white">Tenant isolation</h3>
+          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Tenant filters in every query, backed on PostgreSQL by forced row-level security that fails closed.</p>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">05 / INTEGRITY</div>
+          <h3 class="font-bold text-base text-pb-text dark:text-white">Tamper-evident audit log</h3>
+          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Audit events are linked into a hash chain. hydro audit verify recomputes it and fails loudly when anything was changed.</p>
+        </div>
+        <div class="rounded-xl border border-pb-alt1 bg-pb-base/50 p-6 dark:border-white/10 dark:bg-[#11141c]">
+          <div class="font-mono text-xs font-semibold text-[#00add8] mb-3">06 / DEPLOYMENT</div>
+          <h3 class="font-bold text-base text-pb-text dark:text-white">One binary, checked at compile time</h3>
+          <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">Server, embedded Svelte admin and assets in one Go executable over SQLite, PostgreSQL or MySQL. Type errors surface at build, not in production.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
     <section id="open-core" class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14]">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-3xl mb-12 text-left">
@@ -248,10 +297,10 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           Distribution & Licensing
         </div>
         <h2 class="font-bold text-2xl sm:text-3xl text-pb-text dark:text-white tracking-tight">
-          Transparent, developer-first open core
+          Transparent, developer-first source-available core
         </h2>
         <p class="mt-3 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-          Free and open source for developers and independent teams. Commercial pluggable add-ons and managed instances for enterprise production deployments.
+          Source available and free to use for your own sites and client projects under the PolyForm Shield license. Commercial pluggable add-ons and managed instances for enterprise production deployments.
         </p>
       </div>
 
@@ -265,7 +314,7 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
               <span class="text-xs font-mono font-semibold text-[#00add8]">100% Free</span>
             </div>
 
-            <h3 class="mt-4 text-base font-bold text-pb-text dark:text-white">Open Core Engine</h3>
+            <h3 class="mt-4 text-base font-bold text-pb-text dark:text-white">Core Engine</h3>
             <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
               Self-host without license keys on any VPS, cloud instance, or bare-metal server under the PolyForm Shield License.
             </p>

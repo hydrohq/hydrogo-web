@@ -11,6 +11,7 @@ import { frontends } from './frontends';
 import { multiLanguage } from './multi-language';
 import { mcp } from './mcp';
 import { security } from './security';
+import { reliability } from './reliability';
 import { deployment } from './deployment';
 import { upgrading } from './upgrading';
 import { reference } from './reference';
@@ -27,6 +28,7 @@ export const sections: DocSection[] = [
   multiLanguage,
   mcp,
   security,
+  reliability,
   deployment,
   upgrading,
   reference,
