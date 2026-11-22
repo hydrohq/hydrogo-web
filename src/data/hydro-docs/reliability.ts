@@ -56,6 +56,8 @@ export const reliability: DocSection = {
         ['`GET /api/v1/site/settings`', '`20,018 req/s`', '`2.23 ms`', '`5.11 ms`', '`6.78 ms`'],
         ['`GET /api/v1/pages?locale=en`', '`16,351 req/s`', '`2.73 ms`', '`6.31 ms`', '`8.28 ms`'],
         ['`GET /api/v1/site/themes`', '`7,569 req/s`', '`5.92 ms`', '`13.30 ms`', '`17.72 ms`'],
+        ['Idle resource usage (`hydro serve --dev`)', '`0.0%` CPU / `~106 MB` RSS', '-', '-', '-'],
+        ['Under load (16-worker `/api/v1/pages`)', '`~155-168%` CPU (~1.6 cores) / `~172 MB` peak RSS', '-', '-', '-'],
       ),
       note("Loopback benchmarks isolate Go HTTP routing, middleware, JSON serialization, and database read/write overhead without WAN latency, TLS termination, or external payment gateway calls (in real-world bursts, external payment APIs and worker pools become the bottleneck before HTTP serving)."),
       note("Some features in this list are available only with the add-on modules or Hydro Cloud (coming soon). The mechanisms above are part of the core."),

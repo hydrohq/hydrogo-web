@@ -196,19 +196,19 @@ import FrameworkMarquee from '../components/FrameworkMarquee.astro';
           <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p95 0.56 ms · 0.00% errors</div>
         </div>
         <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">VPS writes &amp; footprint</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">864 req/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p95 99.96 ms · ~38-42 MB RSS</div>
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Resource footprint (VPS / M4)</div>
+          <div class="mt-2 text-2xl font-bold text-[#00add8]">~38-42 MB RAM</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">VPS RSS · M4 idle 0.0% CPU, ~106 MB</div>
         </div>
         <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Cold start (M4)</div>
-          <div class="mt-2 text-2xl font-bold text-pb-text dark:text-white">59 ms</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">Process start to /healthz 200</div>
+          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">VPS writes &amp; cold start</div>
+          <div class="mt-2 text-2xl font-bold text-pb-text dark:text-white">864/s · 59 ms</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">Concurrent writes p95 99.96 ms</div>
         </div>
         <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
           <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Loopback API (M4)</div>
           <div class="mt-2 text-2xl font-bold text-[#00add8]">16.3k - 21.7k/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p50 2.0-2.7 ms · 10k reqs</div>
+          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">p50 2.0-2.7 ms · ~1.6 CPU cores load</div>
         </div>
       </div>
     </div>
