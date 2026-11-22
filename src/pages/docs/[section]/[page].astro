@@ -19,7 +19,7 @@ const { sectionTitle, pageTitle, pageDescription } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${pageTitle} — ${sectionTitle} — HydroGo Docs`}
+  title={`${pageTitle} - ${sectionTitle} - HydroGo Docs`}
   description={pageDescription || `HydroGo documentation: ${pageTitle}`}
 >
   <DocsViewer client:load initialSectionId={section} initialPageId={page} />

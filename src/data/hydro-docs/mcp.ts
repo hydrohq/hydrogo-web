@@ -8,7 +8,7 @@ export const mcp: DocSection = {
       'overview',
       'AI Control Plane & MCP',
       "How HydroGo's native Model Context Protocol (MCP) server enables AI coding agents to inspect, model, and mutate schemas at runtime.",
-      p("HydroGo includes a built-in **Model Context Protocol (MCP)** server. This allows AI development agents—such as Cursor, Claude Code, and Claude Desktop—to introspect active collections, generate schema definitions, and mutate records in real time without restarting the Go server."),
+      p("HydroGo includes a built-in **Model Context Protocol (MCP)** server. This allows AI development agents - such as Cursor, Claude Code, and Claude Desktop - to introspect active collections, generate schema definitions, and mutate records in real time without restarting the Go server."),
       p("Every action executed through the MCP interface respects tenant isolation boundaries, runs validations against content schemas, and writes cryptographic audit trails."),
       h2('Why Native MCP?'),
       ul(

@@ -160,7 +160,7 @@ HydroGo is a single-binary application engine written in Go, licensed under Poly
 }
 
 export function generateLlmsFullTxt(): string {
-  let md = `# HydroGo — Complete Technical Documentation
+  let md = `# HydroGo - Complete Technical Documentation
 
 > Official comprehensive technical context for AI assistants, LLMs, and software agents.
 > Source: https://hydrogo.dev
