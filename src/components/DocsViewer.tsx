@@ -730,7 +730,7 @@ export function DocsViewer({
               <ChevronRight className="h-3 w-3" />
               <span>{activeFlat.page.title}</span>
             </div>
-            <h1 className="font-extrabold text-3xl sm:text-4xl text-pb-text dark:text-white tracking-tight">
+            <h1 className="font-bold text-3xl sm:text-4xl text-pb-text dark:text-white tracking-tight">
               {activeFlat.page.title}
             </h1>
             {activeFlat.page.description && (

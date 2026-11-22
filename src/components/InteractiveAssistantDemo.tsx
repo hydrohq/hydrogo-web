@@ -305,7 +305,7 @@ export function InteractiveAssistantDemo() {
 
             {activeTab === 'store' ? (
               /* High-Fidelity Product Card */
-              <div className="rounded-xl border border-pb-alt1 bg-white p-4 shadow-sm dark:border-pb-dark-border dark:bg-pb-dark-card transition-all">
+              <div className="rounded-xl border border-pb-alt1 bg-white p-4 shadow-sm dark:border-pb-dark-border dark:bg-pb-dark-card transition-colors">
                 {/* Product Badge */}
                 <div className="flex items-center justify-between">
                   <span className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${scenario.product.badgeColor}`}>
