@@ -34,7 +34,7 @@ audit:
       table(
         ['Key', 'Default', 'Meaning'],
         ['`profile`', '`compact`', 'Capacity profile: `compact`, `standard` or `distributed`. See [Modules and profiles](doc:configuration/modules-and-profiles).'],
-        ['`modules`', 'per preset', 'Which modules run: `core`, `auth`, `members`, `pages`, `media`, `site`, `news`, `collections`, `analytics`.'],
+        ['`modules`', 'per preset', 'Which modules run: `core`, `auth`, `members`, `pages`, `media`, `site`, `news`, `collections`, `commerce`, `analytics`.'],
         ['`content_types_dir`', '`content-types`', 'Folder with the content type YAML files.'],
         ['`safe_mode`', '`false`', 'Start with a restricted feature set for recovery.'],
       ),

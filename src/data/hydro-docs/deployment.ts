@@ -190,7 +190,7 @@ esac`, 'migrate.cgi (delete after use)'),
       code('bash', `HYDRO_DATABASE_DIALECT=postgres
 HYDRO_DATABASE_DSN=postgres://hydro_app:REPLACE_ME@db.internal:5432/hydro?sslmode=verify-full
 hydro migrate --config config.yaml`),
-      p("Every migration ships SQL for all three dialects, so you can change database later by exporting and importing content (see `hydro portable export` and `hydro portable import`) into a freshly migrated database."),
+      p("Every migration ships SQL for all three dialects, so you can move between SQLite, PostgreSQL and MySQL by running `hydro migrate` on the target database and streaming your data with `hydro portable export --format ndjson --scope all` and `hydro portable import --format ndjson --confirm`."),
       h3('SQLite notes'),
       ul(
         "Keep the database on local disk, not a network share.",

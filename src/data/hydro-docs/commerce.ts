@@ -107,6 +107,12 @@ export const commerce: DocSection = {
         "**Automated invoice drafts:** Pushes validated customer tax IDs, line items, and tax rates directly to connected ERP systems.",
         "**Date & Ledger Standardization:** Invoices are pinned to the operational timezone so financial records remain audit-consistent.",
       ),
+      h2('Messaging & Notifications (Enterprise `hydro-modules`)'),
+      p("Commercial add-on modules (`-tags hydromodules`) extend HydroGo with regional Turkish SMS, IYS compliance, and WhatsApp Business delivery:"),
+      ul(
+        "**SMS (`iletimerkezi` / `netgsm`):** Transactional OTP/order notifications and commercial campaigns with fail-closed **IYS (`BIREYSEL` / `TACIR`)** consent gating.",
+        "**WhatsApp (`whatsapp`):** Meta WhatsApp Cloud API delivery (text, templates, media) plus HMAC-SHA256 webhook signature verification.",
+      ),
       h2('Commerce Reconcile CLI'),
       p("HydroGo includes a built-in consistency engine to detect stale unpaid reservations or missed webhooks:"),
       code('bash', `hydro commerce reconcile --hold 30m --stale-after 15m --limit 100 --json`),
