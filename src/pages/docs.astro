@@ -1,31 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { DocsViewer, type NavSection, type PageNeighbour } from '../components/DocsViewer';
-import { sections, flatPages } from '../data/hydro-docs';
-
-const navSections: NavSection[] = sections.map((sec) => ({
-  id: sec.id,
-  title: sec.title,
-  pages: sec.pages.map((p) => ({ id: p.id, title: p.title })),
-}));
-
-const first = flatPages[0];
-const second = flatPages[1];
-const next: PageNeighbour | undefined = second
-  ? { sectionId: second.section.id, pageId: second.page.id, title: second.page.title }
-  : undefined;
+import { DocsViewer } from '../components/DocsViewer';
 ---
 
 <BaseLayout
   title="HydroGo Documentation — Architecture, REST API, YAML Schemas & MCP"
   description="Official developer documentation for HydroGo. Architecture, single-binary deployment, declarative YAML schemas, REST API, and autonomous MCP AI agent layer."
 >
-  <DocsViewer
-    client:load
-    navSections={navSections}
-    sectionId={first.section.id}
-    sectionTitle={first.section.title}
-    page={first.page}
-    next={next}
-  />
+  <DocsViewer client:load />
 </BaseLayout>

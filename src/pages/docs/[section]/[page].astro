@@ -1,63 +1,26 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { DocsViewer, type NavSection, type PageNeighbour } from '../../../components/DocsViewer';
-import { sections, flatPages } from '../../../data/hydro-docs';
-import type { DocPage } from '../../../data/hydro-docs/types';
+import { DocsViewer } from '../../../components/DocsViewer';
+import { flatPages } from '../../../data/hydro-docs';
 
 export function getStaticPaths() {
-  const navSections: NavSection[] = sections.map((sec) => ({
-    id: sec.id,
-    title: sec.title,
-    pages: sec.pages.map((p) => ({ id: p.id, title: p.title })),
+  return flatPages.map((entry) => ({
+    params: { section: entry.section.id, page: entry.page.id },
+    props: {
+      sectionTitle: entry.section.title,
+      pageTitle: entry.page.title,
+      pageDescription: entry.page.description,
+    },
   }));
-
-  return flatPages.map((entry, idx) => {
-    const prevEntry = flatPages[idx - 1];
-    const nextEntry = flatPages[idx + 1];
-    const prev: PageNeighbour | undefined = prevEntry
-      ? { sectionId: prevEntry.section.id, pageId: prevEntry.page.id, title: prevEntry.page.title }
-      : undefined;
-    const next: PageNeighbour | undefined = nextEntry
-      ? { sectionId: nextEntry.section.id, pageId: nextEntry.page.id, title: nextEntry.page.title }
-      : undefined;
-
-    return {
-      params: { section: entry.section.id, page: entry.page.id },
-      props: {
-        navSections,
-        sectionId: entry.section.id,
-        sectionTitle: entry.section.title,
-        page: entry.page,
-        prev,
-        next,
-      },
-    };
-  });
 }
 
-interface Props {
-  navSections: NavSection[];
-  sectionId: string;
-  sectionTitle: string;
-  page: DocPage;
-  prev?: PageNeighbour;
-  next?: PageNeighbour;
-}
-
-const { navSections, sectionId, sectionTitle, page, prev, next } = Astro.props;
+const { section, page } = Astro.params;
+const { sectionTitle, pageTitle, pageDescription } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${page.title} — ${sectionTitle} — HydroGo Docs`}
-  description={page.description || `HydroGo documentation: ${page.title}`}
+  title={`${pageTitle} — ${sectionTitle} — HydroGo Docs`}
+  description={pageDescription || `HydroGo documentation: ${pageTitle}`}
 >
-  <DocsViewer
-    client:load
-    navSections={navSections}
-    sectionId={sectionId}
-    sectionTitle={sectionTitle}
-    page={page}
-    prev={prev}
-    next={next}
-  />
+  <DocsViewer client:load initialSectionId={section} initialPageId={page} />
 </BaseLayout>
