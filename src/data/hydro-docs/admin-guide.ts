@@ -20,7 +20,7 @@ export const adminGuide: DocSection = {
       h2('Layout'),
       table(
         ['Area', 'What it does'],
-        ['Sidebar', 'Dashboard, Pages, News, Media Library, Members, your content types, Settings, Users and Roles, Telemetry, Audit Log. Collapses to icons; on phones it opens as a drawer.'],
+        ['Sidebar', 'Dashboard, Pages, News, Media Library, Members, your content types, Commerce (only when the `commerce` module is enabled; screens live under `/admin/commerce`), Settings, Users and Roles, Telemetry, Audit Log. Collapses to icons; on phones it opens as a drawer.'],
         ['Quick Create', 'A button at the top of the sidebar for the most common new things: page, article, media upload.'],
         ['Search', 'Global admin search across content (the search box in the header).'],
         ['Notifications', 'In-app notices such as content awaiting attention. Daily digests can be switched on per user.'],
