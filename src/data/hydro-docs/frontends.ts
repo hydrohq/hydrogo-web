@@ -78,9 +78,22 @@ const { data } = await res.json();`),
 
     page(
       'sveltekit-starter',
-      'SSR frontend guide',
-      "How to pair a server-rendered frontend (SvelteKit, Next.js, Astro, Nuxt) with the HydroGo API.",
-      p("HydroGo Core ships as a headless backend CMS without bundled frontend themes, so you can pair it with any framework. A server-rendered frontend gives search engines and link-preview bots complete HTML, and a publish in the admin is live on the next request without a rebuild."),
+      'SvelteKit starter & SSR frontends',
+      "Pair HydroGo with the SvelteKit starter (embeddable into the Go binary for single-binary deploys), selectable storefront themes, or any external headless framework.",
+      p("HydroGo supports both **turnkey storefronts** (customizable presets + selectable themes + SvelteKit starter embedded directly into the Go binary via `embed.FS` or `ExternalStorefront`) and **pure headless API** setups (Next.js, Astro, Nuxt, or mobile apps). Publishing content or switching themes in the admin takes effect on the next request without rebuilding."),
+      h2('Selectable storefront themes & block blueprints'),
+      p("Storefronts can read the active theme, validated CSS design tokens, and live preview overrides (`?theme_preview=<id>`) from `GET /api/v1/site/themes`, and convert them into CSS custom properties with `themeTokensToCSSVars` from `@hydrogo/client`:"),
+      code('ts', `import { themeTokensToStyleString } from '@hydrogo/client';
+
+const res = await fetch(\`\${HYDRO_API_ORIGIN}/api/v1/site/themes\`);
+const { data } = await res.json();
+// Apply data.tokens as inline CSS variables (--hydro-bg, --hydro-accent, ...)
+const rootStyle = themeTokensToStyleString(data.tokens);`),
+      h2('Single-binary embed vs headless'),
+      ul(
+        "**Single-binary deploy:** Build your SvelteKit starter into `internal/storefront/dist` (or configure `ExternalStorefront`) so one Go binary serves the API, Admin Studio, and Storefront together.",
+        "**Headless API:** Run Next.js, Astro, Nuxt, or mobile clients separately against `GET /api/v1/pages`, `/api/v1/news`, `/api/v1/content/{type}`, and `/api/v1/site/themes`.",
+      ),
       h2('Quick setup with AI assistants'),
       p("Every project created with `hydro new` includes an `AGENTS.md` file describing your `content-types/*.yaml`, API endpoints, and CSRF rules. You can also feed `https://hydrogo.dev/llms-full.txt` or connect the HydroGo MCP server directly to your AI editor to scaffold your frontend."),
       code('bash', `npm create svelte@latest my-frontend

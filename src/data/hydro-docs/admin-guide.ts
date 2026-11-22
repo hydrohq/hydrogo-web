@@ -136,6 +136,7 @@ export const adminGuide: DocSection = {
       table(
         ['Tab', 'What you configure'],
         ['General', 'Site name, default meta title and description, home route, favicon, social sharing image and the **Admin language (project default)**.'],
+        ['Themes', 'Select built-in storefront themes (`minimal`, `boutique`, `editorial`, `b2b-catalog`), customize design tokens, preview with `?theme_preview=<id>`, and apply theme block blueprints to the home page.'],
         ['Navigation', 'Menus per locale, ordered and nested.'],
         ['Forms', 'Public forms and their fields (contact, newsletter and so on).'],
         ['Inbox', 'Form submissions with notes, status, and CSV or XLSX export.'],
