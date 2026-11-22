@@ -8,6 +8,13 @@ updates:
       npm-dependencies:
         patterns:
           - "*"
+    # Major bumps need a migration (Tailwind 4 moved its PostCSS plugin and config), so they are
+    # done by hand, not by an automatic PR.
+    ignore:
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "build(deps)"
   - package-ecosystem: github-actions
