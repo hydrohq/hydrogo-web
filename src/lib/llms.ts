@@ -135,7 +135,7 @@ HydroGo is an open-core, single-binary application engine written in Go. It comb
 
 ## Open Core & Modules Ecosystem
 - **Open Core (Free / PolyForm Shield):** Single-binary executable, SQLite WAL / Postgres RLS, REST API, embedded admin panel, cart & catalog.
-- **Enterprise Modules (\`hydro-modules\`):** Payment orchestration gateways, multi-carrier logistics connectors, automated fiscal e-invoicing bridges, B2B wholesale pricing matrices, and ERP sync adapters.
+- **Add-on modules (sold separately):** Payment orchestration gateways, multi-carrier logistics connectors, automated fiscal e-invoicing bridges, B2B wholesale pricing matrices, and ERP sync adapters.
 
 ## Documentation Index
 `;
