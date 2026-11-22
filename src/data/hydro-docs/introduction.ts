@@ -65,7 +65,7 @@ export const introduction: DocSection = {
       p("HydroGo follows an open-core architecture:"),
       ul(
         "**HydroGo Core (`hydrohq/hydrogo`):** The standalone, PolyForm Shield licensed engine containing the complete CMS, embedded Svelte 5 admin studio, YAML content engine, and commerce core.",
-        "**HydroCloud (`hydrohq/hydrocloud`):** A private multi-tenant cloud overlay applied via build tags (`//go:build hydrocloud`). It adds automated tenant orchestration, DNS automation, billing/credits, and multi-tenant admin consoles without duplicating core logic.",
+        "**HydroCloud (`hydrohq/hydrocloud`), coming soon:** A private multi-tenant cloud overlay (not yet available) applied via build tags (`//go:build hydrocloud`). It adds automated tenant orchestration, DNS automation, billing/credits, and multi-tenant admin consoles without duplicating core logic.",
       ),
       h2('Zero build on publish', 'zero-build-on-publish'),
       diagram('publish-flow'),
