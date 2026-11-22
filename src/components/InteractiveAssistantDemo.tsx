@@ -147,7 +147,7 @@ export function InteractiveAssistantDemo() {
           <div className="flex items-center gap-2">
             <Terminal className="h-4 w-4 text-[#00add8]" />
             <span className="font-mono text-xs font-semibold text-pb-hint dark:text-zinc-400">
-              hydro-ea-runtime • Model Context Protocol (MCP v1.24)
+              hydro-ea-runtime • Model Context Protocol (MCP)
             </span>
           </div>
         </div>
@@ -377,7 +377,7 @@ export function InteractiveAssistantDemo() {
                     title: scenario.product.title,
                     final_settlement_price: scenario.product.finalPrice,
                     inventory_remaining: scenario.product.stock,
-                    engine: "hydrogo_core_1.24"
+                    engine: "hydrogo_core_0.5.0"
                   }
                 }, null, 2)}</pre>
               </div>

@@ -225,7 +225,7 @@ export function InteractiveFeatures() {
 
           {/* Footer note */}
           <div className="border-t border-white/10 bg-[#161922] px-4 py-2.5 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-            <span>HydroGo Engine v1.24</span>
+            <span>HydroGo Engine v0.5.0</span>
             <span className="text-[#00add8]">Compiled Go engine</span>
           </div>
         </div>
