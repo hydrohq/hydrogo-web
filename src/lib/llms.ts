@@ -122,7 +122,7 @@ export function generateLlmsTxt(): string {
 
 > The high-performance Go commerce and headless application engine for modern brands.
 
-HydroGo is a source-available (PolyForm Shield), single-binary application engine written in Go. It combines an embedded SQLite/PostgreSQL database, declarative YAML content types, universal shopping cart pipelines, an embedded Svelte admin panel, and an autonomous Model Context Protocol (MCP) AI layer.
+HydroGo is a single-binary application engine written in Go, licensed under PolyForm Shield 1.0.0. It combines an embedded SQLite/PostgreSQL database, declarative YAML content types, universal shopping cart pipelines, an embedded Svelte admin panel, and an autonomous Model Context Protocol (MCP) AI layer.
 
 ## Core URLs
 - [HydroGo Home](https://hydrogo.dev/): Product overview, live interactive demo, architecture, benchmarks.
