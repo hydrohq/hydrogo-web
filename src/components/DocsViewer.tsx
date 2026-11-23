@@ -45,6 +45,9 @@ const SECTION_ICONS: Record<string, React.ElementType> = {
   reference: FolderGit2,
 };
 
+// Renamed pages: old id -> current id, so existing links keep working.
+const PAGE_ALIASES: Record<string, string> = { 'sveltekit-starter': 'ssr-frontends' };
+
 function parseDocTarget(href?: string): { secId: string; pageId: string; headingId?: string } | null {
   if (!href) return null;
   const isDoc =
@@ -68,7 +71,7 @@ function parseDocTarget(href?: string): { secId: string; pageId: string; heading
 
   if (parts.length >= 2) {
     const secCandidate = parts[0];
-    const pageCandidate = parts[1];
+    const pageCandidate = PAGE_ALIASES[parts[1]] ?? parts[1];
     const sectionMatch = sections.find((s) => s.id === secCandidate);
     if (sectionMatch) {
       const pageMatch = sectionMatch.pages.find((p) => p.id === pageCandidate);
@@ -534,7 +537,7 @@ export function DocsViewer({
         const parts = pathname.slice('/docs/'.length).split('/').filter(Boolean);
         if (parts.length >= 2) {
           const secMatch = sections.find((s) => s.id === parts[0]);
-          const pageMatch = secMatch?.pages.find((p) => p.id === parts[1]);
+          const pageMatch = secMatch?.pages.find((p) => p.id === (PAGE_ALIASES[parts[1]] ?? parts[1]));
           if (secMatch && pageMatch) {
             setSelectedSectionId(secMatch.id);
             setSelectedPageId(pageMatch.id);

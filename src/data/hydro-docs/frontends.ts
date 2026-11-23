@@ -10,7 +10,7 @@ export const frontends: DocSection = {
       "A typed, dependency-free fetch client for the public API. Works in browsers, Node 20+, Deno, Bun and edge runtimes.",
       p("`@hydrogo/client` wraps the public endpoints with TypeScript types, request timeouts, size-capped responses and a proper error class. You can also call the API with plain `fetch`; the client just removes boilerplate."),
       h2('Install'),
-      p("The client is not published to a public registry. Install it from `packages/client` in a HydroGo checkout, or copy `packages/client/src/index.ts` into your frontend:"),
+      p("The client is not published to a public registry. Install it from `packages/client` in a HydroGo checkout, or copy the `packages/client/src` files (`index.ts`, `query.ts`, `themes.ts`) into your frontend:"),
       code('bash', "npm install ../path/to/hydrogo/packages/client"),
       h2('Create a client'),
       code('ts', `import { createHydroGoClient } from '@hydrogo/client';
@@ -77,7 +77,7 @@ const { data } = await res.json();`),
     ),
 
     page(
-      'sveltekit-starter',
+      'ssr-frontends',
       'SSR frontends: SvelteKit, Next.js, Astro',
       "HydroGo ships no public frontend. Build yours in any framework, put it behind HydroGo with the external storefront bridge, and read theme tokens from the API.",
       p("HydroGo is a headless backend: it serves JSON and an admin panel, and you write the public site. There is no bundled frontend starter in HydroGo Core. Two setups work: run your frontend as a **separate service** that calls the API, or let HydroGo **front** it with the **external storefront bridge**. Publishing content or switching a theme in the admin takes effect on the next request without rebuilding."),
