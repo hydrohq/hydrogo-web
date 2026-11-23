@@ -38,7 +38,7 @@ export const reliability: DocSection = {
       h2('Performance benchmarks & test conditions'),
       p("All benchmarks below were measured on an **Oracle Cloud Linux ARM64 VPS (`4 vCPU aarch64`, `23 GiB RAM`)** with competing application services stopped during the run. CPU percentages are reported across 4 vCPUs (`400%` max)."),
       h3('1. Staged stress test: JSON API vs Embedded HTML vs Node SSR (`--capacity-profile standard`)'),
-      p("Compiled `hydro` binary (`48 MB`, `SQLite WAL`, `--capacity-profile standard` -> `DBMaxOpenConns=10`, `MaxInFlightHTTP=300`), 5-second sustained stages over `127.0.0.1` loopback. Idle baseline: **Go `108.3 MB` RSS**, **Node SSR `57.3 MB` RSS**."),
+      p("Compiled `hydro` binary (`48 MB` at the time; the current release is `~63 MB`, `SQLite WAL`, `--capacity-profile standard` -> `DBMaxOpenConns=10`, `MaxInFlightHTTP=300`), 5-second sustained stages over `127.0.0.1` loopback. Idle baseline: **Go `108.3 MB` RSS**, **Node SSR `57.3 MB` RSS**."),
       table(
         ['Workload (What was served)', 'Concurrency', 'Throughput', 'Latency (p50 / p95 / p99)', 'CPU & RAM Footprint'],
         ['`GET /healthz` (Go router)', '`32`', '`4,925 req/s` (`0` err)', '`5.81 / 13.21 / 17.77 ms`', 'Go `126%` CPU, `169 MB` RSS'],
@@ -72,7 +72,7 @@ export const reliability: DocSection = {
         ['`k6` public/commerce burst (19,372 reqs)', '`1,500 req/s`', '`p95 0.56 ms` (max `7.9 ms`)', '`0.00%` error rate'],
         ['`tools/bench` read workload', '`2,499.5 req/s`', '-', '`0%` error rate'],
         ['`tools/bench` concurrent writes', '`864.3 req/s`', '`p95 99.96 ms`', '`0%` error rate + `20/20` SSE'],
-        ['Go binary RSS footprint (idle / burst)', '-', '`~38-42 MB` RSS (k6) / `108-186 MB` (stress)', 'Go + Node SSR cgroup peak `186.5 MB`'],
+        ['Go binary RSS footprint (idle / burst)', '-', '`~105 MB` RSS idle / `108-186 MB` (stress)', 'Go + Node SSR cgroup peak `186.5 MB`'],
       ),
       note("Loopback benchmarks isolate Go HTTP routing, middleware, JSON/HTML serialization, and database overhead without WAN latency, TLS termination, or external payment gateway calls (in real-world checkout bursts, external payment APIs and worker pools become the bottleneck before HTTP serving)."),
       note("Some features in this list are available only with the add-on modules or Hydro Cloud (coming soon). The mechanisms above are part of the core."),
