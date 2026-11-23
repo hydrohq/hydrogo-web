@@ -135,7 +135,7 @@ HydroGo is a single-binary application engine written in Go, licensed under Poly
 
 ## Core & Add-on Modules
 - **Core (free to use under PolyForm Shield):** Single-binary executable, SQLite WAL / Postgres RLS, REST API, embedded admin panel, cart & catalog.
-- **Add-on modules (sold separately):** Payment orchestration gateways, multi-carrier logistics connectors, automated fiscal e-invoicing bridges, B2B wholesale pricing matrices, and ERP sync adapters.
+- **Add-on modules (sold separately):** Payment orchestration gateways, multi-carrier logistics connectors, automated fiscal e-invoicing bridges, and SMS/WhatsApp messaging.
 
 ## Documentation Index
 `;
