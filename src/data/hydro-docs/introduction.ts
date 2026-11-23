@@ -7,9 +7,9 @@ export const introduction: DocSection = {
     page(
       'what-is-hydrogo',
       'What is HydroGo',
-      "A single-binary Go CMS & commerce engine with customizable presets, selectable storefront themes, a SvelteKit starter, and a full headless REST/SSE API.",
-      p("HydroGo manages **pages, news, media, members** and your own **content types**, and exposes all of it over a unified REST API. It ships as one self-contained executable that embeds the Svelte 5 admin panel and can also embed your built SvelteKit storefront (`internal/storefront/dist`) into the same single binary."),
-      p("Choose the workflow that fits: start immediately with **12 customizable YAML presets**, **selectable storefront themes**, and the **SvelteKit starter** (deployable as one Go binary), or run HydroGo purely **headless** as a JSON/SSE backend for Next.js, Astro, Nuxt, or mobile apps."),
+      "A single-binary Go CMS & commerce engine with customizable presets, selectable storefront themes, an external storefront bridge for SSR frontends, and a full headless REST/SSE API.",
+      p("HydroGo manages **pages, news, media, members** and your own **content types**, and exposes all of it over a unified REST API. It ships as one self-contained executable that embeds the Svelte 5 admin panel and can front your own SvelteKit, Next.js or Astro storefront through the external storefront bridge."),
+      p("Choose the workflow that fits: start immediately with **12 customizable YAML presets**, and **selectable storefront themes**, then bring your own frontend (optionally fronted by HydroGo's **external storefront bridge**), or run HydroGo purely **headless** as a JSON/SSE backend for Next.js, Astro, Nuxt, or mobile apps."),
       h2('What you get'),
       ul(
         "**Pages, type-aware blocks, and themes.** Pages use a type-aware block editor (`hero`, `carousel`, `testimonials`, `faq`, `pricing_table`, `stats`, `trust_bar`) paired with selectable storefront themes and design tokens.",
@@ -23,7 +23,7 @@ export const introduction: DocSection = {
       h2('Two ways to run your frontend'),
       table(
         ['Mode', 'How it works'],
-        ['SvelteKit starter + presets (single binary)', 'Use the SvelteKit starter with customizable presets and **Site -> Themes**, then embed the built frontend into the Go binary (`embed.FS`) for a single-binary deploy.'],
+        ['Presets + your own frontend', 'Start from a preset and **Site -> Themes**, write your storefront in any framework, and let HydroGo serve its static assets and proxy SSR through `storefront.external`.'],
         ['Pure headless API', 'Keep Go serving JSON & SSE only; build your frontend with Next.js, Astro, Nuxt, or mobile apps via `@hydrogo/client`.'],
         ['Zero build on content publish', 'Publishing in the admin is live on the next request without rebuilding your backend or frontend. See [Zero build on publish](doc:introduction/architecture#zero-build-on-publish).'],
       ),

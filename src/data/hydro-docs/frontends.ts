@@ -78,10 +78,32 @@ const { data } = await res.json();`),
 
     page(
       'sveltekit-starter',
-      'SvelteKit starter & SSR frontends',
-      "Pair HydroGo with the SvelteKit starter (embeddable into the Go binary for single-binary deploys), selectable storefront themes, or any external headless framework.",
-      p("HydroGo supports both **turnkey storefronts** (customizable presets + selectable themes + SvelteKit starter embedded directly into the Go binary via `embed.FS` or `ExternalStorefront`) and **pure headless API** setups (Next.js, Astro, Nuxt, or mobile apps). Publishing content or switching themes in the admin takes effect on the next request without rebuilding."),
-      h2('Selectable storefront themes & block blueprints'),
+      'SSR frontends: SvelteKit, Next.js, Astro',
+      "HydroGo ships no public frontend. Build yours in any framework, put it behind HydroGo with the external storefront bridge, and read theme tokens from the API.",
+      p("HydroGo is a headless backend: it serves JSON and an admin panel, and you write the public site. There is no bundled frontend starter in HydroGo Core. Two setups work: run your frontend as a **separate service** that calls the API, or let HydroGo **front** it with the **external storefront bridge**. Publishing content or switching a theme in the admin takes effect on the next request without rebuilding."),
+      h2('External storefront bridge'),
+      p("With `storefront.external.enabled: true`, HydroGo serves your frontend's static client assets directly (precompressed, hashed assets cached as immutable, HTML always revalidated) and proxies dynamic SSR requests to your framework's server. If `command` is set, HydroGo also starts and supervises that process."),
+      code('yaml', `storefront:
+  external:
+    enabled: true
+    command: "node build/index.js"   # optional: HydroGo supervises this child process
+    dir: "frontend"                  # working directory of the command
+    upstream: "http://127.0.0.1:3000"
+    static_dir: "frontend/build/client"
+    env:
+      HYDRO_API_ORIGIN: "http://127.0.0.1:8080"
+      PORT: "3000"`, 'config.yaml'),
+      table(
+        ['Key', 'Meaning'],
+        ['`enabled`', 'Turns the bridge on.'],
+        ['`upstream`', 'Where the SSR server listens. Dynamic requests are proxied here.'],
+        ['`static_dir`', 'Built client assets served directly by HydroGo.'],
+        ['`command`, `dir`', 'Optional. Start the SSR server as a supervised child process, in `dir`.'],
+        ['`env`, `env_file`', 'Environment passed to the child process.'],
+        ['`static_cache_seconds`', 'Browser cache lifetime for static files that are neither hashed assets nor HTML, for example product photos. Default `3600`.'],
+      ),
+      p("When a separate storefront shares the domain with HydroGo, route every HydroGo path to HydroGo. See [Caching and webhooks](doc:frontends/caching-and-webhooks) for cache invalidation."),
+      h2('Selectable storefront themes'),
       p("Storefronts can read the active theme, validated CSS design tokens, and live preview overrides (`?theme_preview=<id>`) from `GET /api/v1/site/themes`, and convert them into CSS custom properties with `themeTokensToStyleString` from `@hydrogo/client`:"),
       code('ts', `import { themeTokensToStyleString } from '@hydrogo/client';
 
@@ -89,44 +111,16 @@ const res = await fetch(\`\${HYDRO_API_ORIGIN}/api/v1/site/themes\`);
 const { data } = await res.json();
 // Apply data.tokens as inline CSS variables (--hydro-bg, --hydro-accent, ...)
 const rootStyle = themeTokensToStyleString(data.tokens);`),
-      h2('Single-binary embed vs headless'),
-      ul(
-        "**Single-binary deploy:** Build your SvelteKit starter into `internal/storefront/dist` (or configure `ExternalStorefront`) so one Go binary serves the API, Admin Studio, and Storefront together.",
-        "**Headless API:** Run Next.js, Astro, Nuxt, or mobile clients separately against `GET /api/v1/pages`, `/api/v1/news`, `/api/v1/content/{type}`, and `/api/v1/site/themes`.",
-      ),
       h2('Quick setup with AI assistants'),
       p("Every project created with `hydro new` includes an `AGENTS.md` file describing your `content-types/*.yaml`, API endpoints, and CSRF rules. You can also feed `https://hydrogo.dev/llms-full.txt` or connect the HydroGo MCP server directly to your AI editor to scaffold your frontend."),
-      code('bash', `npm create svelte@latest my-frontend
-cd my-frontend
-# Point HYDRO_API_ORIGIN=http://127.0.0.1:8080 in your server env
-npm install
-npm run dev`),
       table(
         ['Variable', 'Meaning'],
         ['`HYDRO_API_ORIGIN`', 'Where HydroGo runs. Server-side only, never sent to the browser.'],
         ['`PUBLIC_SITE_ORIGIN`', 'Public URL of this frontend, used for canonical links and the sitemap.'],
         ['`HYDRO_LOCALE`', 'Locale requested from the API (default `en`).'],
       ),
-      h2('What is inside'),
-      table(
-        ['Route', 'Does'],
-        ['`/`', 'Latest news with a short shared cache.'],
-        ['`/news`, `/news/[slug]`', 'News list and article.'],
-        ['`/[slug]`', 'A page by slug.'],
-        ['`/sitemap.xml`', 'Generated from `listPages` and `listNews`.'],
-        ['`src/lib/server/hydro.ts`', 'The shared client plus `toHttpError`, which turns API failures into proper HTTP statuses.'],
-      ),
-      code('ts', `// src/routes/news/[slug]/+page.server.ts
-import { hydro, locale, siteOrigin, toHttpError } from '$lib/server/hydro';
-
-export async function load({ params }) {
-  try {
-    const item = await hydro.getNews(locale, params.slug);
-    return { item, canonical: \`\${siteOrigin}/news/\${item.slug}\` };
-  } catch (err) {
-    toHttpError(err);
-  }
-}`, '+page.server.ts'),
+      h2('Mapping API errors to HTTP statuses'),
+      p("A 404 from HydroGo should become a real 404 for visitors and crawlers; other failures should become a 502 that carries the request id. In SvelteKit:"),
       code('ts', `// src/lib/server/hydro.ts
 import { error } from '@sveltejs/kit';
 import { HydroGoError } from '@hydrogo/client';
@@ -138,8 +132,6 @@ export function toHttpError(err: unknown): never {
   }
   error(502, 'Content API unreachable');
 }`, 'hydro.ts'),
-      p("A 404 from HydroGo becomes a real 404 for visitors and crawlers; other failures become a 502 that carries the request id."),
-      tip("This is a starting point, not a theme. Replace the markup and keep the `+page.server.ts` loaders: they hold the data-access logic."),
       h2('Using another framework'),
       p("Nothing here is specific to SvelteKit. In Next.js, Nuxt, Astro, Remix or Express, fetch from server-side code on each request (or with a short revalidate window), render HTML and set cache headers as described in [Caching and webhooks](doc:frontends/caching-and-webhooks)."),
       code('ts', `// Next.js (app router): revalidate every 30 seconds
@@ -147,7 +139,7 @@ import DOMPurify from 'isomorphic-dompurify';
 
 export default async function Page({ params }: { params: { slug: string } }) {
   const res = await fetch(
-    \`\${process.env.HYDRO_API_ORIGIN}/api/v1/pages/by-slug?locale=en&slug=\${params.slug}\`,
+    \`\${process.env.HYDRO_API_ORIGIN}/api/v1/pages/by-slug?locale=en&slug=\${encodeURIComponent(params.slug)}\`,
     { next: { revalidate: 30 } },
   );
   const { data } = await res.json();
@@ -159,7 +151,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
       'seo',
       'SEO',
       "Canonical URLs, Open Graph, JSON-LD and sitemaps for a headless site.",
-      p("HydroGo stores SEO fields and generates helpers, but your frontend emits the HTML. Because the starter renders on the server, crawlers see everything on first response."),
+      p("HydroGo stores SEO fields and generates helpers, but your frontend emits the HTML. Because a server-rendered frontend renders on the server, crawlers see everything on first response."),
       h2('Canonical, title and description'),
       p("Pages and news carry `title`; news also has `seo_title` and `seo_description`. Prefer the SEO fields when present and always emit a canonical link based on your **public** origin, not the CMS origin."),
       code('svelte', `<svelte:head>
@@ -190,7 +182,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
       h2('Sitemaps'),
       ul(
         "HydroGo serves `/sitemap.xml`, `/sitemap-index.xml`, `/sitemap-pages.xml` and `/sitemap-articles.xml`, built from published content.",
-        "If your public site lives on another origin, generate the sitemap in your frontend from `listPages` and `listNews`, as the starter does, so the URLs match your routes.",
+        "If your public site lives on another origin, generate the sitemap in your frontend from `listPages` and `listNews`, so the URLs match your routes.",
         "Use `updated_at` for `<lastmod>` and send `cache-control: public, max-age=0, s-maxage=300`.",
       ),
       h2('Redirects and 404s'),
