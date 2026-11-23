@@ -28,7 +28,7 @@ export const gettingStarted: DocSection = {
       code('bash', "HYDRO_VERSION=v0.2.0 sh install.sh"),
       h2('Docker'),
       code('bash', 'docker run -p 8080:8080 -e HYDRO_HTTP_ADDRESS=0.0.0.0:8080 -v "$PWD/config.yaml:/app/config.yaml:ro" -v hydro-data:/app/data ghcr.io/hydrohq/hydrogo:latest'),
-      p("Mount your own `config.yaml` at `/app/config.yaml` and keep the data directory on a volume. A complete Compose file with Caddy is described in [Docker deployment](doc:deployment/docker)."),
+      p("Mount your own `config.yaml` at `/app/config.yaml` and keep the data directory on a volume. A complete Compose file with Caddy is described in [Docker deployment](doc:deployment/docker). To run without managing a server, see [Managed platforms](doc:deployment/managed-platforms)."),
       h2('From source'),
       p("You need Go 1.27.2 or newer (the toolchain is pinned in `go.mod`). The admin panel is committed pre-built, so Node.js is not required to build the binary."),
       code('bash', "git clone https://github.com/hydrohq/hydrogo.git\ncd hydrogo\ngo build -o bin/hydro ./cmd/hydro"),
