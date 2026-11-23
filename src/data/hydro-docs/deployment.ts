@@ -188,7 +188,8 @@ npx wrangler deploy`),
       p("The container sleeps after ten idle minutes, so the next request waits for a cold start plus the Litestream restore. The default `lite` instance has 256 MiB; set `CONTAINER_INSTANCE` to `basic` if the process is killed for memory."),
       h2('Render and Railway'),
       p("Render: New, then Blueprint, with blueprint path `deploy/render/render.yaml`, and fill in the admin password. Railway: create a service from the repository, set the config file to `deploy/railway/railway.json`, add a volume at `/app/data`, then set `HYDRO_ADMIN_EMAIL` and `HYDRO_ADMIN_PASSWORD`."),
-      warn("The image, the entrypoint and the Cloudflare Worker (type check and `wrangler deploy --dry-run`) are tested. A live deploy on each platform is not yet, so report what you hit."),
+      note("Point a custom domain at Fly with a CNAME to `<app>.fly.dev` rather than A/AAAA records: the IP addresses belong to the app and change if it is destroyed and recreated."),
+      warn("Tested live on Fly.io: deploy, HTTPS, restart with the data intact, waking from idle, and a custom domain. The image, the entrypoint and the Cloudflare Worker (type check and `wrangler deploy --dry-run`) are tested locally. Cloudflare Containers, Render and Railway have not been deployed live yet, so report what you hit."),
     ),
 
     page(
