@@ -69,7 +69,7 @@ export default function HydroHero() {
           <div className="group relative overflow-hidden rounded-2xl bg-[#0b0e14] shadow-[0_32px_80px_-24px_rgba(11,18,32,0.24)] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.7)]">
             <img
               src="/images/hydro-admin.webp"
-              alt="HydroGo v0.7.3 embedded Svelte 5 Admin Studio"
+              alt="HydroGo v0.7.4 embedded Svelte 5 Admin Studio"
               width={2000}
               height={1069}
               className="block h-auto w-full"

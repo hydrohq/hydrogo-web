@@ -168,5 +168,62 @@ export const gettingStarted: DocSection = {
       ),
       tip("Use `hydro dev` (alias of `hydro run`) or the repository's `go run ./tools/devserver` while working on HydroGo itself. It rebuilds on save and seeds disposable demo data."),
     ),
+
+    page(
+      'coming-from-pocketbase',
+      'Coming from PocketBase',
+      "Concept mapping, developer workflow, and how to graduate from embedded SQLite to PostgreSQL forced RLS without rewriting your frontend.",
+      p("If you already know PocketBase, HydroGo feels immediately familiar: one Go executable, SQLite WAL out of the box, row-level access expressions (`@auth.id == author_id`), realtime SSE subscriptions, and an embedded Admin Studio. The difference is that HydroGo is designed to stay git-reviewable and scale smoothly into PostgreSQL forced Row-Level Security or MySQL without changing application code."),
+      h2('Concept mapping'),
+      table(
+        ['PocketBase', 'HydroGo', 'Notes'],
+        ['`pb_data/data.db`', '`hydro_data/hydro.db`', 'Zero-config `hydro serve` creates `./hydro_data/hydro.db` (SQLite WAL), `./hydro_data/media`, and `./content-types` automatically.'],
+        ['Admin UI Collections', '`content-types/*.yaml` + Studio', 'Create schemas visually in Studio **Content Types** or edit plain YAML files in git; both stay in sync and migrate live.'],
+        ['API Rules (`@request.auth.id`)', '`access_rules` (`@auth.id`, `public`, `member`, `admin`)', 'Row-level expressions work identically in YAML and in the Studio visual rule selector.'],
+        ['`pb.collection("posts").getList(...)`', '`client.collection("posts").list(...)`', '`@hydrogo/client` supports `filter`, `expand`, keyset cursor `after`, `iterate()`, and `subscribe()`.'],
+        ['Realtime SSE', '`GET /api/v1/content/{type}/subscribe`', 'Built-in SSE event stream with `Last-Event-ID` resume and automatic reconnect in `@hydrogo/client`.'],
+        ['SQLite only', 'SQLite WAL, PostgreSQL (forced RLS), or MySQL', 'Start on SQLite locally and switch `database.dialect` to `postgres` when you need multi-instance concurrency or tenant RLS.'],
+        ['Manual binary swap', 'Ed25519 updates + 60s `.prev` rollback', 'Signed binary updates verify checksums, snapshot SQLite, and roll back automatically if `/healthz` fails within 60 seconds.'],
+      ),
+      h2('1. Five-second zero-config boot'),
+      p("Run `./hydro serve` in an empty folder. HydroGo initializes `./hydro_data/hydro.db`, applies all migrations, and prints a single-use browser setup link (`/admin/setup?token=...`) plus `/api/v1/openapi.json`."),
+      code('bash', `./hydro serve
+# Prints:
+# Admin setup: http://127.0.0.1:8080/admin/setup?token=...
+# API & Docs:  http://127.0.0.1:8080/api/v1/openapi.json`),
+      h2('2. Migrate client code to @hydrogo/client'),
+      tabs(
+        {
+          label: 'Before (PocketBase JS)',
+          lang: 'typescript',
+          code: `import PocketBase from 'pocketbase';
+const pb = new PocketBase('https://api.example.com');
+
+const page = await pb.collection('articles').getList(1, 20, {
+  filter: 'status = "published"',
+  expand: 'author',
+});`,
+        },
+        {
+          label: 'After (@hydrogo/client)',
+          lang: 'typescript',
+          code: `import { createHydroGoClient } from '@hydrogo/client';
+const client = createHydroGoClient('https://api.example.com');
+
+const page = await client.collection<Article>('articles').list({
+  limit: 20,
+  filter: { status: 'published' },
+  expand: ['author'],
+});`,
+        },
+      ),
+      h2('3. Moving from SQLite to PostgreSQL RLS'),
+      ol(
+        "Export existing content cleanly with `hydro portable export --path export.json --config config.yaml`.",
+        "Point `database.dialect: postgres` and `HYDRO_DATABASE_DSN` at your PostgreSQL 15+ instance (using a `NOSUPERUSER NOBYPASSRLS` role).",
+        "Run `hydro migrate --config config.yaml` and verify isolation with `hydro portable import --path export.json --dry-run` followed by `--confirm`.",
+      ),
+      tip("Open **Content Types → API Preview** inside the Studio at any time to copy tailored `cURL`, `@hydrogo/client`, and MCP snippets for each collection."),
+    ),
   ],
 };

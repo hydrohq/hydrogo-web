@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HydroHero from '../components/HydroHero';
+import RunnableApiExplorer from '../components/RunnableApiExplorer';
 import HydroShowcase from '../components/HydroShowcase';
 import EnterpriseContact from '../components/EnterpriseContact';
 ---
@@ -23,23 +24,23 @@ import EnterpriseContact from '../components/EnterpriseContact';
         <li class="py-8 md:pr-8">
           <div class="font-mono text-xs font-semibold text-pb-goblue tabular-nums dark:text-pb-cyan">01</div>
           <h3 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
-            Scaffold in seconds
+            Boot in 5 seconds
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            One command writes <code class="font-mono text-[13px]">config.yaml</code>, starter presets, SQLite WAL, and your first admin account.
+            Run <code class="font-mono text-[13px]">hydro serve</code> with zero config for SQLite WAL + browser setup, or scaffold a preset with <code class="font-mono text-[13px]">hydro new</code>.
           </p>
           <div class="mt-4 font-mono text-xs text-pb-text dark:text-zinc-300">
-            $ hydro new mysite --preset commerce
+            $ hydro serve
           </div>
         </li>
 
         <li class="py-8 md:px-8">
           <div class="font-mono text-xs font-semibold text-pb-goblue tabular-nums dark:text-pb-cyan">02</div>
           <h3 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
-            Model in YAML
+            Model in Studio or YAML
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Define content types, locales, and relations in plain files — forward migrations and Svelte 5 Studio update automatically.
+            Define collections, access rules, and locales in the Studio or <code class="font-mono text-[13px]">content-types/*.yaml</code> — migrations and REST routes update live.
           </p>
           <div class="mt-4 font-mono text-xs text-pb-text dark:text-zinc-300">
             content-types/products.yaml
@@ -49,23 +50,26 @@ import EnterpriseContact from '../components/EnterpriseContact';
         <li class="py-8 md:pl-8">
           <div class="font-mono text-xs font-semibold text-pb-goblue tabular-nums dark:text-pb-cyan">03</div>
           <h3 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
-            Serve &amp; stay updated
+            Ship HTTPS &amp; stay updated
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Query cached REST, live SSE, or <code class="font-mono text-[13px]">/api/v1/mcp</code> while Ed25519 updates and 60s rollback guard uptime.
+            Serve standalone HTTPS with <code class="font-mono text-[13px]">--ssl=auto</code>, query REST/SSE/<code class="font-mono text-[13px]">@hydrogo/client</code>, and guard uptime with 60s rollback.
           </p>
           <div class="mt-4 font-mono text-xs text-pb-text dark:text-zinc-300">
-            GET /api/v1/products · /api/v1/mcp
+            $ hydro serve --ssl=auto --domain cms.example.com
           </div>
         </li>
       </ol>
     </div>
   </section>
 
-  {/* 3. Open 3x2 Core Capabilities Grid */}
+  {/* 3. Live Runnable API Explorer */}
+  <RunnableApiExplorer client:visible />
+
+  {/* 4. Open 3x2 Core Capabilities Grid */}
   <section
     id="features"
-    class="border-b border-pb-alt1 bg-white py-24 lg:py-28 dark:border-pb-dark-border dark:bg-pb-dark-surface"
+    class="border-b border-pb-alt1 bg-pb-bg py-24 lg:py-28 dark:border-pb-dark-border dark:bg-pb-dark-bg"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-2xl">
@@ -83,10 +87,10 @@ import EnterpriseContact from '../components/EnterpriseContact';
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h14" />
           </svg>
           <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            YAML Schemas &amp; 12 Presets
+            YAML Schemas, OpenAPI &amp; SDK
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Plain files drive SQLite WAL, PostgreSQL, or MySQL tables, migrations, and starter packs (<code class="font-mono text-[12.5px]">blog</code>, <code class="font-mono text-[12.5px]">news</code>, <code class="font-mono text-[12.5px]">commerce</code>, <code class="font-mono text-[12.5px]">crm</code>, <code class="font-mono text-[12.5px]">erp-lite</code>, <code class="font-mono text-[12.5px]">saas</code>).
+            Plain files drive SQLite WAL, PostgreSQL, or MySQL migrations, live <code class="font-mono text-[12.5px]">/api/v1/openapi.json</code>, and typed <code class="font-mono text-[12.5px]">@hydrogo/client</code> queries across 12 presets.
           </p>
         </div>
 
@@ -95,10 +99,10 @@ import EnterpriseContact from '../components/EnterpriseContact';
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" />
           </svg>
           <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            Forced PostgreSQL RLS &amp; Audit
+            OAuth2, Forced RLS &amp; Audit
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Fail-closed <code class="font-mono text-[12.5px]">app.tenant_id</code> isolation enforced at the PostgreSQL layer with SHA-256 hash-chained audit logs (<code class="font-mono text-[12.5px]">hydro audit verify</code>).
+            Built-in Google, GitHub, and Apple OAuth2 (PKCE + Apple JWT), fail-closed <code class="font-mono text-[12.5px]">app.tenant_id</code> PostgreSQL RLS, and SHA-256 hash-chained audit logs.
           </p>
         </div>
 
@@ -119,10 +123,10 @@ import EnterpriseContact from '../components/EnterpriseContact';
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" />
           </svg>
           <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            Native MCP for AI Agents
+            Native MCP, SSE &amp; Hooks/Cron
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Built-in <code class="font-mono text-[12.5px]">stdio</code> and <code class="font-mono text-[12.5px]">/api/v1/mcp</code> JSON-RPC server so Claude Code, Cursor, and Codex introspect schemas and mutate records safely.
+            Built-in <code class="font-mono text-[12.5px]">stdio</code> &amp; <code class="font-mono text-[12.5px]">/api/v1/mcp</code> for AI agents, real-time SSE subscriptions, signed webhooks, and cron schedules with zero external queues.
           </p>
         </div>
 
@@ -131,10 +135,10 @@ import EnterpriseContact from '../components/EnterpriseContact';
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3M20 4v4h-4m4 4a8 8 0 01-14 5.3M4 20v-4h4" />
           </svg>
           <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            Signed Auto-Updates &amp; 60s Rollback
+            Auto-TLS &amp; 60s Rollback
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Ed25519-signed manifests, pre-upgrade SQLite snapshots, opt-in 03:00–05:00 windows, and automatic <code class="font-mono text-[12.5px]">.prev</code> binary recovery on boot failure.
+            Standalone Let&apos;s Encrypt HTTPS via <code class="font-mono text-[12.5px]">--ssl=auto</code>, Ed25519-signed updates, pre-upgrade SQLite snapshots, and automatic <code class="font-mono text-[12.5px]">.prev</code> recovery on boot failure.
           </p>
         </div>
 
@@ -143,10 +147,10 @@ import EnterpriseContact from '../components/EnterpriseContact';
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4V5zm0 4h16M9 9v10" />
           </svg>
           <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            Embedded Svelte 5 Studio &amp; Media
+            Svelte 5 Studio &amp; S3 Storage
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Rich-text block editor, multi-locale revisions, automatic WebP image processing, and strict opt-in telemetry in ~105 MB idle RSS.
+            Rich-text block editor, multi-locale revisions, automatic WebP image processing, and local or S3/R2 object storage in ~105 MB idle RSS.
           </p>
         </div>
       </div>

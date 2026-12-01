@@ -91,11 +91,16 @@ export default function EnterpriseContact() {
               <h3 className="text-lg font-semibold text-pb-text dark:text-white">Community Core</h3>
               <span className="font-mono text-xs text-pb-hint dark:text-pb-dark-muted">PolyForm Shield 1.0.0 · Free</span>
             </div>
+            <p className="mt-2 text-xs leading-relaxed text-pb-goblue dark:text-pb-cyan">
+              Free for personal, agency, client, and SaaS app backends — only restricts reselling HydroGo itself as a competing hosted CMS.
+            </p>
             <p className="mt-3 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
               Self-host on any VPS, container, or bare-metal server without license keys or artificial limits.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-pb-text dark:text-zinc-200">
               <li>Single Go binary for SQLite WAL, PostgreSQL forced RLS &amp; MySQL</li>
+              <li>OpenAPI 3.1 (<code className="font-mono text-[13px]">/api/v1/openapi.json</code>), SSE realtime &amp; <code className="font-mono text-[13px]">@hydrogo/client</code></li>
+              <li>Google, GitHub &amp; Apple OAuth2 (PKCE + JWT), Hooks/Cron &amp; S3/R2 storage</li>
               <li>12 YAML presets, schema-driven tabs &amp; embedded Svelte 5 Studio</li>
               <li>Core commerce primitives: catalog, variants, atomic stock holds &amp; outbox</li>
               <li>
@@ -103,7 +108,7 @@ export default function EnterpriseContact() {
                 <code className="font-mono text-[13px]">/api/v1/mcp</code>) + SHA-256 hash-chained audit logs
               </li>
               <li>
-                Ed25519-signed updates, opt-in auto-updates &amp; 60s{' '}
+                Auto-TLS (<code className="font-mono text-[13px]">--ssl=auto</code>), Ed25519 updates &amp; 60s{' '}
                 <code className="font-mono text-[13px]">.prev</code> rollback
               </li>
             </ul>
