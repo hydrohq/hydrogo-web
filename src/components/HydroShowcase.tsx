@@ -20,7 +20,7 @@ const CHAPTERS: Chapter[] = [
     id: 'yaml',
     title: 'YAML to SQL & Studio',
     description:
-      'Declare collections in plain YAML. HydroGo migrates SQLite WAL, PostgreSQL forced RLS, or MySQL, mounts the Svelte 5 editor, and serves cached REST + live SSE streams.',
+      'Declare collections in plain YAML. HydroGo migrates SQLite WAL, PostgreSQL forced RLS, or MySQL/MariaDB, mounts the Svelte 5 editor, and serves cached REST + live SSE streams.',
     docHref: '/docs/content-types/overview',
     docLabel: 'Content types guide',
     filename: 'content-types/articles.yaml',

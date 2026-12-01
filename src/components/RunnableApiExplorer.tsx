@@ -127,7 +127,7 @@ const { data, metadata } = await client
     method: 'GET',
     path: '/api/v1/content/products?filter[in_stock]=true',
     label: 'Filter in-stock catalog records',
-    summary: 'Typed query filter with ETag caching and sub-millisecond SQLite WAL / Postgres reads.',
+    summary: 'Typed query filter with ETag caching and sub-millisecond SQLite WAL, PostgreSQL, or MySQL reads.',
     curl: `curl -sS "https://cms.example.com/api/v1/content/products?filter%5Bin_stock%5D=true" \\
   -H "Accept: application/json"`,
     clientCode: `import { createHydroGoClient } from "@hydrogo/client";

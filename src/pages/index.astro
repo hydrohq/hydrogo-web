@@ -27,7 +27,7 @@ import EnterpriseContact from '../components/EnterpriseContact';
             Boot in 5 seconds
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Run <code class="font-mono text-[13px]">hydro serve</code> with zero config for SQLite WAL + browser setup, or scaffold a preset with <code class="font-mono text-[13px]">hydro new</code>.
+            Run <code class="font-mono text-[13px]">hydro serve</code> with zero config for SQLite WAL + browser setup, or connect PostgreSQL or MySQL/MariaDB via <code class="font-mono text-[13px]">HYDRO_DATABASE_DIALECT</code>.
           </p>
           <div class="mt-4 font-mono text-xs text-pb-text dark:text-zinc-300">
             $ hydro serve
@@ -87,10 +87,10 @@ import EnterpriseContact from '../components/EnterpriseContact';
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h14" />
           </svg>
           <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            YAML Schemas, OpenAPI &amp; SDK
+            SQLite, PostgreSQL &amp; MySQL
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Plain files drive SQLite WAL, PostgreSQL, or MySQL migrations, live <code class="font-mono text-[12.5px]">/api/v1/openapi.json</code>, and typed <code class="font-mono text-[12.5px]">@hydrogo/client</code> queries across 12 presets.
+            Plain YAML schemas drive SQLite WAL, PostgreSQL forced RLS, or MySQL/MariaDB migrations, live <code class="font-mono text-[12.5px]">/api/v1/openapi.json</code>, and typed <code class="font-mono text-[12.5px]">@hydrogo/client</code> queries across 12 presets.
           </p>
         </div>
 
@@ -210,7 +210,7 @@ import EnterpriseContact from '../components/EnterpriseContact';
 
       <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-pb-alt1 pt-6 text-xs text-pb-hint dark:border-pb-dark-border dark:text-pb-dark-muted">
         <p>
-          Measured on Oracle Linux ARM64 (2 vCPU) · Works with Next.js, SvelteKit, Astro, Nuxt, or any REST client.
+          Measured on Oracle Linux ARM64 (2 vCPU) · Runs on SQLite WAL, PostgreSQL, and MySQL / MariaDB · Works with Next.js, SvelteKit, Astro, Nuxt, or any REST client.
         </p>
         <a
           href="/docs/reliability/engineering-guarantees"

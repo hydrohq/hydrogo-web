@@ -172,7 +172,7 @@ export const gettingStarted: DocSection = {
     page(
       'coming-from-pocketbase',
       'Coming from PocketBase',
-      "Concept mapping, developer workflow, and how to graduate from embedded SQLite to PostgreSQL forced RLS without rewriting your frontend.",
+      "Concept mapping, developer workflow, and how to graduate from embedded SQLite to PostgreSQL forced RLS or MySQL/MariaDB without rewriting your frontend.",
       p("If you already know PocketBase, HydroGo feels immediately familiar: one Go executable, SQLite WAL out of the box, row-level access expressions (`@auth.id == author_id`), realtime SSE subscriptions, and an embedded Admin Studio. The difference is that HydroGo is designed to stay git-reviewable and scale smoothly into PostgreSQL forced Row-Level Security or MySQL without changing application code."),
       h2('Concept mapping'),
       table(
@@ -182,7 +182,7 @@ export const gettingStarted: DocSection = {
         ['API Rules (`@request.auth.id`)', '`access_rules` (`@auth.id`, `public`, `member`, `admin`)', 'Row-level expressions work identically in YAML and in the Studio visual rule selector.'],
         ['`pb.collection("posts").getList(...)`', '`client.collection("posts").list(...)`', '`@hydrogo/client` supports `filter`, `expand`, keyset cursor `after`, `iterate()`, and `subscribe()`.'],
         ['Realtime SSE', '`GET /api/v1/content/{type}/subscribe`', 'Built-in SSE event stream with `Last-Event-ID` resume and automatic reconnect in `@hydrogo/client`.'],
-        ['SQLite only', 'SQLite WAL, PostgreSQL (forced RLS), or MySQL', 'Start on SQLite locally and switch `database.dialect` to `postgres` when you need multi-instance concurrency or tenant RLS.'],
+        ['SQLite only', 'SQLite WAL, PostgreSQL (forced RLS), or MySQL', 'Start on SQLite locally and switch `database.dialect` to `postgres` or `mysql` when you need multi-instance concurrency, shared hosting MySQL, or tenant RLS.'],
         ['Manual binary swap', 'Ed25519 updates + 60s `.prev` rollback', 'Signed binary updates verify checksums, snapshot SQLite, and roll back automatically if `/healthz` fails within 60 seconds.'],
       ),
       h2('1. Five-second zero-config boot'),
@@ -217,10 +217,10 @@ const page = await client.collection<Article>('articles').list({
 });`,
         },
       ),
-      h2('3. Moving from SQLite to PostgreSQL RLS'),
+      h2('3. Moving from SQLite to PostgreSQL RLS or MySQL'),
       ol(
         "Export existing content cleanly with `hydro portable export --path export.json --config config.yaml`.",
-        "Point `database.dialect: postgres` and `HYDRO_DATABASE_DSN` at your PostgreSQL 15+ instance (using a `NOSUPERUSER NOBYPASSRLS` role).",
+        "Point `database.dialect: postgres` (PostgreSQL 15+ with a `NOSUPERUSER NOBYPASSRLS` role) or `database.dialect: mysql` (MySQL 8+ / MariaDB) and `HYDRO_DATABASE_DSN` at your target database.",
         "Run `hydro migrate --config config.yaml` and verify isolation with `hydro portable import --path export.json --dry-run` followed by `--confirm`.",
       ),
       tip("Open **Content Types → API Preview** inside the Studio at any time to copy tailored `cURL`, `@hydrogo/client`, and MCP snippets for each collection."),

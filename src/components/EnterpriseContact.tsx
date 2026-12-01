@@ -98,7 +98,7 @@ export default function EnterpriseContact() {
               Self-host on any VPS, container, or bare-metal server without license keys or artificial limits.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-pb-text dark:text-zinc-200">
-              <li>Single Go binary for SQLite WAL, PostgreSQL forced RLS &amp; MySQL</li>
+              <li>Single Go binary for SQLite WAL, PostgreSQL forced RLS &amp; MySQL / MariaDB</li>
               <li>OpenAPI 3.1 (<code className="font-mono text-[13px]">/api/v1/openapi.json</code>), SSE realtime &amp; <code className="font-mono text-[13px]">@hydrogo/client</code></li>
               <li>Google, GitHub &amp; Apple OAuth2 (PKCE + JWT), Hooks/Cron &amp; S3/R2 storage</li>
               <li>12 YAML presets, schema-driven tabs &amp; embedded Svelte 5 Studio</li>

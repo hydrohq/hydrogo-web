@@ -28,7 +28,7 @@ export default function HydroHero() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-pb-hint sm:text-[17px] dark:text-pb-dark-muted">
-            YAML schemas, SQLite or PostgreSQL RLS, an embedded Svelte 5 studio, native MCP, and signed auto-updates with 60s rollback.
+            YAML schemas, SQLite WAL, PostgreSQL RLS, or MySQL/MariaDB, an embedded Svelte 5 studio, native MCP, and signed auto-updates with 60s rollback.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
