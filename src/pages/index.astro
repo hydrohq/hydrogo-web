@@ -1,382 +1,164 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FrameworkMarquee from '../components/FrameworkMarquee.astro';
+import HydroHero from '../components/HydroHero';
+import HydroShowcase from '../components/HydroShowcase';
 ---
 
 <BaseLayout>
-    <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden w-full max-w-full">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 text-center">
-            <div class="inline-flex items-center gap-2 rounded-md border border-pb-alt1 bg-pb-base px-3 py-1 text-xs font-mono text-pb-hint dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 mb-6">
-        <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
-        <span>Go 1.27 • Single Static Binary • Multi-Dialect</span>
-      </div>
+  {/* 1. Dramatic Obsidian Volumetric Hero + Real Dark Svelte 5 Admin */}
+  <HydroHero client:load />
 
-            <h1 class="font-bold text-3xl sm:text-5xl lg:text-6xl text-pb-text dark:text-white tracking-tight leading-[1.12] max-w-4xl mx-auto">
-        Describe it in YAML. Get the admin and the API.
-      </h1>
+  {/* 2 & 3. Crisp Light Interactive Use-Case Switcher + Architecture Accordion */}
+  <HydroShowcase client:visible />
 
-      <p class="mt-5 text-sm sm:text-base lg:text-lg text-pb-hint dark:text-zinc-400 leading-relaxed max-w-2xl mx-auto">
-        Embedded multi-database engine (SQLite, PostgreSQL, MySQL), declarative YAML schemas, built-in Svelte 5 admin dashboard, and native AI agent tooling compiled into a single lightweight Go executable.
-      </p>
-
-            <div class="mt-8 flex flex-wrap justify-center items-center gap-3">
-        <div class="inline-flex max-w-[calc(100vw-2.5rem)] sm:max-w-none items-center gap-2 rounded-lg border border-pb-alt1 bg-pb-base px-3 py-2 font-mono text-xs text-pb-text dark:border-white/10 dark:bg-[#11141c] dark:text-zinc-300">
-          <span class="text-[#00add8] font-bold select-none">$</span>
-          <code class="truncate max-w-[210px] sm:max-w-none">curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh</code>
-          <button
-            type="button"
-            id="copy-install-btn"
-            data-copy="curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh"
-            class="ml-1 shrink-0 rounded bg-white px-2 py-0.5 text-[11px] font-semibold border border-pb-alt1 hover:bg-pb-alt1 dark:bg-white/10 dark:border-white/10 dark:text-zinc-200 cursor-pointer transition-colors"
-          >
-            Copy
-          </button>
+  {/* 4. Transparent Benchmarks (2 vCPU ARM64) on clean white */}
+  <section id="benchmarks" class="border-b border-[#e4e7ec] bg-white py-20 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#008cb0]">
+            MEASURED TRANSPARENTLY
+          </p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#0b1220] sm:text-4xl">
+            Single-binary speed under load.
+          </h2>
         </div>
-        <a href="/docs" class="pb-btn pb-btn-primary px-4 py-2">
-          <span>Get Started (Docs) →</span>
+        <a
+          href="/docs/reliability/engineering-guarantees"
+          class="font-mono text-xs text-[#525866] underline decoration-[#d0d5dd] underline-offset-4 hover:text-[#0b1220]"
+        >
+          Read full benchmark report →
         </a>
       </div>
 
-            <div class="mt-8 flex flex-wrap justify-center items-center gap-x-6 gap-y-2 font-mono text-xs text-pb-hint dark:text-zinc-400">
-        <span class="flex items-center gap-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
-          <strong class="font-bold text-pb-text dark:text-white">Single</strong> Static Binary
-        </span>
-        <span class="flex items-center gap-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
-          <strong class="font-bold text-pb-text dark:text-white">Zero</strong> Runtime Bloat
-        </span>
-        <span class="flex items-center gap-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
-          <strong class="font-bold text-pb-text dark:text-white">Embedded</strong> SQLite WAL
-        </span>
-        <span class="flex items-center gap-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#00add8]" />
-          <strong class="font-bold text-pb-text dark:text-white">One YAML file</strong> = Admin panel + API
-        </span>
+      <div class="mt-12 grid grid-cols-1 divide-y divide-[#e4e7ec] border border-[#e4e7ec] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div class="border-b border-[#e4e7ec] p-7 sm:border-r lg:border-b-0 lg:border-r-0">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#667085]">k6 Read Latency</div>
+          <div class="mt-4 font-mono text-4xl font-semibold tracking-[-0.03em] text-[#0b1220] tabular-nums">0.48 ms</div>
+          <p class="mt-2.5 text-xs leading-relaxed text-[#525866]">p95 @ 250 req/s (0.56 ms @ 1,500/s) cached &amp; public reads.</p>
+        </div>
+
+        <div class="border-b border-[#e4e7ec] p-7 lg:border-b-0">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#667085]">Cached Throughput</div>
+          <div class="mt-4 font-mono text-4xl font-semibold tracking-[-0.03em] text-[#0b1220] tabular-nums">5,581/s</div>
+          <p class="mt-2.5 text-xs leading-relaxed text-[#525866]">PublicHTMLCache (3,153/s uncached JSON) on Postgres 16.</p>
+        </div>
+
+        <div class="border-b border-[#e4e7ec] p-7 sm:border-b-0 sm:border-r lg:border-r-0">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#667085]">Memory Footprint</div>
+          <div class="mt-4 font-mono text-4xl font-semibold tracking-[-0.03em] text-[#0b1220] tabular-nums">~105 MB</div>
+          <p class="mt-2.5 text-xs leading-relaxed text-[#525866]">Idle Go binary RSS on Linux ARM64 with embedded studio.</p>
+        </div>
+
+        <div class="p-7">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#667085]">Load Shedding</div>
+          <div class="mt-4 font-mono text-4xl font-semibold tracking-[-0.03em] text-[#0090b4] tabular-nums">503</div>
+          <p class="mt-2.5 text-xs leading-relaxed text-[#525866]">MaxInFlightHTTP=300 backpressure · zero OOM crashes.</p>
+        </div>
       </div>
 
-            <div class="relative max-w-5xl mx-auto mt-20 md:mt-12 text-left">
-                <div class="absolute bottom-full -mb-px right-3 sm:right-6 md:right-5 lg:right-6 z-20 w-12 sm:w-14 lg:w-16 xl:w-20 pointer-events-none drop-shadow-sm transition-transform hover:-translate-y-1">
-          <img src="/images/gophers/burton.svg" alt="HydroGo Gopher mascot" class="w-full h-auto block" />
-        </div>
-
-                <div class="relative z-10 rounded-xl sm:rounded-2xl border border-pb-alt1 bg-white shadow-xl overflow-hidden dark:border-white/10 dark:bg-[#11141c] w-full">
-                    <div class="flex items-center justify-between border-b border-pb-alt1 bg-pb-base px-4 py-2.5 dark:border-white/10 dark:bg-[#161a22]">
-            <span class="font-mono text-xs text-pb-hint dark:text-zinc-400">
-              http://127.0.0.1:8080/admin
-            </span>
-            <span class="rounded bg-[#00add8]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#00add8]">
-              v0.5.1 Embedded Svelte 5 Studio
-            </span>
-          </div>
-
-          <div class="group relative w-full overflow-hidden bg-[#0d1017]">
-            <img
-              src="/images/hydro-admin.webp"
-              alt="HydroGo Embedded Svelte 5 Admin Panel Interface"
-              width="2000"
-              height="1069"
-              class="w-full h-auto block"
-              loading="eager"
-            />
-            <div class="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
-              <a
-                href="/demo/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="pb-btn pb-btn-primary px-5 py-2.5 text-sm font-semibold shadow-lg"
-              >
-                <span>Open Live Demo →</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <section id="features" class="py-16 lg:py-20 border-t border-pb-alt1 bg-white dark:border-white/10 dark:bg-[#0d1017]">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="max-w-3xl mb-12 text-left">
-        <div class="text-xs font-semibold text-[#00add8] mb-2 uppercase tracking-wider">
-          Engine Architecture
-        </div>
-        <h2 class="font-bold text-2xl sm:text-3xl text-pb-text dark:text-white tracking-tight">
-          Everything your application needs, built into one foundation
-        </h2>
-        <p class="mt-3 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-          HydroGo is not just a database abstraction or CMS; it is an integrated application runtime designed for modern engineering workflows.
-        </p>
-      </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">Multi-dialect storage</h3>
-          <p class="mt-2.5 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-            Start with embedded SQLite in WAL mode, or connect PostgreSQL (with forced Row-Level Security) and MySQL without changing application code.
-          </p>
-        </div>
-
-                <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">Declarative YAML schemas</h3>
-          <p class="mt-2.5 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-            Describe a content type in one YAML file. HydroGo derives the storage, validation, admin screens (drafts, revisions, filters) and REST + SSE APIs.
-          </p>
-        </div>
-
-                <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">Native MCP server</h3>
-          <p class="mt-2.5 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-            Built-in <code class="font-mono text-xs">hydro mcp</code> lets Cursor, Windsurf, and Claude Desktop inspect schemas, manage records, and verify audit chains.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <section id="reliability" class="py-16 lg:py-20 border-t border-pb-alt1 dark:border-white/10">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="max-w-3xl mb-12 text-left">
-        <div class="text-xs font-semibold text-[#00add8] mb-2 uppercase tracking-wider">
-          Reliability
-        </div>
-        <h2 class="font-bold text-2xl sm:text-3xl text-pb-text dark:text-white tracking-tight">
-          Built to stay correct when things fail
-        </h2>
-        <p class="mt-3 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-          Networks drop, processes crash and third parties time out. These are the mechanisms HydroGo uses so your data stays consistent anyway.
-          <a href="/docs" class="underline underline-offset-2 hover:text-pb-text dark:hover:text-white">Read the engineering guarantees in the docs</a>.
-        </p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">Transactional outbox</h3>
-          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Events and webhooks are written in the same database transaction as the change, then delivered by a worker. A crash never leaves a change without its event.</p>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">Idempotent checkout</h3>
-          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">A client-supplied key is bound to the cart that used it. A retried request returns the same order instead of creating a second one.</p>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">Backoff and dead letters</h3>
-          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Failed deliveries retry with exponential backoff. Jobs that keep failing are set aside for operator review and can be requeued from the admin.</p>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">Tenant isolation</h3>
-          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Tenant filters in every query, backed on PostgreSQL by forced row-level security that fails closed.</p>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">Tamper-evident audit log</h3>
-          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Audit events are linked into a hash chain. <code class="font-mono text-xs">hydro audit verify</code> recomputes it and fails loudly when anything was changed.</p>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-6 sm:p-7 dark:border-white/10 dark:bg-[#11141c]">
-          <h3 class="font-semibold text-base text-pb-text dark:text-white">One binary, checked at build</h3>
-          <p class="mt-2 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">Server, embedded Svelte admin and assets in one Go executable over SQLite, PostgreSQL or MySQL. Type errors surface at build, not in production.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 lg:py-20 border-t border-pb-alt1 bg-white dark:border-white/10 dark:bg-[#080a0f]">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="max-w-3xl mb-10 text-left">
-        <div class="text-xs font-semibold text-[#00add8] mb-2 uppercase tracking-wider">
-          Performance Benchmarks
-        </div>
-        <h2 class="font-bold text-2xl sm:text-3xl text-pb-text dark:text-white tracking-tight">
-          Single-binary speed, measured transparently
-        </h2>
-        <p class="mt-3 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-          Measured on <strong class="text-pb-text dark:text-white">Oracle Linux VPS (4 vCPU ARM64, 23 GiB RAM)</strong> with <strong class="text-pb-text dark:text-white">SQLite WAL</strong> (<code class="font-mono text-xs">--capacity-profile standard</code>, <code class="font-mono text-xs">MaxInFlightHTTP=300</code>) across JSON API, Go <code class="font-mono text-xs">embed.FS</code> static HTML, and Node SSR rendering.
-          <a href="/docs/reliability/engineering-guarantees" class="underline underline-offset-2 hover:text-pb-text dark:hover:text-white">Read full stage-by-stage report in docs</a>.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Sub-Millisecond k6 Reads</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">0.48 ms p95</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">250 req/s k6 (0.56 ms @ 1,500/s) · predictable cached &amp; public reads.</div>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Shedding, Not Crashing</div>
-          <div class="mt-2 text-2xl font-bold text-pb-text dark:text-white">503 Backpressure</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">MaxInFlightHTTP=300 · no OOM crashes or unbounded queues on spikes.</div>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Low-Footprint Efficiency</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">~105 MB RSS</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">Idle Go binary RSS (Linux arm64) · 186 MB full Go + SSR cgroup peak under heavy burst.</div>
-        </div>
-        <div class="rounded-xl border border-pb-alt1 bg-pb-base/40 p-5 dark:border-white/10 dark:bg-[#11141c]">
-          <div class="text-xs font-mono text-pb-hint dark:text-zinc-400">Cached HTML &amp; JSON API</div>
-          <div class="mt-2 text-2xl font-bold text-[#00add8]">5,581 req/s</div>
-          <div class="mt-1 text-xs text-pb-hint dark:text-zinc-400">PublicHTMLCache (3,153/s uncached JSON) · wrk c=128 on Postgres 16.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <section id="open-core" class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14]">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="max-w-3xl mb-12 text-left">
-        <div class="text-xs font-semibold text-[#00add8] mb-2 uppercase tracking-wider">
-          Distribution & Licensing
-        </div>
-        <h2 class="font-bold text-2xl sm:text-3xl text-pb-text dark:text-white tracking-tight">
-          Transparent, developer-first core
-        </h2>
-        <p class="mt-3 text-sm text-pb-hint dark:text-zinc-400 leading-relaxed">
-          Free to use for your own sites and client projects under the PolyForm Shield license. Commercial pluggable add-ons and managed instances for enterprise production deployments.
-        </p>
-      </div>
-
-            <div class="grid md:grid-cols-2 gap-6 items-stretch">
-                <div class="rounded-xl border border-pb-alt1 bg-white p-6 dark:border-white/10 dark:bg-[#11141c] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3 border-b border-pb-alt1 dark:border-white/10">
-              <span class="text-xs font-mono font-semibold uppercase text-pb-text dark:text-white">
-                Community Core
-              </span>
-              <span class="text-xs font-mono font-semibold text-[#00add8]">100% Free</span>
-            </div>
-
-            <h3 class="mt-4 text-base font-bold text-pb-text dark:text-white">Core Engine</h3>
-            <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
-              Self-host without license keys on any VPS, cloud instance, or bare-metal server under the PolyForm Shield License.
-            </p>
-
-            <ul class="mt-5 space-y-2.5 text-xs text-pb-hint dark:text-zinc-300">
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>Single binary (SQLite WAL, PostgreSQL & MySQL ready)</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>Pluggable database adapter interface</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>12 customizable YAML presets (CMS, Commerce, CRM &amp; ERP-Lite), themes &amp; block editor</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>Bring your own frontend (SvelteKit, Next.js, Astro) or pure headless API</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>Native Model Context Protocol (MCP) server</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>Signed self-updates (Ed25519 + SHA256) with atomic rollback</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-8 pt-4 border-t border-pb-alt1 dark:border-white/10">
-            <a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="pb-btn pb-btn-outline w-full text-center">
-              View Source on GitHub →
-            </a>
-          </div>
-        </div>
-
-                <div class="rounded-xl border border-[#00add8]/40 bg-white p-6 dark:border-[#00add8]/30 dark:bg-[#11141c] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3 border-b border-pb-alt1 dark:border-white/10">
-              <span class="text-xs font-mono font-semibold uppercase text-[#00add8]">
-                Enterprise & Cloud
-              </span>
-              <span class="text-xs font-mono font-semibold text-pb-text dark:text-white">Commercial Add-Ons</span>
-            </div>
-
-            <h3 class="mt-4 text-base font-bold text-pb-text dark:text-white">Commercial Modules & Managed Cloud</h3>
-            <p class="mt-2 text-xs text-pb-hint dark:text-zinc-400 leading-relaxed">
-              Pluggable commercial modules for transactional payment orchestration, shipping bridges, SMS/WhatsApp messaging, and dedicated managed cloud deployments.
-            </p>
-
-            <ul class="mt-5 space-y-2.5 text-xs text-pb-text dark:text-zinc-300">
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>Payment orchestration, multi-carrier shipping & fiscal bridges</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>SMS, IYS consent & WhatsApp Business messaging</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#00add8] font-bold">✓</span>
-                <span>Direct engineering support channels</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-zinc-400 font-bold">○</span>
-                <span>
-                  <strong class="text-pb-text dark:text-white">Hydro Cloud</strong>: create and publish a website in under 5 minutes, with managed hosting, domains and TLS handled for you.
-                  <span class="ml-1 inline-block rounded border border-[#00add8]/40 bg-[#00add8]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#00add8] align-middle">Coming soon</span>
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-8 pt-4 border-t border-pb-alt1 dark:border-white/10 flex flex-col sm:flex-row gap-2">
-            <a href="mailto:info@ardalabs.dev?subject=HydroGo%20Enterprise%20Inquiry" class="pb-btn pb-btn-primary flex-1 text-center">
-              Contact Enterprise
-            </a>
-            <span aria-disabled="true" class="pb-btn pb-btn-outline cursor-not-allowed text-center opacity-60">
-              Hydro Cloud · Coming soon
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <section class="py-14 lg:py-16 border-t border-pb-alt1 text-center overflow-hidden dark:border-white/10">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-pb-text dark:text-white">
-        Your frontend, fronted by one binary, or pure headless API
-      </h3>
-      <p class="mt-2 text-xs sm:text-sm text-pb-hint dark:text-zinc-400 max-w-2xl mx-auto">
-        Ship fast with customizable presets and selectable storefront themes, write the frontend in SvelteKit, Next.js or Astro and let HydroGo serve and cache it - or consume HydroGo purely as a headless JSON/SSE API from mobile apps.
+      <p class="mt-5 font-mono text-[11px] text-[#667085]">
+        Measured on Oracle Linux ARM64 (2 vCPU) with SQLite WAL and Postgres 16.
       </p>
     </div>
+  </section>
 
-        <div class="mt-8">
-      <FrameworkMarquee />
+  {/* 5. Core vs Enterprise on clean light surface */}
+  <section id="open-core" class="border-b border-[#e4e7ec] bg-[#f8fafc] py-20 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#008cb0]">
+          DISTRIBUTION &amp; LICENSING
+        </p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#0b1220] sm:text-4xl">
+          Free core. Commercial add-ons when you scale.
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 divide-y divide-[#e4e7ec] border border-[#e4e7ec] md:grid-cols-2 md:divide-x md:divide-y-0">
+        <div class="flex flex-col justify-between bg-white p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="font-semibold text-[#0b1220]">COMMUNITY CORE</span>
+              <span class="font-semibold text-[#008cb0]">PolyForm Shield · Free</span>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-[#525866]">
+              Self-host on any VPS, container, or bare-metal server for your own sites and client projects without license keys.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-[#344054]">
+              <li class="flex gap-2.5"><span class="font-mono text-[#00add8]">+</span> Single binary for SQLite WAL, PostgreSQL &amp; MySQL</li>
+              <li class="flex gap-2.5"><span class="font-mono text-[#00add8]">+</span> 12 YAML presets, schema-driven tabs &amp; Svelte 5 studio</li>
+              <li class="flex gap-2.5"><span class="font-mono text-[#00add8]">+</span> Cart, atomic stock holds, orders &amp; REST/SSE + MCP APIs</li>
+              <li class="flex gap-2.5"><span class="font-mono text-[#00add8]">+</span> Ed25519-signed updates, opt-in auto-updates &amp; 60s rollback</li>
+              <li class="flex gap-2.5"><span class="font-mono text-[#00add8]">+</span> Transparent opt-in telemetry (off by default, 1-click delete)</li>
+            </ul>
+          </div>
+          <div class="mt-10">
+            <a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="flex items-center justify-between border border-[#d0d5dd] bg-white px-4 py-3 text-sm font-medium text-[#0b1220] transition-colors hover:border-[#0b1220] hover:bg-[#f8fafc]">
+              <span>View Source on GitHub</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between bg-[#0b1220] p-8 text-white sm:p-10">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="font-semibold text-[#5ce1ff]">ENTERPRISE &amp; ADD-ONS</span>
+              <span class="text-zinc-400">Not in Core · Custom</span>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+              Need regional payment gateways, carrier APIs, fiscal e-invoicing, or custom engineering? Commercial modules and integrations are built and supported directly by Arda Labs.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-200">
+              <li class="flex gap-2.5"><span class="font-mono text-[#5ce1ff]">+</span> Payment gateways (PayTR, iyzico, Wire/EFT)</li>
+              <li class="flex gap-2.5"><span class="font-mono text-[#5ce1ff]">+</span> Multi-carrier shipping &amp; fiscal e-invoicing (Yurtiçi, Geliver, BizimHesap)</li>
+              <li class="flex gap-2.5"><span class="font-mono text-[#5ce1ff]">+</span> SMS, IYS consent &amp; WhatsApp Business messaging</li>
+              <li class="flex gap-2.5"><span class="font-mono text-[#5ce1ff]">+</span> Private update gateway &amp; hands-on integration setup</li>
+            </ul>
+          </div>
+          <div class="mt-10">
+            <a href="mailto:info@ardalabs.dev?subject=HydroGo%20Enterprise%20%26%20Integrations" class="flex items-center justify-between bg-white px-4 py-3 text-sm font-semibold text-[#0b1220] transition-colors hover:bg-zinc-200">
+              <span>Contact for Enterprise &amp; Integrations</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-    <section class="py-16 lg:py-20 border-t border-pb-alt1 bg-pb-base/40 dark:border-white/10 dark:bg-[#0b0e14] text-center">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 class="font-bold text-2xl sm:text-3xl text-pb-text dark:text-white tracking-tight">
-        Build with HydroGo
+  {/* 6. Closing Manifesto on crisp white */}
+  <section class="bg-white py-20 lg:py-28">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <h2 class="text-3xl font-semibold tracking-[-0.04em] text-[#0b1220] sm:text-5xl">
+        Built for ownership.
       </h2>
-      <p class="mt-3 text-sm text-pb-hint dark:text-zinc-400 max-w-xl mx-auto">
-        A single-binary Go engine for websites, commerce storefronts, CRM/ERP-Lite internal tools, and high-scale APIs.
+      <p class="mt-6 text-base leading-relaxed text-[#525866]">
+        Your backend shouldn't require a dozen containers, brittle plugins, or proprietary SaaS lock-in just to ship a fast storefront or internal tool.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-[#525866]">
+        HydroGo compiles everything you need into one Go binary you can inspect, self-host, and run anywhere.
       </p>
 
-      <div class="mt-6 flex flex-wrap justify-center items-center gap-3">
-        <a href="/docs" class="pb-btn pb-btn-primary px-6 py-2">
-          <span>Read the Documentation →</span>
+      <div class="mt-10 grid grid-cols-1 divide-y divide-[#d0d5dd] border border-[#d0d5dd] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <a
+          href="/demo/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between bg-white px-5 py-4 text-sm font-medium text-[#0b1220] transition-colors hover:bg-[#f8fafc]"
+        >
+          <span>Open Live Demo</span>
+          <span class="text-[#667085]">↗</span>
         </a>
-        <a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="pb-btn pb-btn-outline px-6 py-2">
-          <span>Star on GitHub</span>
+        <a
+          href="/docs"
+          class="flex items-center justify-between bg-[#0b1220] px-5 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#0090b4]"
+        >
+          <span>Get Started</span>
+          <span>↗</span>
         </a>
       </div>
     </div>
   </section>
-
-  <script>
-    const copyBtn = document.getElementById('copy-install-btn');
-    if (copyBtn instanceof HTMLButtonElement) {
-      copyBtn.addEventListener('click', () => {
-        const text = copyBtn.dataset.copy;
-        if (!text) return;
-        navigator.clipboard?.writeText(text).then(() => {
-          copyBtn.textContent = 'Copied';
-        });
-      });
-    }
-  </script>
 </BaseLayout>

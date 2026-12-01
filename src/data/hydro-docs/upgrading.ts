@@ -65,10 +65,30 @@ hydro serve --config config.yaml`),
         "Because HydroGo is stateless apart from the database and media, a blue/green switch is a proxy change.",
       ),
       h2('Signed self-update (`hydro upgrade`)'),
-      p("For standalone VPS and CGI deployments, HydroGo supports Ed25519-signed, SHA256-verified binary updates with edition and SDK compatibility (`min_sdk_version` / `max_sdk_version`) checks. Inside containers (`docker`), in-place replacement is disabled and `GET /api/v1/admin/system/updates` surfaces the new image version instead."),
+      p("For standalone VPS and CGI deployments, HydroGo supports **Ed25519-signed**, **SHA256-verified** binary updates inside the Admin panel (**System → System Updates**, first tab) as well as a Dashboard update banner when a newer release is available. Every check enforces:"),
+      ul(
+        "**Signature & checksum verification:** Manifest payloads are verified against the compiled-in Ed25519 public key (`HYDRO_UPDATE_PUBLIC_KEY`) before any download URL is trusted, and downloaded binaries must match `sha256` byte-for-byte.",
+        "**Edition lock (`edition`):** Custom builds (different `HYDRO_EDITION` than the manifest) block self-update cleanly so custom admin overlays cannot be overwritten accidentally.",
+        "**Stepping-stone & SDK bounds:** `min_upgrade_from` blocks skipping required intermediate releases (`ErrUpgradePathBlocked`), while `min_sdk_version` / `max_sdk_version` guard API compatibility. Releases can also set `auto_update: false` to require manual confirmation.",
+        "**Container safety:** Inside Docker (`/.dockerenv` or `HYDRO_CONTAINER=1`), in-place replacement is disabled and the panel displays the new version notice instead.",
+      ),
       code('bash', `hydro upgrade status --json
 hydro upgrade apply --yes
 hydro upgrade rollback --yes   # restores .prev binary if needed`),
+      h2('Safe opt-in auto-updates & health watchdog'),
+      p("Unattended updates are **off by default** (`channel: off`) and can be enabled per-instance from **System → System Updates → Automatic Updates** (or locked via `HYDRO_AUTO_UPDATE=off|patch|minor`):"),
+      ul(
+        "**Channels:** `off` (manual only), `patch` (`0.7.x → 0.7.y`, recommended for production), or `minor` (`0.7.x → 0.8.x`). Major version bumps (`0.x → 1.x`) and releases marked `auto_update: false` or blocked by `min_upgrade_from` are never auto-applied.",
+        "**Maintenance window & jitter:** Applies only inside the configured local hour window (default `03:00–05:00`) with a random 0–15 minute startup jitter.",
+        "**Pre-update backup & 60s health watchdog:** Before restarting, HydroGo takes a consistent SQLite snapshot (`SnapshotSQLiteFile`), keeps a `.prev` binary copy, runs `hydro migrate`, and writes `pending_update.json`. On restart, a startup watchdog polls database & migration readiness every 3s for 60s (and checks listener bind errors). If readiness fails, HydroGo automatically rolls back to `.prev` and triggers a 6-hour failure backoff for that version.",
+      ),
+      code('bash', `# Admin API endpoints
+GET  /api/v1/admin/system/updates         # check status & changelog (?refresh=1 bypasses 10m cache)
+POST /api/v1/admin/system/updates/apply   # verify, migrate, & trigger graceful re-exec
+GET  /api/v1/admin/system/updates/policy  # read auto-update channel & maintenance window
+POST /api/v1/admin/system/updates/policy  # save channel (off | patch | minor) & hours (0-23)`),
+      h2('Private update gateways & domain locking'),
+      p("Commercial `hydro-modules` builds (`-tags hydromodules`) distribute updates through a private gateway (`HYDRO_UPDATE_MANIFEST_URL`) authenticated with a Bearer token (`HYDRO_UPDATE_TOKEN`) and optional `X-Hydro-Site` (`HYDRO_SITE_HOST`) + edge IP pinning (`token=domain@ip`). Contact `info@ardalabs.dev` for private distribution access."),
       h2('Related commands'),
       table(
         ['Command', 'Purpose'],
@@ -76,6 +96,7 @@ hydro upgrade rollback --yes   # restores .prev binary if needed`),
         ['`hydro upgrade status`', 'Check a signed release manifest for newer compatible versions.'],
         ['`hydro upgrade apply --yes`', 'Verify Ed25519 signature + SHA256, back up `.prev`, and atomically swap the binary.'],
         ['`hydro upgrade rollback --yes`', 'Restore the `.prev` binary created by `apply`.'],
+        ['`go run ./tools/release-manifest`', 'Sign `hydro-update.json` with `--min-upgrade-from`, `--no-auto-update`, and `--requires-migration`.'],
         ['`hydro db diff`', 'Compare the database with the expected schema.'],
         ['`hydro db reindex`', 'Rebuild database indexes (maintenance).'],
         ['`hydro schema diff --baseline A --current B --public-key KEY`', 'Compare signed release migration ledgers.'],

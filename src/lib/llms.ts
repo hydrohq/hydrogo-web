@@ -133,9 +133,9 @@ HydroGo is a single-binary application engine written in Go, licensed under Poly
 ## Comprehensive Full Text Context for LLMs
 - [Full Documentation (llms-full.txt)](https://hydrogo.dev/llms-full.txt): Complete, unified markdown export containing all 14 HydroGo sections, code samples, REST API tables, YAML schemas, and MCP specifications.
 
-## Core & Add-on Modules
-- **Core (free to use under PolyForm Shield):** Single-binary executable, SQLite WAL / Postgres RLS, REST API, embedded admin panel, cart & catalog.
-- **Add-on modules (sold separately):** Payment orchestration gateways, multi-carrier logistics connectors, automated fiscal e-invoicing bridges, and SMS/WhatsApp messaging.
+## Core & Enterprise Add-on Modules
+- **Core (free to use under PolyForm Shield):** Single-binary executable, SQLite WAL / Postgres RLS / MySQL, REST/SSE & MCP APIs, embedded Svelte 5 admin studio with schema-driven product relation tabs, cart & catalog, Ed25519-signed updates with opt-in auto-updates & 60s health rollback, and transparent opt-in telemetry.
+- **Enterprise add-on modules (commercial, not included in Core):** Regional payment gateways (PayTR, iyzico, Wire/EFT), multi-carrier shipping connectors (Yurtiçi Kargo, Geliver), fiscal e-invoicing (BizimHesap), SMS/IYS/WhatsApp Business messaging, private signed update gateway, and custom integrations by Arda Labs (contact: info@ardalabs.dev).
 
 ## Documentation Index
 `;
