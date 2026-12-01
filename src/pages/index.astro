@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HydroHero from '../components/HydroHero';
 import RunnableApiExplorer from '../components/RunnableApiExplorer';
+import AgentWorkflowSection from '../components/AgentWorkflowSection';
 import HydroShowcase from '../components/HydroShowcase';
 import EnterpriseContact from '../components/EnterpriseContact';
 ---
@@ -66,7 +67,7 @@ import EnterpriseContact from '../components/EnterpriseContact';
   {/* 3. Live Runnable API Explorer */}
   <RunnableApiExplorer client:visible />
 
-  {/* 4. Open 3x2 Core Capabilities Grid */}
+  {/* 4. 4-Category Batteries-Included Capability Matrix */}
   <section
     id="features"
     class="border-b border-pb-alt1 bg-pb-bg py-24 lg:py-28 dark:border-pb-dark-border dark:bg-pb-dark-bg"
@@ -74,90 +75,149 @@ import EnterpriseContact from '../components/EnterpriseContact';
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-2xl">
         <h2 class="heading-balance text-3xl font-semibold tracking-[-0.035em] text-pb-text sm:text-4xl dark:text-white">
-          One binary. Everything production expects.
+          Batteries included. Zero external stack.
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-pb-hint sm:text-[15px] dark:text-pb-dark-muted">
-          Built in Go to replace fragile plugin stacks with auditable, self-hosted primitives.
+          Everything a backend needs — database parity, auth, APIs, commerce, AI control plane, and operations — compiled into one CGO-free Go binary with zero build-step wait.
         </p>
       </div>
 
-      <div class="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        <div>
-          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h14" />
-          </svg>
-          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            SQLite, PostgreSQL &amp; MySQL
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Plain YAML schemas drive SQLite WAL, PostgreSQL forced RLS, or MySQL/MariaDB migrations, live <code class="font-mono text-[12.5px]">/api/v1/openapi.json</code>, and typed <code class="font-mono text-[12.5px]">@hydrogo/client</code> queries across 12 presets.
-          </p>
+      <div class="mt-14 grid grid-cols-1 divide-y divide-pb-alt1 border-y border-pb-alt1 md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x dark:divide-pb-dark-border dark:border-pb-dark-border">
+        <div class="py-8 md:pr-6">
+          <div class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pb-goblue dark:text-pb-cyan">
+            Data &amp; Storage
+          </div>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">SQLite, PostgreSQL &amp; MySQL</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Start zero-config on SQLite WAL and switch to PostgreSQL forced RLS or MySQL / MariaDB without rewriting queries.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">YAML &amp; Studio Schemas</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Edit collections visually or in <code class="font-mono">content-types/*.yaml</code> across 12 presets; migrations run live with no recompile.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Local or S3 / R2 Media</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Built-in WebP conversion, signed direct uploads, quarantine magic-byte checks, and local or S3-compatible buckets.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">In-Memory &amp; Redis Cache</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                ETag conditional responses, sub-millisecond read cache, and optional Redis multi-instance invalidation.
+              </p>
+            </li>
+          </ul>
         </div>
 
-        <div>
-          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" />
-          </svg>
-          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            OAuth2, Forced RLS &amp; Audit
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Built-in Google, GitHub, and Apple OAuth2 (PKCE + Apple JWT), fail-closed <code class="font-mono text-[12.5px]">app.tenant_id</code> PostgreSQL RLS, and SHA-256 hash-chained audit logs.
-          </p>
+        <div class="py-8 md:px-6">
+          <div class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pb-goblue dark:text-pb-cyan">
+            Auth &amp; Security
+          </div>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Google, GitHub &amp; Apple OAuth2</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Built-in PKCE + Apple JWT flows, toggleable live in Admin Site Settings or via two env vars.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">RBAC, Members &amp; TOTP MFA</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Role-based staff permissions, member accounts, scoped <code class="font-mono">hyd_</code> tokens, and CSRF protection.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Visual Row Access Rules</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Per-operation <code class="font-mono">public</code>, <code class="font-mono">authenticated</code>, <code class="font-mono">owner_only</code>, <code class="font-mono">admin</code>, and <code class="font-mono">@auth.id</code> expressions.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Forced RLS &amp; Hash-Chained Audit</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Fail-closed <code class="font-mono">app.tenant_id</code> PostgreSQL isolation and SHA-256 tamper-evident audit logs.
+              </p>
+            </li>
+          </ul>
         </div>
 
-        <div>
-          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h15l-1.5 7.5H8L6 4H3m6 15.5a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z" />
-          </svg>
-          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            Headless Commerce Core
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Multi-currency catalog, variants, schema-driven product relations, 15m atomic stock holds, idempotent checkout, and transactional outbox — 0% cut.
-          </p>
+        <div class="py-8 md:px-6">
+          <div class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pb-goblue dark:text-pb-cyan">
+            APIs &amp; Commerce
+          </div>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">OpenAPI 3.1 &amp; @hydrogo/client</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Live <code class="font-mono">/api/v1/openapi.json</code>, fluent typed TypeScript SDK, keyset pagination, and <code class="font-mono">hydro sdk generate</code>.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Realtime SSE Streams</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Subscribe to live collection updates over standard Server-Sent Events with <code class="font-mono">Last-Event-ID</code> resume.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Hooks, Cron &amp; Webhooks</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Signed transactional webhook outbox, dead-letter inspection, and scheduled jobs with zero external queues.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Headless Commerce Core</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Multi-currency catalog, variants, 15m atomic stock holds, idempotent checkout, and 0% platform cut.
+              </p>
+            </li>
+          </ul>
         </div>
 
-        <div>
-          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" />
-          </svg>
-          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            Native MCP, SSE &amp; Hooks/Cron
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Built-in <code class="font-mono text-[12.5px]">stdio</code> &amp; <code class="font-mono text-[12.5px]">/api/v1/mcp</code> for AI agents, real-time SSE subscriptions, signed webhooks, and cron schedules with zero external queues.
-          </p>
-        </div>
-
-        <div>
-          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3M20 4v4h-4m4 4a8 8 0 01-14 5.3M4 20v-4h4" />
-          </svg>
-          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            Auto-TLS &amp; 60s Rollback
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Standalone Let&apos;s Encrypt HTTPS via <code class="font-mono text-[12.5px]">--ssl=auto</code>, Ed25519-signed updates, pre-upgrade SQLite snapshots, and automatic <code class="font-mono text-[12.5px]">.prev</code> recovery on boot failure.
-          </p>
-        </div>
-
-        <div>
-          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4V5zm0 4h16M9 9v10" />
-          </svg>
-          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
-            Svelte 5 Studio &amp; S3 Storage
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-            Rich-text block editor, multi-locale revisions, automatic WebP image processing, and local or S3/R2 object storage in ~105 MB idle RSS.
-          </p>
+        <div class="py-8 md:pl-6">
+          <div class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pb-goblue dark:text-pb-cyan">
+            Agents &amp; Operations
+          </div>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Native MCP Server</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Both <code class="font-mono">stdio</code> and <code class="font-mono">/api/v1/mcp</code> built in — introspect, mutate, and apply schemas live.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">AGENTS.md &amp; 5 Agent Skills</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Auto-scaffolded workspace instructions, <code class="font-mono">.mcp.json</code>, and Playwright RBAC tests (<code class="font-mono">hydro generate tests</code>).
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Embedded Svelte 5 Studio</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Browser setup wizard, visual API Preview drawer, TipTap editor, and EN/TR locales compiled into the binary.
+              </p>
+            </li>
+            <li>
+              <div class="font-semibold text-pb-text dark:text-white">Auto-TLS &amp; 60s Rollback</div>
+              <p class="mt-1 text-xs leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                Standalone Let&apos;s Encrypt (<code class="font-mono">--ssl=auto</code>), Ed25519 updates, SQLite backups, and <code class="font-mono">.prev</code> auto-recovery.
+              </p>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  {/* 4. Calm 2-Column Editorial Feature Showcase */}
+  {/* 5. Built for Coding Agents */}
+  <AgentWorkflowSection client:visible />
+
+  {/* 6. Calm 2-Column Editorial Feature Showcase */}
   <HydroShowcase client:visible />
 
   {/* 3. Borderless Editorial Benchmarks Strip */}
@@ -169,6 +229,9 @@ import EnterpriseContact from '../components/EnterpriseContact';
       <h2 class="heading-balance text-3xl font-semibold tracking-[-0.035em] text-pb-text sm:text-4xl dark:text-white">
         Fast on modest hardware.
       </h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+        Compiled as a CGO-free Go single binary — zero interpreter overhead, instant startup, and live schema reloads without recompiling.
+      </p>
 
       <dl class="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
         <div>

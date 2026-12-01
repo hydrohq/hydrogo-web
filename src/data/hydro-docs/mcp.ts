@@ -52,13 +52,23 @@ export const mcp: DocSection = {
       ),
       h3('Claude Code (CLI)'),
       p("Connect HydroGo directly from the command line:"),
-      code('bash', "claude mcp add hydrogo -- hydro mcp"),
+      code('bash', "claude mcp add hydrogo -- hydro mcp --config config.yaml"),
+      h2('3. Project Instructions & Agent Skills (`hydro agents init`)'),
+      p("`hydro new` automatically writes `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `.mcp.json`, and 5 focused skill files under `.agents/skills/` so coding agents follow your exact project layout, database dialect, CSRF rules, and validation CLI."),
+      p("Add or refresh these files in any existing workspace:"),
+      code('bash', `hydro agents init --preset saas
+# Writes AGENTS.md, CLAUDE.md, .mcp.json, and:
+#   .agents/skills/hydrogo-schemas/SKILL.md
+#   .agents/skills/hydrogo-api-and-sdk/SKILL.md
+#   .agents/skills/hydrogo-auth-and-security/SKILL.md
+#   .agents/skills/hydrogo-databases-and-deploy/SKILL.md
+#   .agents/skills/hydrogo-mcp-and-testing/SKILL.md`),
     ),
 
     page(
       'tools-and-security',
       'Available Tools & Audit',
-      "The 4 core tools exposed by HydroGo's MCP server and the SHA-256 cryptographic audit chain.",
+      "The 6 core tools exposed by HydroGo's MCP server and the SHA-256 cryptographic audit chain.",
       h2('Core MCP Tools'),
       table(
         ['Tool Name', 'Alias', 'Description'],
@@ -66,6 +76,8 @@ export const mcp: DocSection = {
         ['`define_content_type`', '`schema_apply`', 'Dynamically creates or updates a YAML collection schema at runtime without server restart.'],
         ['`query_collection`', '`content_query`', 'Queries records in any collection with filtering, sorting, pagination, and full-text search.'],
         ['`mutate_record`', '`content_mutate`', 'Creates, updates, or deletes records in dynamic collections with cryptographic audit logging.'],
+        ['`system_info`', '—', 'Inspects runtime status, registered content types, active tenant, and audit chain status.'],
+        ['`system_verify_audit`', '—', 'Runs cryptographic SHA-256 chain verification on `hydro_audit_logs` to prove tamper-evident integrity.'],
       ),
       h2('Prompt Example: Dynamic Collection Scaffolding'),
       p("Give this prompt to Cursor or Claude Code:"),
