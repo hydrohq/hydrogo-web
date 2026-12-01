@@ -6,10 +6,154 @@ import EnterpriseContact from '../components/EnterpriseContact';
 ---
 
 <BaseLayout>
-  {/* 1. Centered Minimalist Hero + Clean Admin Studio Screenshot */}
+  {/* 1. Centered Minimalist Hero + Hover Sandbox Overlay */}
   <HydroHero client:load />
 
-  {/* 2. Calm 2-Column Editorial Feature Showcase */}
+  {/* 2. Three-Step Workflow Strip */}
+  <section
+    id="how-it-works"
+    class="border-b border-pb-alt1 bg-pb-bg py-20 lg:py-24 dark:border-pb-dark-border dark:bg-pb-dark-bg"
+  >
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="heading-balance text-3xl font-semibold tracking-[-0.035em] text-pb-text sm:text-4xl dark:text-white">
+        From zero to production in three steps.
+      </h2>
+
+      <ol class="mt-12 grid grid-cols-1 divide-y divide-pb-alt1 border-y border-pb-alt1 md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-pb-dark-border dark:border-pb-dark-border">
+        <li class="py-8 md:pr-8">
+          <div class="font-mono text-xs font-semibold text-pb-goblue tabular-nums dark:text-pb-cyan">01</div>
+          <h3 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+            Scaffold in seconds
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            One command writes <code class="font-mono text-[13px]">config.yaml</code>, starter presets, SQLite WAL, and your first admin account.
+          </p>
+          <div class="mt-4 font-mono text-xs text-pb-text dark:text-zinc-300">
+            $ hydro new mysite --preset commerce
+          </div>
+        </li>
+
+        <li class="py-8 md:px-8">
+          <div class="font-mono text-xs font-semibold text-pb-goblue tabular-nums dark:text-pb-cyan">02</div>
+          <h3 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+            Model in YAML
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Define content types, locales, and relations in plain files — forward migrations and Svelte 5 Studio update automatically.
+          </p>
+          <div class="mt-4 font-mono text-xs text-pb-text dark:text-zinc-300">
+            content-types/products.yaml
+          </div>
+        </li>
+
+        <li class="py-8 md:pl-8">
+          <div class="font-mono text-xs font-semibold text-pb-goblue tabular-nums dark:text-pb-cyan">03</div>
+          <h3 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+            Serve &amp; stay updated
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Query cached REST, live SSE, or <code class="font-mono text-[13px]">/api/v1/mcp</code> while Ed25519 updates and 60s rollback guard uptime.
+          </p>
+          <div class="mt-4 font-mono text-xs text-pb-text dark:text-zinc-300">
+            GET /api/v1/products · /api/v1/mcp
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {/* 3. Open 3x2 Core Capabilities Grid */}
+  <section
+    id="features"
+    class="border-b border-pb-alt1 bg-white py-24 lg:py-28 dark:border-pb-dark-border dark:bg-pb-dark-surface"
+  >
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <h2 class="heading-balance text-3xl font-semibold tracking-[-0.035em] text-pb-text sm:text-4xl dark:text-white">
+          One binary. Everything production expects.
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-pb-hint sm:text-[15px] dark:text-pb-dark-muted">
+          Built in Go to replace fragile plugin stacks with auditable, self-hosted primitives.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h14" />
+          </svg>
+          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
+            YAML Schemas &amp; 12 Presets
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Plain files drive SQLite WAL, PostgreSQL, or MySQL tables, migrations, and starter packs (<code class="font-mono text-[12.5px]">blog</code>, <code class="font-mono text-[12.5px]">news</code>, <code class="font-mono text-[12.5px]">commerce</code>, <code class="font-mono text-[12.5px]">crm</code>, <code class="font-mono text-[12.5px]">erp-lite</code>, <code class="font-mono text-[12.5px]">saas</code>).
+          </p>
+        </div>
+
+        <div>
+          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" />
+          </svg>
+          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
+            Forced PostgreSQL RLS &amp; Audit
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Fail-closed <code class="font-mono text-[12.5px]">app.tenant_id</code> isolation enforced at the PostgreSQL layer with SHA-256 hash-chained audit logs (<code class="font-mono text-[12.5px]">hydro audit verify</code>).
+          </p>
+        </div>
+
+        <div>
+          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h15l-1.5 7.5H8L6 4H3m6 15.5a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z" />
+          </svg>
+          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
+            Headless Commerce Core
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Multi-currency catalog, variants, schema-driven product relations, 15m atomic stock holds, idempotent checkout, and transactional outbox — 0% cut.
+          </p>
+        </div>
+
+        <div>
+          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" />
+          </svg>
+          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
+            Native MCP for AI Agents
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Built-in <code class="font-mono text-[12.5px]">stdio</code> and <code class="font-mono text-[12.5px]">/api/v1/mcp</code> JSON-RPC server so Claude Code, Cursor, and Codex introspect schemas and mutate records safely.
+          </p>
+        </div>
+
+        <div>
+          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3M20 4v4h-4m4 4a8 8 0 01-14 5.3M4 20v-4h4" />
+          </svg>
+          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
+            Signed Auto-Updates &amp; 60s Rollback
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Ed25519-signed manifests, pre-upgrade SQLite snapshots, opt-in 03:00–05:00 windows, and automatic <code class="font-mono text-[12.5px]">.prev</code> binary recovery on boot failure.
+          </p>
+        </div>
+
+        <div>
+          <svg class="h-5 w-5 text-pb-goblue dark:text-pb-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4V5zm0 4h16M9 9v10" />
+          </svg>
+          <h3 class="mt-4 text-base font-semibold tracking-[-0.015em] text-pb-text dark:text-white">
+            Embedded Svelte 5 Studio &amp; Media
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Rich-text block editor, multi-locale revisions, automatic WebP image processing, and strict opt-in telemetry in ~105 MB idle RSS.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 4. Calm 2-Column Editorial Feature Showcase */}
   <HydroShowcase client:visible />
 
   {/* 3. Borderless Editorial Benchmarks Strip */}
