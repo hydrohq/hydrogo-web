@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Route Not Found | HydroGo"
+  description="The requested route does not exist on hydrogo.dev."
+>
+  <section class="py-20 lg:py-28">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="rounded-2xl border border-pb-alt1 bg-white p-8 sm:p-12 dark:border-pb-dark-border dark:bg-pb-dark-surface">
+        <div class="font-mono text-6xl font-semibold tracking-[-0.05em] text-pb-goblue tabular-nums sm:text-7xl dark:text-pb-cyan">
+          404
+        </div>
+        <h1 class="heading-balance mt-4 text-2xl font-semibold tracking-[-0.03em] text-pb-text sm:text-4xl dark:text-white">
+          Route not registered in schema.
+        </h1>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-pb-hint sm:text-[15px] dark:text-pb-dark-muted">
+          The page you asked for could not be found. It may have moved inside the documentation hierarchy or never existed on this static host.
+        </p>
+
+        <div class="mt-6 rounded-xl bg-[#0b1019] px-4 py-3 font-mono text-xs text-zinc-200">
+          <div class="text-zinc-400"># request diagnostic</div>
+          <div class="mt-1">
+            <span class="text-[#5ce1ff]">GET</span>{' '}
+            <span id="missing-route-path" class="text-white">/unknown</span>{' '}
+            <span class="text-rose-300">-&gt; 404 Not Found</span>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="/" class="pb-btn pb-btn-primary">Return Home</a>
+          <a href="/docs" class="pb-btn pb-btn-outline">Open Documentation</a>
+          <a href="/demo/" class="pb-btn pb-btn-outline">Launch Admin Sandbox</a>
+          <a href="/#contact" class="px-2 py-2 text-xs font-medium text-pb-hint hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white">
+            Contact Enterprise →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var el = document.getElementById('missing-route-path');
+      if (el && typeof window !== 'undefined' && window.location) {
+        el.textContent = window.location.pathname || '/';
+      }
+    })();
+  </script>
+</BaseLayout>

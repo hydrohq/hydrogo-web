@@ -8,13 +8,16 @@ interface Props {
 }
 
 const {
-  title = "HydroGo - Single-Binary Go Content & Application Engine",
-  description = "Single-binary backend in Go. Embedded SQLite & Postgres RLS, declarative YAML schemas, Svelte 5 admin studio, and native Model Context Protocol (MCP) AI layer.",
+  title = 'HydroGo — Single-Binary Go Content & Application Engine',
+  description = 'Single-binary backend in Go. Embedded SQLite WAL or PostgreSQL forced RLS, declarative YAML schemas, Svelte 5 admin studio, native MCP server, and signed auto-updates.',
 } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const isDocs = pathname.startsWith('/docs');
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth overflow-x-hidden">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,52 +33,136 @@ const {
     <meta property="og:site_name" content="HydroGo" />
     <meta property="og:type" content="website" />
 
-    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-white text-[#0b1220] min-h-screen flex flex-col selection:bg-[#00add8]/20 selection:text-[#0b1220] overflow-x-hidden w-full max-w-full">
-    {/* Crisp Light Header */}
-    <header class="sticky top-0 z-50 border-b border-[#e4e7ec] bg-white/95 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+  <body class="flex min-h-[100dvh] flex-col overflow-x-clip bg-pb-bg text-pb-text antialiased dark:bg-pb-dark-bg dark:text-pb-dark-text">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[120] focus:rounded-md focus:bg-pb-goblue focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg dark:focus:bg-pb-cyan dark:focus:text-[#06131c]"
+    >
+      Skip to main content
+    </a>
+
+    <header class="sticky top-0 z-50 h-16 border-b border-pb-alt1/80 bg-white/85 backdrop-blur-md dark:border-pb-dark-border dark:bg-pb-dark-bg/85">
+      <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href="/" class="flex items-center gap-2.5 shrink-0">
-          <img src="/images/hydrogo-icon.svg" alt="HydroGo" class="h-7 w-7 shrink-0 rounded-md" />
-          <span class="font-semibold text-[17px] tracking-[-0.03em] text-[#0b1220]">
-            Hydro<span class="text-[#00add8]">Go</span>
+          <img src="/images/hydrogo-icon.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" />
+          <span class="text-[17px] font-semibold tracking-[-0.03em] text-pb-text dark:text-white">
+            Hydro<span class="text-pb-goblue dark:text-pb-cyan">Go</span>
           </span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm text-[#525866]">
-          <a href="/#use-cases" class="transition hover:text-[#0b1220]">Use Cases</a>
-          <a href="/#features" class="transition hover:text-[#0b1220]">Architecture</a>
-          <a href="/#open-core" class="transition hover:text-[#0b1220]">Core &amp; Enterprise</a>
-          <a href="/docs" class="transition hover:text-[#0b1220]">Docs</a>
-          <a href="/demo/" target="_blank" rel="noopener noreferrer" class="transition hover:text-[#0b1220]">Demo ↗</a>
-          <a href="mailto:info@ardalabs.dev?subject=HydroGo%20Enterprise%20%26%20Integrations" class="transition hover:text-[#0b1220]">Contact</a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-[13.5px] font-medium">
+          <a
+            href="/#engine"
+            class="text-pb-hint transition-colors hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white"
+          >
+            Engine
+          </a>
+          <a
+            href="/docs"
+            aria-current={isDocs ? 'page' : undefined}
+            class={`transition-colors ${
+              isDocs
+                ? 'font-semibold text-pb-goblue underline decoration-pb-goblue/50 underline-offset-4 dark:text-pb-cyan dark:decoration-pb-cyan/50'
+                : 'text-pb-hint hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white'
+            }`}
+          >
+            Docs
+          </a>
+          <a
+            href="/#enterprise"
+            class="text-pb-hint transition-colors hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white"
+          >
+            Enterprise
+          </a>
+          <a
+            href="/#contact"
+            class="text-pb-hint transition-colors hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white"
+          >
+            Contact
+          </a>
         </nav>
 
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            class="pressable flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-pb-hint hover:bg-pb-base hover:text-pb-text dark:text-pb-dark-muted dark:hover:bg-pb-dark-surface dark:hover:text-white"
+          >
+            <svg
+              id="theme-icon-sun"
+              class="hidden h-4 w-4 dark:block"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                stroke-linecap="round"
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"
+              />
+            </svg>
+            <svg
+              id="theme-icon-moon"
+              class="block h-4 w-4 dark:hidden"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+          </button>
+
           <a
             href="https://github.com/hydrohq/hydrogo"
             target="_blank"
             rel="noreferrer"
-            class="hidden md:inline-flex items-center gap-1.5 text-sm text-[#525866] transition hover:text-[#0b1220]"
+            aria-label="HydroGo on GitHub"
+            class="pressable hidden sm:flex h-9 w-9 items-center justify-center rounded-lg text-pb-hint hover:bg-pb-base hover:text-pb-text dark:text-pb-dark-muted dark:hover:bg-pb-dark-surface dark:hover:text-white"
           >
-            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
             </svg>
-            <span>GitHub</span>
           </a>
 
-          <a href="/docs" class="pb-btn pb-btn-primary !px-4 !py-2 !text-xs font-medium hidden md:inline-flex">
-            Get Started
+          <a
+            href="/demo/"
+            class="pb-btn pb-btn-primary ml-1 hidden md:inline-flex !h-9 !px-4 !text-[13px]"
+          >
+            Live Demo
           </a>
 
           <button
             type="button"
             id="mobile-nav-toggle"
-            aria-label="Toggle navigation drawer"
-            class="md:hidden flex h-9 w-9 items-center justify-center rounded border border-[#e4e7ec] bg-white text-[#0b1220] hover:bg-[#f6f8fa] cursor-pointer"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-sidebar-drawer"
+            class="pressable md:hidden flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-pb-alt1 bg-white text-pb-text hover:bg-pb-base dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-white"
           >
-            <svg class="h-4 w-4" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="h-4 w-4" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -83,127 +170,156 @@ const {
       </div>
     </header>
 
-    {/* Mobile Drawer */}
-    <div id="mobile-sidebar-drawer" class="fixed inset-0 z-[100] hidden">
-      <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs cursor-pointer"></div>
-      <div class="fixed inset-y-0 right-0 z-[101] flex w-72 max-w-[85vw] flex-col justify-between border-l border-[#e4e7ec] bg-white p-5 text-[#0b1220] shadow-2xl">
+    <div
+      id="mobile-sidebar-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+      class="fixed inset-0 z-[100] hidden"
+    >
+      <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/55 backdrop-blur-xs cursor-pointer"></div>
+      <div class="fixed inset-y-0 right-0 z-[101] flex w-72 max-w-[85vw] flex-col justify-between border-l border-pb-alt1 bg-white p-5 text-pb-text shadow-2xl dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-pb-dark-text">
         <div>
-          <div class="flex items-center justify-between border-b border-[#e4e7ec] pb-4">
+          <div class="flex items-center justify-between border-b border-pb-alt1 pb-4 dark:border-pb-dark-border">
             <div class="flex items-center gap-2">
-              <img src="/images/hydrogo-icon.svg" alt="HydroGo" class="h-6 w-6 rounded-md" />
-              <span class="font-semibold text-sm">Hydro<span class="text-[#00add8]">Go</span></span>
+              <img src="/images/hydrogo-icon.svg" alt="" width="24" height="24" class="h-6 w-6 rounded-md" />
+              <span class="text-sm font-semibold">
+                Hydro<span class="text-pb-goblue dark:text-pb-cyan">Go</span>
+              </span>
             </div>
-            <button type="button" id="mobile-sidebar-close" class="p-1 text-[#525866] hover:text-[#0b1220] cursor-pointer" aria-label="Close menu">
-              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <button
+              type="button"
+              id="mobile-sidebar-close"
+              class="pressable rounded-md p-1.5 text-pb-hint hover:bg-pb-base hover:text-pb-text dark:text-pb-dark-muted dark:hover:bg-pb-dark-elevated dark:hover:text-white cursor-pointer"
+              aria-label="Close navigation menu"
+            >
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
-          <nav class="mt-5 space-y-3 text-sm">
-            <a href="/" class="block text-[#0b1220] hover:text-[#00add8]">Home</a>
-            <a href="/#use-cases" class="block text-[#0b1220] hover:text-[#00add8]">Use Cases</a>
-            <a href="/#features" class="block text-[#0b1220] hover:text-[#00add8]">Architecture</a>
-            <a href="/docs" class="block text-[#0b1220] hover:text-[#00add8]">Documentation</a>
-            <a href="/demo/" target="_blank" rel="noopener noreferrer" class="block text-[#0b1220] hover:text-[#00add8]">Live Demo ↗</a>
-            <a href="mailto:info@ardalabs.dev?subject=HydroGo%20Enterprise%20%26%20Integrations" class="block text-[#0b1220] hover:text-[#00add8]">Contact Enterprise ↗</a>
-            <a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="block text-[#525866] hover:text-[#0b1220]">GitHub ↗</a>
+          <nav aria-label="Mobile" class="mt-5 space-y-1 text-sm font-medium">
+            <a href="/" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Home</a>
+            <a href="/#engine" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Engine</a>
+            <a href="/docs" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Docs</a>
+            <a href="/#enterprise" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Enterprise</a>
+            <a href="/#contact" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Contact</a>
+            <a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="block rounded-lg px-3 py-2 text-pb-hint hover:bg-pb-base dark:text-pb-dark-muted dark:hover:bg-pb-dark-elevated">GitHub</a>
           </nav>
         </div>
-        <div class="border-t border-[#e4e7ec] pt-4">
-          <a href="/docs" class="pb-btn pb-btn-primary w-full text-center">Get Started →</a>
+        <div class="border-t border-pb-alt1 pt-4 dark:border-pb-dark-border">
+          <a href="/demo/" class="pb-btn pb-btn-primary w-full text-center">Live Demo</a>
         </div>
       </div>
     </div>
 
     <script is:inline>
       (function () {
-        const toggleBtn = document.getElementById('mobile-nav-toggle');
-        const drawer = document.getElementById('mobile-sidebar-drawer');
-        const backdrop = document.getElementById('mobile-sidebar-backdrop');
-        const closeBtn = document.getElementById('mobile-sidebar-close');
-        function openDrawer() { if (drawer) { drawer.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
-        function closeDrawer() { if (drawer) { drawer.classList.add('hidden'); document.body.style.overflow = ''; } }
+        var toggleBtn = document.getElementById('mobile-nav-toggle');
+        var drawer = document.getElementById('mobile-sidebar-drawer');
+        var backdrop = document.getElementById('mobile-sidebar-backdrop');
+        var closeBtn = document.getElementById('mobile-sidebar-close');
+        var themeBtn = document.getElementById('theme-toggle-btn');
+
+        function syncThemeAria() {
+          if (!themeBtn) return;
+          var isDark = document.documentElement.classList.contains('dark');
+          themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+        syncThemeAria();
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var root = document.documentElement;
+            var nextDark = !root.classList.contains('dark');
+            root.classList.toggle('dark', nextDark);
+            try {
+              localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+            } catch (e) {}
+            syncThemeAria();
+          });
+        }
+
+        function openDrawer() {
+          if (!drawer) return;
+          drawer.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+          if (closeBtn) closeBtn.focus();
+        }
+        function closeDrawer() {
+          if (!drawer) return;
+          drawer.classList.add('hidden');
+          document.body.style.overflow = '';
+          if (toggleBtn) {
+            toggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
         if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
         if (backdrop) backdrop.addEventListener('click', closeDrawer);
         if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
-        if (drawer) drawer.querySelectorAll('nav a').forEach(function (l) { l.addEventListener('click', closeDrawer); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+            closeDrawer();
+            if (toggleBtn) toggleBtn.focus();
+          }
+        });
+        if (drawer) {
+          drawer.querySelectorAll('nav a').forEach(function (link) {
+            link.addEventListener('click', closeDrawer);
+          });
+        }
       })();
     </script>
 
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 
-    {/* Clean Light 4-Column Footer + Subtle Watermark */}
-    <footer class="relative overflow-hidden border-t border-[#e4e7ec] bg-[#f8fafc] pt-16 text-sm text-[#525866]">
+    <footer class="border-t border-pb-alt1 bg-white py-12 text-sm text-pb-hint dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-pb-dark-muted">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <img src="/images/hydrogo-icon.svg" alt="HydroGo" class="h-6 w-6 shrink-0 rounded-md" />
-              <span class="font-semibold text-base text-[#0b1220]">Hydro<span class="text-[#00add8]">Go</span></span>
+        <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-start">
+          <div class="max-w-sm">
+            <div class="flex items-center gap-2.5">
+              <img src="/images/hydrogo-icon.svg" alt="" width="22" height="22" class="h-[22px] w-[22px] rounded-md" />
+              <span class="text-base font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+                Hydro<span class="text-pb-goblue dark:text-pb-cyan">Go</span>
+              </span>
             </div>
-            <p class="mt-3 text-xs leading-relaxed text-[#667085]">
-              Single-binary Go content and application engine. Zero runtime bloat, embedded Svelte 5 studio, native MCP server.
+            <p class="mt-2.5 text-[13px] leading-relaxed">
+              Single-binary Go engine for YAML schemas, SQLite WAL &amp; Postgres RLS, Svelte 5 studio, and native MCP.
             </p>
-            <div class="mt-4">
+            <p class="mt-2.5 text-xs">
+              Built by{' '}
               <a
                 href="https://ardalabs.dev"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-1.5 text-xs font-medium text-[#0b1220] hover:text-[#0090b4]"
+                class="font-medium text-pb-text underline decoration-pb-goblue/50 underline-offset-4 hover:text-pb-goblue dark:text-white dark:decoration-pb-cyan/50 dark:hover:text-pb-cyan"
               >
-                <span>Built by</span>
-                <span class="underline decoration-[#00add8] underline-offset-4">ArdaLabs</span>
-                <span>↗</span>
+                ArdaLabs
               </a>
-            </div>
-          </div>
-
-          <div>
-            <h5 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#667085]">Product</h5>
-            <ul class="mt-4 space-y-2.5 text-xs">
-              <li><a href="/#use-cases" class="hover:text-[#0b1220]">Use Cases</a></li>
-              <li><a href="/#features" class="hover:text-[#0b1220]">Architecture</a></li>
-              <li><a href="/#benchmarks" class="hover:text-[#0b1220]">Benchmarks</a></li>
-              <li><a href="/#open-core" class="hover:text-[#0b1220]">Core &amp; Enterprise</a></li>
-              <li><a href="/demo/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0b1220]">Live Demo ↗</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h5 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#667085]">Developers</h5>
-            <ul class="mt-4 space-y-2.5 text-xs">
-              <li><a href="/docs" class="hover:text-[#0b1220]">Documentation</a></li>
-              <li><a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="hover:text-[#0b1220]">GitHub Repository</a></li>
-              <li><a href="https://github.com/hydrohq/hydrogo/releases" target="_blank" rel="noreferrer" class="hover:text-[#0b1220]">Releases</a></li>
-              <li><a href="mailto:info@ardalabs.dev?subject=HydroGo%20Enterprise%20%26%20Integrations" class="hover:text-[#0b1220]">Contact Enterprise</a></li>
-              <li><a href="/llms.txt" class="hover:text-[#0b1220]">llms.txt</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h5 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#667085]">Legal</h5>
-            <ul class="mt-4 space-y-2.5 text-xs">
-              <li><a href="/docs#reference/license" class="hover:text-[#0b1220]">PolyForm Shield 1.0.0</a></li>
-              <li><a href="/privacy" class="hover:text-[#0b1220]">Privacy Policy</a></li>
-              <li><a href="/terms" class="hover:text-[#0b1220]">Terms of Service</a></li>
-            </ul>
-            <p class="mt-6 text-[11px] text-[#98a2b3]">
-              © {new Date().getFullYear()} HydroGo. All rights reserved.
             </p>
           </div>
-        </div>
-      </div>
 
-      {/* Subtle light-mode cropped watermark */}
-      <div
-        aria-hidden="true"
-        class="pointer-events-none mx-auto mt-10 max-w-6xl select-none overflow-hidden px-4 text-center sm:px-6"
-      >
-        <div class="-mb-[0.18em] text-[clamp(5.5rem,18vw,15rem)] font-semibold leading-[0.82] tracking-[-0.05em] text-[#0b1220]/[0.045]">
-          HydroGo
+          <nav aria-label="Footer" class="flex flex-wrap gap-x-7 gap-y-3 text-[13px]">
+            <a href="/docs" class="hover:text-pb-text dark:hover:text-white">Documentation</a>
+            <a href="/demo/" class="hover:text-pb-text dark:hover:text-white">Live Demo</a>
+            <a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="hover:text-pb-text dark:hover:text-white">GitHub</a>
+            <a href="/privacy" class="hover:text-pb-text dark:hover:text-white">Privacy</a>
+            <a href="/terms" class="hover:text-pb-text dark:hover:text-white">Terms</a>
+            <a href="/llms.txt" class="font-mono text-xs hover:text-pb-text dark:hover:text-white">llms.txt</a>
+            <a href="mailto:info@ardalabs.dev" class="font-mono text-xs text-pb-text hover:text-pb-goblue dark:text-white dark:hover:text-pb-cyan">
+              info@ardalabs.dev
+            </a>
+          </nav>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-pb-alt1 pt-6 text-xs dark:border-pb-dark-border">
+          <span>© {new Date().getFullYear()} HydroGo · ArdaLabs</span>
+          <a href="/docs#reference/license" class="hover:text-pb-text dark:hover:text-white">
+            PolyForm Shield 1.0.0
+          </a>
         </div>
       </div>
     </footer>
