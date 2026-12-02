@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { Check, Copy, Terminal, ShieldCheck, FolderTree } from 'lucide-react';
 
 const CMD_INIT = 'hydro agents init';
+const CMD_MCP_URL = 'hydro mcp config --url http://localhost:8080/api/v1/mcp';
 const CMD_CLAUDE = 'claude mcp add hydrogo -- hydro mcp --config config.yaml';
 
 export default function AgentWorkflowSection() {
-  const [copiedCmd, setCopiedCmd] = useState<'init' | 'claude' | null>(null);
+  const [copiedCmd, setCopiedCmd] = useState<'init' | 'url' | 'claude' | null>(null);
 
-  const handleCopy = async (kind: 'init' | 'claude', text: string) => {
+  const handleCopy = async (kind: 'init' | 'url' | 'claude', text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedCmd(kind);
@@ -31,7 +32,7 @@ export default function AgentWorkflowSection() {
             Native MCP, versioned skills, and deterministic guardrails.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-pb-hint sm:text-[15px] dark:text-pb-dark-muted">
-            Every project scaffold ships instructions and structured tools so Claude Code, Cursor, and Codex inspect schemas, provision collections live, and verify security without guessing.
+            Every project scaffold ships instructions and structured tools so Google Antigravity, Claude Code, Cursor, and Codex inspect schemas, provision collections live, and verify security without guessing.
           </p>
         </div>
 
@@ -47,9 +48,7 @@ export default function AgentWorkflowSection() {
                   Native MCP Control Plane (stdio &amp; HTTP/SSE)
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-                  Compiled straight into the Go binary at{' '}
-                  <code className="font-mono text-[12.5px] text-pb-text dark:text-zinc-200">hydro mcp</code> and{' '}
-                  <code className="font-mono text-[12.5px] text-pb-text dark:text-zinc-200">/api/v1/mcp</code>. Agents call{' '}
+                  Both <code className="font-mono text-[12.5px] text-pb-text dark:text-zinc-200">stdio</code> and Streamable HTTP (<code className="font-mono text-[12.5px] text-pb-text dark:text-zinc-200">/api/v1/mcp</code>) built in. Agents call{' '}
                   <code className="font-mono text-[12.5px] text-pb-text dark:text-zinc-200">define_content_type</code> to run zero-downtime migrations and expose routes live, query or mutate records, and run{' '}
                   <code className="font-mono text-[12.5px] text-pb-text dark:text-zinc-200">system_verify_audit</code>.
                 </p>
@@ -138,6 +137,25 @@ export default function AgentWorkflowSection() {
                   className="shrink-0 text-[#94a3b8] transition-colors hover:text-white"
                 >
                   {copiedCmd === 'init' ? (
+                    <Check className="h-3.5 w-3.5 text-[#00add8]" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#222d40] bg-[#090d14] px-3.5 py-2 font-mono text-xs">
+                <div className="truncate">
+                  <span className="mr-2 select-none text-[#00add8]">$</span>
+                  <span className="text-[#e8eef5]">{CMD_MCP_URL}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('url', CMD_MCP_URL)}
+                  aria-label="Copy Antigravity Streamable HTTP MCP config command"
+                  className="shrink-0 text-[#94a3b8] transition-colors hover:text-white"
+                >
+                  {copiedCmd === 'url' ? (
                     <Check className="h-3.5 w-3.5 text-[#00add8]" aria-hidden="true" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />

@@ -187,6 +187,82 @@ import EnterpriseContact from '../components/EnterpriseContact';
     </div>
   </section>
 
+  {/* 4b. Legally Clean Declarative vs Code-First Positioning */}
+  <section
+    id="why-declarative"
+    class="border-b border-pb-alt1 bg-white py-20 lg:py-24 dark:border-pb-dark-border dark:bg-pb-dark-surface"
+  >
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <div class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pb-goblue dark:text-pb-cyan">
+          Why HydroGo
+        </div>
+        <h2 class="mt-3 heading-balance text-3xl font-semibold tracking-[-0.035em] text-pb-text sm:text-4xl dark:text-white">
+          Why a declarative single binary?
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-pb-hint sm:text-[15px] dark:text-pb-dark-muted">
+          Ship a production backend in minutes instead of wiring admin panels, CRUD boilerplate, and compile loops from scratch.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-pb-alt1 bg-pb-base p-7 sm:p-8 dark:border-pb-dark-border dark:bg-pb-dark-bg">
+          <div class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pb-hint dark:text-pb-dark-muted">
+            Code-First Frameworks
+          </div>
+          <h3 class="mt-2 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+            Great when building custom engines by hand
+          </h3>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-alt3 dark:bg-pb-dark-muted" aria-hidden="true"></span>
+              <span>Write models, migrations, routes, and auth scaffolding manually.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-alt3 dark:bg-pb-dark-muted" aria-hidden="true"></span>
+              <span>Recompile and redeploy on every schema or field change.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-alt3 dark:bg-pb-dark-muted" aria-hidden="true"></span>
+              <span>Build or integrate a separate admin UI before editors can work.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-alt3 dark:bg-pb-dark-muted" aria-hidden="true"></span>
+              <span>Provision external tooling for media transforms, TLS, and rollbacks.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-pb-goblue/35 border-t-4 border-t-pb-goblue bg-white p-7 shadow-[0_20px_50px_-24px_rgba(11,18,32,0.14)] sm:p-8 dark:border-pb-cyan/40 dark:border-t-pb-cyan dark:bg-pb-dark-surface dark:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.6)]">
+          <div class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pb-goblue dark:text-pb-cyan">
+            HydroGo · Declarative Backend
+          </div>
+          <h3 class="mt-2 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+            Production backend in one binary, ready in minutes
+          </h3>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-pb-text dark:text-zinc-200">
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-goblue dark:bg-pb-cyan" aria-hidden="true"></span>
+              <span>Declare schemas in YAML or Studio — tables, REST, SSE &amp; SDK update live.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-goblue dark:bg-pb-cyan" aria-hidden="true"></span>
+              <span>Embedded Svelte 5 Admin Studio works on day one with zero frontend build step.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-goblue dark:bg-pb-cyan" aria-hidden="true"></span>
+              <span>Native MCP and 5 focused skills let AI agents ship safely without compile friction.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-goblue dark:bg-pb-cyan" aria-hidden="true"></span>
+              <span>Automatic Let&apos;s Encrypt TLS, signed updates, and 60s rollback inside one binary.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   {/* 5. Built for Coding Agents */}
   <AgentWorkflowSection client:visible />
 

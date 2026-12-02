@@ -8,7 +8,7 @@ export const mcp: DocSection = {
       'overview',
       'AI Control Plane & MCP',
       "How HydroGo's native Model Context Protocol (MCP) server enables AI coding agents to inspect, model, and mutate schemas at runtime.",
-      p("HydroGo includes a built-in **Model Context Protocol (MCP)** server. This allows AI development agents - such as Cursor, Claude Code, and Claude Desktop - to introspect active collections, generate schema definitions, and mutate records in real time for MCP `schema_apply` calls without restarting the Go server."),
+      p("HydroGo includes a built-in **Model Context Protocol (MCP)** server. This allows AI development agents — such as Google Antigravity, Cursor, Claude Code, and Codex — to introspect active collections, generate schema definitions, and mutate records in real time for MCP `schema_apply` calls without restarting the Go server."),
       p("Every action executed through the MCP interface respects tenant isolation boundaries, runs validations against content schemas, and writes cryptographic audit trails."),
       h2('Why Native MCP?'),
       ul(
@@ -22,20 +22,25 @@ export const mcp: DocSection = {
     page(
       'setup',
       'Connecting AI Agents',
-      "Step-by-step instructions to configure Cursor, Claude Desktop, and Claude Code with HydroGo MCP in under 30 seconds.",
+      "Step-by-step instructions to configure Google Antigravity, Cursor, Claude Desktop, and Claude Code with HydroGo MCP in under 30 seconds.",
       h2('1. Generate MCP Config'),
-      p("When running as a daemon (`hydro serve`), HydroGo exposes MCP over HTTP/SSE at `GET /api/v1/mcp` (SSE stream) and `POST /api/v1/mcp` (JSON-RPC). For local desktop stdio agents, run the following command in your HydroGo project root:"),
-      code('bash', "hydro mcp config"),
-      p("This prints the formatted JSON configuration required by AI clients:"),
+      p("When running as a daemon (`hydro serve`), HydroGo exposes MCP over **Streamable HTTP (`2025-03-26`) & SSE** at `GET /api/v1/mcp` and `POST /api/v1/mcp`. Generate ready-to-paste `mcpServers` JSON snippets directly from your project root:"),
+      code('bash', `# Local stdio config (picks up config.yaml automatically if present)
+hydro mcp config --config config.yaml
+
+# Remote / local HTTP Streamable MCP config (for Antigravity & hosted instances)
+hydro mcp config --url http://localhost:8080/api/v1/mcp`),
+      h2('2. Client Configuration'),
+      h3('Google Antigravity'),
+      p("Antigravity automatically discovers `AGENTS.md` and `.agents/skills/*/SKILL.md` in any workspace initialized with `hydro new` or `hydro agents init`. Add HydroGo MCP globally in `~/.gemini/config/mcp_config.json` using either Streamable HTTP (recommended while `hydro serve` is running) or stdio:"),
       code('json', `{
   "mcpServers": {
     "hydrogo": {
-      "command": "/path/to/bin/hydro",
-      "args": ["mcp"]
+      "url": "http://localhost:8080/api/v1/mcp"
     }
   }
 }`),
-      h2('2. Client Configuration'),
+      p("Or use local stdio transport (`hydro mcp config --config /abs/path/to/config.yaml`) and check **Additional Options (...) > MCP Servers** inside Antigravity to verify connected tools."),
       h3('Cursor'),
       p("Add the configuration to `.cursor/mcp.json` in your project root or configure in **Cursor Settings > Features > MCP**:"),
       ul(
