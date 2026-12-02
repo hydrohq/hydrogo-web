@@ -185,7 +185,7 @@ export default function HydroHero() {
               <>
                 <video
                   ref={videoRef}
-                  src="/video/hydrogo-promo.mp4"
+                  src="/video/hydrogo-promo-v2.mp4"
                   poster="/images/hydrogo-promo-poster.png"
                   autoPlay
                   muted={muted}
