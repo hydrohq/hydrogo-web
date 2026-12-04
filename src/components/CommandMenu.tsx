@@ -10,7 +10,7 @@ interface CommandItem {
 }
 
 const ITEMS: CommandItem[] = [
-  { group: 'Quickstart', label: 'Copy zero-config install command', hint: 'hydro serve', copyText: 'curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh && hydro serve' },
+  { group: 'Quickstart', label: 'Copy zero-config install command', hint: 'hydro serve', copyText: 'curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh && export PATH="$HOME/.local/bin:$PATH" && hydro serve' },
   { group: 'Quickstart', label: 'Open Live Interactive Sandbox', hint: '/demo/', href: '/demo/' },
   { group: 'Product', label: 'CMS & Declarative YAML Schemas', hint: '/cms', href: '/cms' },
   { group: 'Product', label: 'Headless Commerce & Atomic Stock', hint: '/commerce', href: '/commerce' },

@@ -38,4 +38,5 @@ Contributions to documentation, typos, guides, and site fixes are welcome via pu
 
 ## License
 
-[MIT](./LICENSE)
+This website and documentation repository is licensed under the [MIT License](./LICENSE).
+The HydroGo core engine (`hydrohq/hydrogo`) is licensed separately under the [PolyForm Shield License 1.0.0](https://github.com/hydrohq/hydrogo/blob/main/LICENSE).

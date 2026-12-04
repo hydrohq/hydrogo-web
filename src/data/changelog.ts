@@ -6,7 +6,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
-    version: 'v0.7.4 (HEAD)',
+    version: 'v0.7.5',
+    date: 'December 2026',
+    highlights: [
+      'Generic `paymentAddon` registration hook powering official external payment modules such as `hydrohq/hydro-stripe` (`v0.1.0`).',
+      'Calmer zero-config local dev boot log (`INFO` summary instead of warning spam) and explicit `$HOME/.local/bin` PATH instructions in `install.sh`.',
+      '640px automatic PDF cover thumbnails, updater migration DSN collision fix, and commerce `base_price` override fallback fix.',
+    ],
+  },
+  {
+    version: 'v0.7.4',
     date: 'December 2026',
     highlights: [
       'Zero-config `hydro serve` startup with auto-created SQLite WAL directory + `/admin/setup` 3-step onboarding wizard.',

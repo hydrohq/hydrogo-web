@@ -19,7 +19,7 @@ const TABS: InstallTab[] = [
     label: 'Binary (10s)',
     badge: 'Zero config',
     prefix: '$',
-    command: 'curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh && hydro serve',
+    command: 'curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh && export PATH="$HOME/.local/bin:$PATH" && hydro serve',
     caption:
       'Downloads one static Go binary and boots SQLite WAL, embedded Svelte 5 Studio, REST API, and browser setup wizard.',
   },

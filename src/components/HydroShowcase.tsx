@@ -68,8 +68,8 @@ fields:
     lang: 'bash',
     code: `$ hydro upgrade status --json
 {
-  "current_version": "0.7.4",
-  "latest_version": "0.7.4",
+  "current_version": "0.7.5",
+  "latest_version": "0.7.5",
   "edition": "core",
   "can_self_update": true,
   "auto_update_policy": "patch (03:00-05:00)",
