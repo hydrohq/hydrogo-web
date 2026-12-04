@@ -263,8 +263,8 @@ const res = await fetch("https://cms.example.com/api/v1/admin/system/updates", {
 const { data } = await res.json();`,
     defaultResponse: {
       data: {
-        current_version: '0.7.5',
-        latest_version: '0.7.5',
+        current_version: '0.7.6',
+        latest_version: '0.7.6',
         update_available: false,
         edition: 'core',
         runtime_mode: 'standalone',

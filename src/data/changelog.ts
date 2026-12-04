@@ -6,6 +6,15 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.7.6',
+    date: 'December 2026',
+    highlights: [
+      'Zero-flag CLI ergonomics: `hydro serve`, `doctor`, `validate`, and `migrate` auto-detect `./config.yaml` and zero-config `./hydro_data/hydro.db`.',
+      'Headless CORS defaults for `/api/v1/content/*`, `/api/v1/openapi.json`, and `/api/v1/site/themes` with local dev ports allowed out of the box.',
+      'Improved `hydro mcp config` absolute project paths, listed `hydro mcp` in `--help`, removed empty `.bak-*` snapshots during `hydro new`, and fixed TypeScript SDK union-array syntax.',
+    ],
+  },
+  {
     version: 'v0.7.5',
     date: 'December 2026',
     highlights: [
