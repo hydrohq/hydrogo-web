@@ -1,0 +1,45 @@
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  highlights: string[];
+}
+
+export const changelog: ChangelogEntry[] = [
+  {
+    version: 'v0.7.4 (HEAD)',
+    date: 'December 2026',
+    highlights: [
+      'Zero-config `hydro serve` startup with auto-created SQLite WAL directory + `/admin/setup` 3-step onboarding wizard.',
+      'Streamable HTTP MCP protocol negotiation (2025-03-26) + `hydro mcp config` for Antigravity, Cursor, Claude Code, and Codex.',
+      'Signed self-update migration reliability fix (forwards `--config` cleanly without duplicate DSN collision) + sidebar amber update dot.',
+      'Embedded OAuth 2.1 consent UI, OpenAPI Preview Drawer inside Content Types editor, and variant price-override fallback warnings.',
+    ],
+  },
+  {
+    version: 'v0.7.3',
+    date: 'December 2026',
+    highlights: [
+      'Schema-driven `ProductRelationTab` for managing product-to-product and custom related collections directly in the product editor.',
+      'Built-in un-attended auto-update scheduler (`off` / `patch` / `minor`) with configurable maintenance hours and 6h failure backoff.',
+      'Admin Studio update availability checks, changelog viewer, and transparent opt-in telemetry controls.',
+    ],
+  },
+  {
+    version: 'v0.7.2',
+    date: 'November 2026',
+    highlights: [
+      '60-second post-update readiness watchdog with automatic `.prev` binary rollback on boot or health timeout.',
+      'Pre-update SQLite snapshot protection before running signed release migrations.',
+      'Hardened update gateway manifest verification with Ed25519 signatures and domain pinning.',
+    ],
+  },
+  {
+    version: 'v0.7.0',
+    date: 'November 2026',
+    highlights: [
+      'Standalone HTTPS via `--ssl=auto --domain` (ACME / Let’s Encrypt) alongside shared-hosting CGI/FastCGI support.',
+      'Commerce order lifecycle hardening: idempotent outbox events, atomic last-item inventory locks, and unresolved refund tracking.',
+      'Svelte 5 Admin Studio visual refresh with grouped navigation, dark mode, and mobile drawer responsiveness.',
+    ],
+  },
+];

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstallTabs from '../components/InstallTabs';
+---
+
+<BaseLayout
+  title="Headless Commerce — HydroGo"
+  description="Products, variant matrices, atomic inventory holds, coupons, refunds, and idempotent checkout built into a single Go binary with 0% platform transaction fees."
+>
+  <article>
+    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-24 dark:border-pb-dark-border dark:bg-[#090d14]">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true"></span>
+          <span>Product · Headless Commerce</span>
+        </div>
+        <h1 class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl sm:leading-[1.06] dark:text-white">
+          Commerce built into core — 0% platform fees, zero plugin conflicts.
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-pb-hint sm:text-[17px] dark:text-pb-dark-muted">
+          Instead of bolting WooCommerce onto PHP or maintaining a separate Medusa + Redis stack alongside your CMS, HydroGo runs catalog, variants, stock locking, carts, discounts, and refunds inside the same fast Go binary.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="/docs/commerce/stripe" class="pb-btn pb-btn-primary">
+            <span>Stripe setup &amp; testing docs</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/docs/commerce/overview" class="pb-btn pb-btn-outline">
+            <span>Commerce architecture</span>
+          </a>
+          <a href="/compare/wordpress-woocommerce" class="pb-btn pb-btn-outline">
+            <span>vs. WordPress + Woo</span>
+          </a>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div class="ink-card-sm bg-white p-6 dark:bg-pb-dark-surface">
+            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+              01 · CATALOG
+            </span>
+            <h2 class="mt-3 text-base font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Catalog &amp; Variant Matrices</h2>
+            <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+              Products, multi-axis variants, base price inheritance, compare-at pricing, product-to-product relations, and CSV bulk import.
+            </p>
+          </div>
+          <div class="ink-card-sm bg-[#EFF6FF] p-6 dark:bg-[#0D1829]">
+            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+              02 · CONCURRENCY
+            </span>
+            <h2 class="mt-3 text-base font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Atomic Stock Holds</h2>
+            <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+              Concurrency-safe inventory reservations during checkout prevent overselling last-in-stock SKUs during ad traffic spikes.
+            </p>
+          </div>
+          <div class="ink-card-sm bg-white p-6 dark:bg-pb-dark-surface">
+            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+              03 · CHECKOUT
+            </span>
+            <h2 class="mt-3 text-base font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Orders, Coupons &amp; Refunds</h2>
+            <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+              Idempotent checkout, promo codes, return requests, unresolved refund queues in Admin Studio sidebar, and signed order outbox events.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-pb-alt1 bg-white py-16 lg:py-20 dark:border-pb-dark-border dark:bg-pb-dark-surface">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div class="ink-card-sm bg-white p-7 dark:bg-pb-dark-bg">
+          <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+            OPEN-SOURCE STRIPE
+          </span>
+          <h2 class="mt-3 text-xl font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+            Global payments via <code class="font-mono text-base">hydro-stripe</code>
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Zero-SDK official overlay (<code class="font-mono text-xs">-tags hydrostripe</code>): Checkout Sessions, HMAC-SHA256 webhooks, idempotent settlement, admin refunds, and lost-webhook <code class="font-mono text-xs">CheckPending</code> recovery.
+          </p>
+          <a href="/docs/commerce/stripe" class="pb-btn pb-btn-outline mt-6">
+            <span>Setup &amp; verify Stripe</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="ink-card-sm bg-[#EDF9FC] p-7 dark:bg-[#0D1A26]">
+          <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+            PRODUCTION PROOF
+          </span>
+          <h2 class="mt-3 text-xl font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+            Validated on a live 533-SKU leather goods store
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            BEYOND Leather runs its catalog, interchangeable buckle combinations, PostgreSQL RLS, and custom SvelteKit storefront on HydroGo. Every store edge case feeds back into core reliability.
+          </p>
+          <a href="/blog/running-533-sku-store-single-go-binary" class="pb-btn pb-btn-outline mt-6">
+            <span>Read 533-SKU notes</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="ink-card-sm bg-white p-7 dark:bg-pb-dark-bg">
+          <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+            REGIONAL &amp; ENTERPRISE
+          </span>
+          <h2 class="mt-3 text-xl font-semibold tracking-[-0.02em] text-pb-text dark:text-white">
+            PayTR, iyzico, shipping carriers &amp; e-invoicing
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+            Need regional payment gateways, multi-carrier fulfillment (Geliver, Yurtiçi Kargo), fiscal e-invoicing (BizimHesap), or WhatsApp/SMS notifications? Commercial modules overlay cleanly via Go build tags.
+          </p>
+          <a href="/#enterprise" class="pb-btn pb-btn-outline mt-6">
+            <span>Explore Enterprise add-ons</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#F7F8FA] py-16 lg:py-20 dark:bg-[#090d14]">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <h2 class="text-2xl font-semibold tracking-[-0.03em] text-pb-text sm:text-3xl dark:text-white">
+          Launch your commerce backend without Docker sprawl
+        </h2>
+        <div class="mt-6">
+          <InstallTabs client:visible compact />
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

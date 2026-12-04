@@ -1,0 +1,14 @@
+title = "hydrogo-web"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "documentation placeholders, API explorer examples, and generated assets"
+paths = [
+  '''(^|/)src/data/hydro-docs/''',
+  '''(^|/)src/components/RunnableApiExplorer\.tsx$''',
+  '''(^|/)src/components/HydroShowcase\.tsx$''',
+  '''(^|/)public/codegraph\.html$''',
+  '''(^|/)dist/''',
+]

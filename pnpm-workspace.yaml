@@ -1,0 +1,10 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+overrides:
+  ws: '>=8.23.0'
+minimumReleaseAgeExclude:
+  - '@astrojs/runtime@0.1.2'
+  - astro@7.4.13
+  - ws@8.23.0

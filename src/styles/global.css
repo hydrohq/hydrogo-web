@@ -1,0 +1,380 @@
+@import '@fontsource-variable/geist';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    --surface-page: #f7f8fa;
+    --surface-card: #ffffff;
+    --surface-recess: #f0f2f6;
+    --border-hairline: #e2e7ee;
+    --ink-primary: #0b1220;
+    --ink-secondary: #4a5568;
+    --accent-primary: #007699;
+    --accent-hover: #00617e;
+    --accent-bright: #00add8;
+
+    color-scheme: light;
+    scrollbar-width: thin;
+    scrollbar-color: #cfd7e3 #f7f8fa;
+  }
+
+  html.dark {
+    --surface-page: #090d14;
+    --surface-card: #101622;
+    --surface-recess: #161f2e;
+    --border-hairline: #222d40;
+    --ink-primary: #e8eef5;
+    --ink-secondary: #94a3b8;
+    --accent-primary: #00add8;
+    --accent-hover: #31c4ea;
+    --accent-bright: #31c4ea;
+
+    color-scheme: dark;
+    scrollbar-color: #263348 #090d14;
+  }
+
+  html {
+    font-family: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--accent-primary);
+  }
+
+  ::selection {
+    background-color: rgba(0, 173, 216, 0.22);
+    color: var(--ink-primary);
+  }
+
+  html.dark ::selection {
+    background-color: rgba(0, 173, 216, 0.3);
+    color: #ffffff;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    outline-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--surface-page);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #cfd7e3;
+    border-radius: 9999px;
+    border: 2px solid var(--surface-page);
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background-color: #263348;
+  }
+}
+
+/* Single Unified Font Family */
+.code-font,
+code,
+pre,
+kbd,
+samp {
+  font-family: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Tactile button & control press */
+.pressable {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Technical blueprint surface for schematic diagrams & code canvases only */
+.surface-blueprint {
+  background-image: radial-gradient(rgba(11, 18, 32, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html.dark .surface-blueprint {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+}
+
+/* Specular spotlight frame gated to devices with hover cursor */
+.spotlight-frame {
+  --mx: 50%;
+  --my: 50%;
+}
+
+@media (hover: hover) {
+  .spotlight-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out);
+    background: radial-gradient(
+      520px circle at var(--mx) var(--my),
+      rgba(0, 173, 216, 0.14),
+      transparent 48%
+    );
+  }
+
+  .spotlight-frame:hover::after {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .pb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.5625rem 1.25rem;
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 140ms var(--ease-out),
+      border-color 140ms var(--ease-out),
+      color 140ms var(--ease-out),
+      box-shadow 140ms var(--ease-out);
+    cursor: pointer;
+  }
+
+  .pb-btn-primary {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: 1px solid #0284c7;
+    box-shadow: 0 1px 2px rgba(2, 132, 199, 0.25);
+    font-weight: 600;
+  }
+
+  .pb-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) {
+    .pb-btn-primary:hover {
+      background-color: #0369a1;
+      border-color: #0369a1;
+    }
+  }
+
+  html.dark .pb-btn-primary {
+    background-color: #0ea5e9;
+    color: #06131c;
+    border: 1px solid #38bdf8;
+    box-shadow: none;
+    font-weight: 600;
+  }
+
+  html.dark .pb-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) {
+    html.dark .pb-btn-primary:hover {
+      background-color: #38bdf8;
+    }
+  }
+
+  .pb-btn-outline {
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .pb-btn-outline:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) {
+    .pb-btn-outline:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+  }
+
+  html.dark .pb-btn-outline {
+    border-color: #263348;
+    background-color: #101622;
+    color: #e8eef5;
+    box-shadow: none;
+  }
+
+  html.dark .pb-btn-outline:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) {
+    html.dark .pb-btn-outline:hover {
+      background-color: #161f2e;
+      border-color: #3b4f6e;
+    }
+  }
+
+  .ink-card {
+    border: 1px solid #dbe4ee;
+    border-radius: 1.5rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 36px -24px rgba(15, 23, 42, 0.14);
+  }
+
+  html.dark .ink-card {
+    border: 1px solid #222d40;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  }
+
+  .ink-card-sm {
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition:
+      transform 160ms var(--ease-out),
+      box-shadow 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out);
+  }
+
+  html.dark .ink-card-sm {
+    border: 1px solid #222d40;
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .ink-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: #7dd3fc;
+      box-shadow: 0 10px 24px -16px rgba(2, 132, 199, 0.22);
+    }
+
+    html.dark .ink-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      box-shadow: none;
+    }
+  }
+
+  .ink-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    border: 1px solid #bae6fd;
+    background-color: #f0f9ff;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0369a1;
+    box-shadow: none;
+  }
+
+  html.dark .ink-pill {
+    border-color: rgba(56, 189, 248, 0.28);
+    background-color: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    box-shadow: none;
+  }
+
+  .pb-card {
+    border: 1px solid #e2e7ee;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    transition: border-color 180ms var(--ease-out);
+  }
+
+  html.dark .pb-card {
+    border-color: #222d40;
+    background-color: #101622;
+  }
+
+  @media (hover: hover) {
+    .pb-card:hover {
+      border-color: #bac5d6;
+    }
+
+    html.dark .pb-card:hover {
+      border-color: #33435c;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Unlayered overrides to keep single font & zero green inside Prism syntax blocks */
+code[class*='language-'],
+pre[class*='language-'] {
+  font-family: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.inserted,
+.token.selector,
+.token.builtin {
+  color: #7dd3fc !important;
+}

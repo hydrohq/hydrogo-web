@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Security &amp; Row-Level Security — HydroGo"
+  description="Forced PostgreSQL Row-Level Security, Argon2id credentials, custom RBAC, OAuth 2.1, SHA-256 tamper-evident audit chains, and hydro doctor guardrails."
+>
+  <article>
+    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-24 dark:border-pb-dark-border dark:bg-[#090d14]">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true"></span>
+          <span>Run · Security Model</span>
+        </div>
+        <h1 class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl sm:leading-[1.06] dark:text-white">
+          Security enforced by the database, verified by <code class="font-mono">hydro doctor</code>.
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-pb-hint sm:text-[17px] dark:text-pb-dark-muted">
+          Application-layer <code class="font-mono text-sm">WHERE tenant_id = ?</code> filters eventually fail on a forgotten query. HydroGo backs authorization with PostgreSQL forced Row-Level Security, Argon2id password hashing, and hash-chained audit logs.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="/docs/reliability/engineering-guarantees" class="pb-btn pb-btn-primary">
+            <span>Read Engineering Guarantees</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/updates" class="pb-btn pb-btn-outline">
+            <span>Signed auto-updates &amp; rollback</span>
+          </a>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="ink-card-sm bg-white p-7 dark:bg-pb-dark-surface">
+            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+              01 · DATABASE RLS
+            </span>
+            <h2 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Forced PostgreSQL RLS</h2>
+            <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+              Production roles run as <code class="font-mono text-xs">NOSUPERUSER NOBYPASSRLS</code>. Every request sets transaction-local tenant/actor context so PostgreSQL itself blocks cross-tenant reads or writes.
+            </p>
+          </div>
+          <div class="ink-card-sm bg-[#EDF9FC] p-7 dark:bg-[#0D1A26]">
+            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+              02 · AUDIT CHAIN
+            </span>
+            <h2 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">SHA-256 Tamper-Evident Audit Chain</h2>
+            <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+              Sensitive admin and MCP mutations link chronologically via SHA-256 hashes. Verify integrity anytime from the CLI via <code class="font-mono text-xs">hydro audit verify</code> or via MCP tools.
+            </p>
+          </div>
+          <div class="ink-card-sm bg-white p-7 dark:bg-pb-dark-surface">
+            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+              03 · STATIC HYGIENE
+            </span>
+            <h2 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Secret Hygiene &amp; CI Scanners</h2>
+            <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+              HydroGo rejects ambiguous dual-source DSN secrets before serving traffic, enforces HTTP-only session cookies, CSRF origin validation, and runs <code class="font-mono text-xs">gosec</code> + <code class="font-mono text-xs">govulncheck</code> on every commit.
+            </p>
+          </div>
+          <div class="ink-card-sm bg-white p-7 dark:bg-pb-dark-surface">
+            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+              04 · DIAGNOSTICS
+            </span>
+            <h2 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Built-in Diagnostic Guard (<code class="font-mono text-base">hydro doctor</code>)</h2>
+            <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+              Inspects SQLite WAL/FK health, Postgres RLS role flags, media directory permissions, backup tool availability, and memory queue sizing before cutover.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

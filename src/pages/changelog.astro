@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { changelog } from '../data/changelog';
+---
+
+<BaseLayout
+  title="Changelog — HydroGo"
+  description="Recent releases, hardening milestones, and engineering improvements shipped in HydroGo."
+>
+  <article>
+    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-24 dark:border-pb-dark-border dark:bg-[#090d14]">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true"></span>
+          <span>Releases</span>
+        </div>
+        <h1 class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl dark:text-white">
+          Changelog
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+          What shipped recently across HydroGo core, embedded Svelte 5 Admin Studio, and MCP server integration.
+        </p>
+
+        <div class="mt-12 space-y-6">
+          {changelog.map((release, idx) => (
+            <section class={`ink-card-sm p-6 sm:p-8 ${idx === 0 ? 'bg-[#EDF9FC] dark:bg-[#0D1A26]' : 'bg-white dark:bg-pb-dark-surface'}`}>
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-12">
+                <div class="sm:col-span-4">
+                  <span class={`inline-flex h-7 items-center rounded-full px-3 font-mono text-xs font-bold ${idx === 0 ? 'bg-[#0284c7] text-white dark:bg-pb-cyan dark:text-[#06131c]' : 'bg-sky-100/90 text-sky-900 dark:bg-sky-500/15 dark:text-sky-300'}`}>
+                    {release.version}
+                  </span>
+                  <div class="mt-2.5 font-mono text-xs text-pb-hint dark:text-pb-dark-muted">
+                    {release.date}
+                  </div>
+                </div>
+                <ul class="sm:col-span-8 space-y-2.5 text-sm leading-relaxed text-pb-text dark:text-zinc-300">
+                  {release.highlights.map((item) => (
+                    <li class="flex gap-3">
+                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-goblue dark:bg-pb-cyan" aria-hidden="true"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href="https://github.com/hydrohq/hydrogo/releases"
+            target="_blank"
+            rel="noreferrer"
+            class="pb-btn pb-btn-primary"
+          >
+            <span>Signed assets on GitHub Releases</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/updates" class="pb-btn pb-btn-outline">
+            <span>How self-updates work</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

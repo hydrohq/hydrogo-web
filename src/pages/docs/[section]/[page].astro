@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { DocsViewer } from '../../../components/DocsViewer';
+import { flatPages } from '../../../data/hydro-docs';
+
+export function getStaticPaths() {
+  return flatPages.map((entry) => ({
+    params: { section: entry.section.id, page: entry.page.id },
+    props: {
+      sectionTitle: entry.section.title,
+      pageTitle: entry.page.title,
+      pageDescription: entry.page.description,
+    },
+  }));
+}
+
+const { section, page } = Astro.params;
+const { sectionTitle, pageTitle, pageDescription } = Astro.props;
+---
+
+<BaseLayout
+  title={`${pageTitle} - ${sectionTitle} - HydroGo Docs`}
+  description={pageDescription || `HydroGo documentation: ${pageTitle}`}
+>
+  <DocsViewer client:load initialSectionId={section} initialPageId={page} />
+</BaseLayout>

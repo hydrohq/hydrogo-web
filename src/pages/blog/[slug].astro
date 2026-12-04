@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InstallTabs from '../../components/InstallTabs';
+import { blogPosts, type BlogPost } from '../../data/blogPosts';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+
+<BaseLayout
+  title={`${post.title} — HydroGo Notes`}
+  description={post.excerpt}
+  ogType="article"
+>
+  <article>
+    <header class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-20 dark:border-pb-dark-border dark:bg-[#090d14]">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/blog" class="ink-pill font-mono text-xs hover:bg-[#EDF9FC] dark:hover:bg-pb-dark-elevated">
+            ← All engineering notes
+          </a>
+          <span class="inline-flex h-6 items-center rounded-full bg-sky-100/90 px-2.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+            {post.category}
+          </span>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs text-pb-hint dark:text-pb-dark-muted">
+          <span>{post.date}</span>
+          <span>·</span>
+          <span>{post.readTime}</span>
+          <span>·</span>
+          <span>{post.author}</span>
+        </div>
+        <h1 class="mt-3 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-4xl sm:leading-[1.08] dark:text-white">
+          {post.title}
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+          {post.excerpt}
+        </p>
+      </div>
+    </header>
+
+    <div class="border-b border-pb-alt1 bg-white py-14 lg:py-20 dark:border-pb-dark-border dark:bg-pb-dark-surface">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 space-y-10">
+        {post.sections.map((section) => (
+          <section class="space-y-4">
+            <h2 class="text-xl font-semibold tracking-[-0.02em] text-pb-text sm:text-2xl dark:text-white">
+              {section.heading}
+            </h2>
+            {section.paragraphs.map((p) => (
+              <p class="text-[15px] leading-relaxed text-pb-text/90 dark:text-zinc-300">
+                {p}
+              </p>
+            ))}
+            {section.code && (
+              <div class="ink-card-sm overflow-hidden bg-[#0b1220] text-zinc-100">
+                {section.codeLabel && (
+                  <div class="border-b border-white/10 px-4 py-2 font-mono text-[11px] text-zinc-400">
+                    {section.codeLabel}
+                  </div>
+                )}
+                <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed"><code>{section.code}</code></pre>
+              </div>
+            )}
+          </section>
+        ))}
+
+        <div class="ink-card-sm bg-[#EDF9FC] p-7 text-center dark:bg-[#0D1A26]">
+          <h2 class="text-xl font-semibold text-pb-text dark:text-white">
+            Try HydroGo locally
+          </h2>
+          <div class="mt-5">
+            <InstallTabs client:visible compact />
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Terms of Service & Software Disclaimer - HydroGo"
+  description="Terms of service, software disclaimers, and limitation of liability for HydroGo and hydrogo.dev."
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-16 lg:py-24">
+    <div class="border-b border-pb-alt1 pb-8 dark:border-pb-dark-border">
+      <a href="/" class="ink-pill font-mono text-xs hover:bg-[#EDF9FC] dark:hover:bg-pb-dark-elevated mb-5">
+        ← Back to HydroGo Home
+      </a>
+      <h1 class="font-semibold text-3xl sm:text-5xl text-pb-text dark:text-white tracking-[-0.04em]">
+        Terms of Service & Software Disclaimer
+      </h1>
+      <p class="mt-3 text-sm text-pb-hint dark:text-pb-dark-muted font-mono">
+        Last updated: November 15, 2026 • Effective immediately
+      </p>
+    </div>
+
+        <div class="mt-10 space-y-10 text-sm leading-relaxed text-pb-text dark:text-zinc-300">
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          1. Acceptance of Terms
+        </h2>
+        <p>
+          By visiting <strong>https://hydrogo.dev</strong>, downloading the HydroGo binary, accessing our documentation, or utilizing HydroGo software repositories, you agree to be bound by these Terms of Service. If you do not agree to these terms, you must discontinue using our website and software.
+        </p>
+      </section>
+
+      <section class="ink-card-sm bg-[#EDF9FC] p-6 dark:bg-[#0D1A26]">
+        <h2 class="text-base font-bold text-pb-text dark:text-white tracking-tight mb-2">
+          2. Complete "AS IS" Software Disclaimer
+        </h2>
+        <p class="text-xs font-mono uppercase text-pb-text/90 dark:text-zinc-200 leading-relaxed">
+          THE HYDROGO SOFTWARE, DOCUMENTATION, AND ASSOCIATED SCRIPTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL ARDA LABS, ITS CONTRIBUTORS, OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE, ITS SELF-HOSTED DEPLOYMENT, OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          3. Licensing Architecture
+        </h2>
+        <ul class="list-disc pl-5 space-y-2 mt-2">
+          <li>
+            <strong>Community Core:</strong> The core HydroGo executable and repositories are provided under the <strong>PolyForm Shield License 1.0.0</strong>. You are free to inspect, modify, and deploy the community core for internal business needs, subject to the license's non-compete terms.
+          </li>
+          <li>
+            <strong>Enterprise Add-On Modules:</strong> Advanced commercial extensions including pluggable payment orchestration gateways, multi-carrier shipping connectors, and automated ERP / fiscal invoicing bridges are proprietary commercial modules licensed separately by Arda Labs. Redistribution, sub-licensing, or unauthorized decompilation is strictly prohibited.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          4. Limitation of Liability for Self-Hosted Deployments
+        </h2>
+        <p>
+          You acknowledge that you are solely responsible for:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 mt-2">
+          <li>The administration, server security, database backups, and network configuration of your self-hosted HydroGo instances.</li>
+          <li>Compliance with financial, tax, and consumer protection regulations (such as PCI-DSS, 3D Secure, GDPR, or KVKK) governing e-commerce transactions processed on your storefronts.</li>
+          <li>Any data loss, database corruption, or service interruptions resulting from power failures, hardware faults, or external integration changes.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          5. Intellectual Property & Artwork Attribution
+        </h2>
+        <p>
+          "HydroGo", the HydroGo logo, and "Arda Labs" are trademarks and trade names of Arda Labs.
+        </p>
+        <p class="mt-2">
+          The Gopher mascot illustrations used on <code>hydrogo.dev</code> are based on original artwork created by Renee French, designed and maintained by 
+          <a href="https://github.com/marcusolsson/gophers" target="_blank" rel="noreferrer" class="text-[#00add8] underline">Marcus Olsson</a>
+          under the <strong>Creative Commons Attribution 3.0 License (CC BY 3.0)</strong>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          6. Responsible Security Vulnerability Disclosure
+        </h2>
+        <p>
+          We take the security of the HydroGo engine seriously. If you discover a security vulnerability in HydroGo, please disclose it responsibly by contacting:
+        </p>
+        <div class="ink-card-sm mt-3 bg-white p-4 dark:bg-pb-dark-surface font-mono text-xs text-pb-goblue dark:text-pb-cyan">
+          Email: info@ardalabs.dev (Subject: Security Advisory / Vulnerability Report)
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          7. Governing Law
+        </h2>
+        <p>
+          These terms and any disputes arising out of or related to the website shall be governed by and construed in accordance with applicable laws, without regard to conflict of law provisions.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

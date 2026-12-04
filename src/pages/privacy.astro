@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy - HydroGo"
+  description="Privacy policy and data governance practices for HydroGo software and hydrogo.dev."
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-16 lg:py-24">
+    <div class="border-b border-pb-alt1 pb-8 dark:border-pb-dark-border">
+      <a href="/" class="ink-pill font-mono text-xs hover:bg-[#EDF9FC] dark:hover:bg-pb-dark-elevated mb-5">
+        ← Back to HydroGo Home
+      </a>
+      <h1 class="font-semibold text-3xl sm:text-5xl text-pb-text dark:text-white tracking-[-0.04em]">
+        Privacy Policy
+      </h1>
+      <p class="mt-3 text-sm text-pb-hint dark:text-pb-dark-muted font-mono">
+        Last updated: December 1, 2026 • Effective immediately
+      </p>
+    </div>
+
+        <div class="mt-10 space-y-10 text-sm leading-relaxed text-pb-text dark:text-zinc-300">
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          1. Transparent Opt-In Telemetry Policy
+        </h2>
+        <p>
+          HydroGo is a software engine built with transparency and data sovereignty in mind.
+        </p>
+        <div class="ink-card-sm mt-4 bg-[#EDF9FC] p-5 text-xs text-pb-text dark:bg-[#0D1A26] dark:text-zinc-200 space-y-2">
+          <p><strong>Disabled by Default (Strict Opt-In):</strong> Self-hosted HydroGo binaries do <strong>NOT</strong> send telemetry unless an administrator reads the exact JSON payload preview under <strong>Admin → System → System Updates</strong> and explicitly clicks to enable it. Set <code>HYDRO_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to lock telemetry permanently off.</p>
+          <p><strong>What Is Never Sent:</strong> Zero IP addresses, domains, hostnames, emails, customer records, media, or stack traces. Only coarse buckets (version, edition, OS/arch, DB dialect, memory/traffic/5xx buckets, and random anonymous <code>install_id</code> UUID; 2-letter country derived transiently at the edge without storing raw IP). You can disable telemetry and delete your past record in one click.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          2. Scope of this Policy
+        </h2>
+        <p>
+          This Privacy Policy applies solely to information collected through the website <strong>https://hydrogo.dev</strong> (and related documentation sub-paths) operated by Arda Labs ("we", "us", or "our"). It governs how developer inquiries, documentation telemetry, and website logs are handled.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          3. Hosting Infrastructure & Cloudflare Edge Network
+        </h2>
+        <p>
+          <strong>We are not the physical host:</strong> Arda Labs does not operate its own data centers or physical web hosting servers for <code>hydrogo.dev</code>. The static documentation and portal are hosted, served, and globally routed by <strong>Cloudflare, Inc.</strong> (Cloudflare Pages).
+        </p>
+        <ul class="list-disc pl-5 space-y-2 mt-3">
+          <li>
+            <strong>Cloudflare Edge Telemetry:</strong> When you connect to <code>hydrogo.dev</code>, Cloudflare's edge servers automatically inspect and log incoming network packets. This transient technical connection data includes your IP address, browser user-agent, TLS cipher suite, request timestamp, and Cloudflare Ray ID. Cloudflare retains this data in accordance with their privacy policy strictly to defend against DDoS attacks, enforce edge security rules, and optimize routing.
+          </li>
+          <li>
+            <strong>Zero HydroGo Analytics:</strong> HydroGo does not run Google Analytics, PostHog, Mixpanel, or any user session tracking scripts on this site.
+          </li>
+          <li>
+            <strong>Voluntary Inquiries:</strong> If you reach out to us via email or GitHub, we retain your communication history solely to answer technical support or partnership questions.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          4. Cookies and Local Storage Policy
+        </h2>
+        <p>
+          We do not deploy marketing, advertising, or third-party tracking cookies. We utilize strictly necessary browser <code>localStorage</code> keys exclusively to store non-identifying client preferences:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 mt-2 font-mono text-xs text-pb-hint dark:text-zinc-400">
+          <li><code>hydrogo_privacy_ack</code>: Remembers that you acknowledged our hosting and privacy banner.</li>
+          <li><code>theme</code>: Remembers your dark/light color scheme choice.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          5. Legal Basis and Data Governance (GDPR / KVKK / CCPA)
+        </h2>
+        <p>
+          We process minimal technical logs based on our legitimate interest in securing our website and infrastructure (GDPR Art. 6(1)(f)). For direct communications, data is processed based on your consent or pre-contractual requests.
+        </p>
+        <p class="mt-2">
+          You have the right to request access to, rectification of, or deletion of any personal data you have voluntarily provided to us.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          6. Enterprise Modules & Third-Party Gateways
+        </h2>
+        <p>
+          If you license production add-on modules (such as third-party payment gateways, multi-carrier shipping connectors, or automated ERP sync adapters), data processed during payment or logistics transactions is governed directly between your business, your customers, and the respective third-party provider or carrier. HydroGo core acts as an un-hosted software provider.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
+          7. Contact Information
+        </h2>
+        <p>
+          For privacy inquiries, data requests, or compliance questions regarding HydroGo or Arda Labs:
+        </p>
+        <div class="ink-card-sm mt-4 bg-white p-5 dark:bg-pb-dark-card font-mono text-xs">
+          Arda Labs Legal & Privacy Governance<br />
+          Email: <a href="mailto:info@ardalabs.dev" class="text-pb-goblue dark:text-pb-cyan underline">info@ardalabs.dev</a><br />
+          Website: <a href="https://ardalabs.dev" class="text-pb-goblue dark:text-pb-cyan underline">https://ardalabs.dev</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

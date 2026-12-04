@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { comparisons } from '../../data/comparisons';
+---
+
+<BaseLayout
+  title="Compare HydroGo — Honest Architectural Comparisons"
+  description="Honest side-by-side comparisons of HydroGo against WordPress + WooCommerce, Strapi + Medusa, PocketBase, Payload CMS, and code-first Go frameworks."
+>
+  <article>
+    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-24 dark:border-pb-dark-border dark:bg-[#090d14]">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true"></span>
+          <span>Comparisons</span>
+        </div>
+        <h1 class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl sm:leading-[1.06] dark:text-white">
+          Compared honestly, including where each tool wins.
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+          No framework is best at everything. Each comparison breaks down runtime architecture, commerce support, schema editing, security boundaries, and when you should pick the alternative instead.
+        </p>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {comparisons.map((item, idx) => (
+            <a
+              href={`/compare/${item.slug}`}
+              class={`ink-card-sm ink-card-hover group flex flex-col justify-between p-7 ${idx === 0 || idx === 1 ? 'bg-white dark:bg-pb-dark-surface' : 'bg-[#EDF9FC]/60 dark:bg-pb-dark-surface'}`}
+            >
+              <div>
+                <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
+                  {item.category}
+                </span>
+                <h2 class="mt-3 text-xl font-semibold tracking-[-0.02em] text-pb-text group-hover:text-pb-goblue dark:text-white dark:group-hover:text-pb-cyan">
+                  {item.headline}
+                </h2>
+                <p class="mt-2.5 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                  {item.summary}
+                </p>
+              </div>
+              <div class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-pb-goblue dark:text-pb-cyan">
+                <span>Read full comparison</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
