@@ -24,7 +24,7 @@ export const introduction: DocSection = {
       table(
         ['Mode', 'How it works'],
         ['Presets + your own frontend', 'Start from a preset and **Site -> Themes**, write your storefront in any framework, and let HydroGo serve its static assets and proxy SSR through `storefront.external`.'],
-        ['Pure headless API', 'Keep Go serving JSON & SSE only; build your frontend with Next.js, Astro, Nuxt, or mobile apps via `@hydrogo/client`.'],
+        ['Pure headless API', 'Keep Go serving JSON & SSE only; build your frontend with Next.js, Astro, Nuxt, or mobile apps via `@hydrohq/client`.'],
         ['Zero build on content publish', 'Publishing in the admin is live on the next request without rebuilding your backend or frontend. See [Zero build on publish](doc:introduction/architecture#zero-build-on-publish).'],
       ),
       h2('Is it a fit?'),

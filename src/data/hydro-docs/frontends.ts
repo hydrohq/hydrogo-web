@@ -6,14 +6,14 @@ export const frontends: DocSection = {
   pages: [
     page(
       'client',
-      '@hydrogo/client',
+      '@hydrohq/client',
       "A typed, dependency-free fetch client for the public API. Works in browsers, Node 20+, Deno, Bun and edge runtimes.",
-      p("`@hydrogo/client` wraps the public endpoints with TypeScript types, request timeouts, size-capped responses and a proper error class. You can also call the API with plain `fetch`; the client just removes boilerplate."),
-      h2('Install'),
-      p("The client is not published to a public registry. Install it from `packages/client` in a HydroGo checkout, or copy the `packages/client/src` files (`index.ts`, `query.ts`, `themes.ts`) into your frontend:"),
-      code('bash', "npm install ../path/to/hydrogo/packages/client"),
+      p("`@hydrohq/client` wraps the public endpoints with TypeScript types, request timeouts, size-capped responses and a proper error class. You can also call the API with plain `fetch`; the client just removes boilerplate."),
+      h2('Use from GitHub'),
+      p("Use `@hydrohq/client` directly from GitHub (`packages/client` in `hydrohq/hydrogo`), or generate a standalone typed SDK directly from your HydroGo instance:"),
+      code('bash', "git clone --depth 1 https://github.com/hydrohq/hydrogo.git\n# Use ./hydrogo/packages/client directly, or generate a standalone typed SDK:\nhydro sdk generate --content-types-dir content-types --out ./sdk --lang typescript"),
       h2('Create a client'),
-      code('ts', `import { createHydroGoClient } from '@hydrogo/client';
+      code('ts', `import { createHydroGoClient } from '@hydrohq/client';
 
 const hydro = createHydroGoClient({
   origin: 'https://cms.example.com',
@@ -48,7 +48,7 @@ const faq = await hydro.listContent<Faq>('faq', { limit: 20, search: 'refund' })
 const one = await hydro.getContent<Faq>('faq', faq.data[0].id);`),
       h2('Error handling'),
       p("Failures throw `HydroGoError` with `status`, `code`, `message` and `requestId`. Quote the request id when you report a problem."),
-      code('ts', `import { HydroGoError } from '@hydrogo/client';
+      code('ts', `import { HydroGoError } from '@hydrohq/client';
 
 try {
   await hydro.getPage('en', 'missing');
@@ -104,8 +104,8 @@ const { data } = await res.json();`),
       ),
       p("When a separate storefront shares the domain with HydroGo, route every HydroGo path to HydroGo. See [Caching and webhooks](doc:frontends/caching-and-webhooks) for cache invalidation."),
       h2('Selectable storefront themes'),
-      p("Storefronts can read the active theme, validated CSS design tokens, and live preview overrides (`?theme_preview=<id>`) from `GET /api/v1/site/themes`, and convert them into CSS custom properties with `themeTokensToStyleString` from `@hydrogo/client`:"),
-      code('ts', `import { themeTokensToStyleString } from '@hydrogo/client';
+      p("Storefronts can read the active theme, validated CSS design tokens, and live preview overrides (`?theme_preview=<id>`) from `GET /api/v1/site/themes`, and convert them into CSS custom properties with `themeTokensToStyleString` from `@hydrohq/client`:"),
+      code('ts', `import { themeTokensToStyleString } from '@hydrohq/client';
 
 const res = await fetch(\`\${HYDRO_API_ORIGIN}/api/v1/site/themes\`);
 const { data } = await res.json();
@@ -123,7 +123,7 @@ const rootStyle = themeTokensToStyleString(data.tokens);`),
       p("A 404 from HydroGo should become a real 404 for visitors and crawlers; other failures should become a 502 that carries the request id. In SvelteKit:"),
       code('ts', `// src/lib/server/hydro.ts
 import { error } from '@sveltejs/kit';
-import { HydroGoError } from '@hydrogo/client';
+import { HydroGoError } from '@hydrohq/client';
 
 export function toHttpError(err: unknown): never {
   if (err instanceof HydroGoError) {

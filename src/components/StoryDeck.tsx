@@ -23,7 +23,7 @@ const STORIES: StoryRow[] = [
       'Declare collections, fields, validations, and relations once. HydroGo updates SQLite WAL, PostgreSQL forced RLS, or MySQL tables, mounts the Svelte 5 editor, and serves cached REST + live SSE streams.',
     bullets: [
       'Zero recompiles when models or locales evolve',
-      'OpenAPI 3.1 contract + @hydrogo/client TypeScript SDK stay in sync',
+      'OpenAPI 3.1 contract + @hydrohq/client TypeScript SDK stay in sync',
       'Built-in visual page builder & block collections ready on day one',
     ],
     ctaLabel: 'See how schemas work',

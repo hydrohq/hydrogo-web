@@ -157,7 +157,7 @@ curl https://cms.example.com/api/v1/admin/me -H 'X-API-Key: hyd_…'`),
     page(
       'pages-and-news',
       'Pages and news',
-      "List and read published pages and news articles, with curl and @hydrogo/client examples.",
+      "List and read published pages and news articles, with curl and @hydrohq/client examples.",
       h2('Pages'),
       table(
         ['Method and path', 'Description'],
@@ -168,9 +168,9 @@ curl https://cms.example.com/api/v1/admin/me -H 'X-API-Key: hyd_…'`),
       tabs(
         { label: 'curl', lang: 'bash', code: "curl 'https://cms.example.com/api/v1/pages/by-slug?locale=en&slug=about'" },
         {
-          label: '@hydrogo/client',
+          label: '@hydrohq/client',
           lang: 'ts',
-          code: `import { createHydroGoClient } from '@hydrogo/client';
+          code: `import { createHydroGoClient } from '@hydrohq/client';
 
 const hydro = createHydroGoClient({ origin: 'https://cms.example.com' });
 const about = await hydro.getPage('en', 'about');
@@ -206,7 +206,7 @@ const summaries = await hydro.listPages('en', 100);`,
       tabs(
         { label: 'curl', lang: 'bash', code: "curl 'https://cms.example.com/api/v1/news?locale=en&limit=5&category=product'" },
         {
-          label: '@hydrogo/client',
+          label: '@hydrohq/client',
           lang: 'ts',
           code: `const latest = await hydro.listNews('en', 5);
 const article = await hydro.getNews('en', 'launch');
@@ -260,7 +260,7 @@ curl -G 'https://cms.example.com/api/v1/content/faq' \\
   --data-urlencode 'limit=10'`,
         },
         {
-          label: '@hydrogo/client',
+          label: '@hydrohq/client',
           lang: 'ts',
           code: `type Faq = { id: string; question: string; answer: string; category: string };
 

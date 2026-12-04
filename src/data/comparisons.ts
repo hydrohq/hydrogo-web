@@ -48,7 +48,7 @@ export const comparisons: ComparisonEntry[] = [
       {
         area: 'Frontend Architecture',
         competitor: 'PHP theme coupling by default (headless adds extra REST plugins)',
-        hydrogo: 'Clean REST, OpenAPI 3.1, SSE streams & @hydrogo/client TypeScript SDK',
+        hydrogo: 'Clean REST, OpenAPI 3.1, SSE streams & @hydrohq/client TypeScript SDK',
       },
       {
         area: 'Admin Security',
@@ -86,7 +86,7 @@ export const comparisons: ComparisonEntry[] = [
       {
         title: 'Import catalog and content via REST or CSV',
         detail:
-          'Use Admin Studio CSV import or the typed @hydrogo/client SDK to seed products, variants, categories, and redirects.',
+          'Use Admin Studio CSV import or the typed @hydrohq/client SDK to seed products, variants, categories, and redirects.',
       },
       {
         title: 'Cut over behind Caddy / Cloudflare',
@@ -284,7 +284,7 @@ export const comparisons: ComparisonEntry[] = [
       {
         title: 'Point Next.js / SvelteKit to HydroGo REST',
         detail:
-          'Use @hydrogo/client or generated OpenAPI types in your frontend without hosting Node for the CMS backend.',
+          'Use @hydrohq/client or generated OpenAPI types in your frontend without hosting Node for the CMS backend.',
       },
     ],
   },

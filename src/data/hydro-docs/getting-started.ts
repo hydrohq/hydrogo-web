@@ -74,7 +74,7 @@ export const gettingStarted: DocSection = {
       code('bash', "hydro content-type new recipes\n# edit content-types/recipes.yaml, then:\nhydro content-type validate\nhydro serve --config config.yaml"),
       p("The admin now has screens at `/admin/content/recipes` and, with `public: true`, the API serves `/api/v1/content/recipes`. See [Content types](doc:content-types/overview)."),
       h2('5. Build your site'),
-      p("Use the API from any frontend. Every scaffolded project includes an `AGENTS.md` guide for AI coding assistants, and you can pair it with [`@hydrogo/client`](doc:frontends/client) or the [SSR frontend guide](doc:frontends/ssr-frontends)."),
+      p("Use the API from any frontend. Every scaffolded project includes an `AGENTS.md` guide for AI coding assistants, and you can pair it with [`@hydrohq/client`](doc:frontends/client) or the [SSR frontend guide](doc:frontends/ssr-frontends)."),
       h2('Use it in the current directory'),
       p("`hydro init` does the same as `hydro new` but scaffolds into the current directory and accepts the same options."),
       code('bash', "mkdir mysite && cd mysite\nhydro init --preset corporate --admin-email you@example.com"),
@@ -151,7 +151,7 @@ export const gettingStarted: DocSection = {
         ['`modules/`', 'Content and domain modules: `pages`, `news`, `members`, `site`, `seo`, `commerce`.'],
         ['`content-types/`', 'Stock YAML content types.'],
         ['`migrations/`', 'SQL migrations for SQLite, PostgreSQL and MySQL.'],
-        ['`packages/client`', '`@hydrogo/client`, the typed API client.'],
+        ['`packages/client`', '`@hydrohq/client`, the typed API client.'],
         ['`examples/`', 'Benchmark and side-service examples.'],
         ['`deploy/`, `scripts/`', 'Docker, Caddy, nginx, hosting examples, install scripts, Windows installer.'],
         ['`docs/`', 'Guides, API baselines, JSON Schema and decision records.'],
@@ -180,8 +180,8 @@ export const gettingStarted: DocSection = {
         ['`pb_data/data.db`', '`hydro_data/hydro.db`', 'Zero-config `hydro serve` creates `./hydro_data/hydro.db` (SQLite WAL), `./hydro_data/media`, and `./content-types` automatically.'],
         ['Admin UI Collections', '`content-types/*.yaml` + Studio', 'Create schemas visually in Studio **Content Types** or edit plain YAML files in git; both stay in sync and migrate live.'],
         ['API Rules (`@request.auth.id`)', '`access_rules` (`@auth.id`, `public`, `member`, `admin`)', 'Row-level expressions work identically in YAML and in the Studio visual rule selector.'],
-        ['`pb.collection("posts").getList(...)`', '`client.collection("posts").list(...)`', '`@hydrogo/client` supports `filter`, `expand`, keyset cursor `after`, `iterate()`, and `subscribe()`.'],
-        ['Realtime SSE', '`GET /api/v1/content/{type}/subscribe`', 'Built-in SSE event stream with `Last-Event-ID` resume and automatic reconnect in `@hydrogo/client`.'],
+        ['`pb.collection("posts").getList(...)`', '`client.collection("posts").list(...)`', '`@hydrohq/client` supports `filter`, `expand`, keyset cursor `after`, `iterate()`, and `subscribe()`.'],
+        ['Realtime SSE', '`GET /api/v1/content/{type}/subscribe`', 'Built-in SSE event stream with `Last-Event-ID` resume and automatic reconnect in `@hydrohq/client`.'],
         ['SQLite only', 'SQLite WAL, PostgreSQL (forced RLS), or MySQL', 'Start on SQLite locally and switch `database.dialect` to `postgres` or `mysql` when you need multi-instance concurrency, shared hosting MySQL, or tenant RLS.'],
         ['Manual binary swap', 'Ed25519 updates + 60s `.prev` rollback', 'Signed binary updates verify checksums, snapshot SQLite, and roll back automatically if `/healthz` fails within 60 seconds.'],
       ),
@@ -191,7 +191,7 @@ export const gettingStarted: DocSection = {
 # Prints:
 # Admin setup: http://127.0.0.1:8080/admin/setup?token=...
 # API & Docs:  http://127.0.0.1:8080/api/v1/openapi.json`),
-      h2('2. Migrate client code to @hydrogo/client'),
+      h2('2. Migrate client code to @hydrohq/client'),
       tabs(
         {
           label: 'Before (PocketBase JS)',
@@ -205,9 +205,9 @@ const page = await pb.collection('articles').getList(1, 20, {
 });`,
         },
         {
-          label: 'After (@hydrogo/client)',
+          label: 'After (@hydrohq/client)',
           lang: 'typescript',
-          code: `import { createHydroGoClient } from '@hydrogo/client';
+          code: `import { createHydroGoClient } from '@hydrohq/client';
 const client = createHydroGoClient('https://api.example.com');
 
 const page = await client.collection<Article>('articles').list({
@@ -223,7 +223,7 @@ const page = await client.collection<Article>('articles').list({
         "Point `database.dialect: postgres` (PostgreSQL 15+ with a `NOSUPERUSER NOBYPASSRLS` role) or `database.dialect: mysql` (MySQL 8+ / MariaDB) and `HYDRO_DATABASE_DSN` at your target database.",
         "Run `hydro migrate --config config.yaml` and verify isolation with `hydro portable import --path export.json --dry-run` followed by `--confirm`.",
       ),
-      tip("Open **Content Types → API Preview** inside the Studio at any time to copy tailored `cURL`, `@hydrogo/client`, and MCP snippets for each collection."),
+      tip("Open **Content Types → API Preview** inside the Studio at any time to copy tailored `cURL`, `@hydrohq/client`, and MCP snippets for each collection."),
     ),
   ],
 };

@@ -103,7 +103,7 @@ export default function EnterpriseContact() {
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-pb-text dark:text-zinc-200">
               <li>Single Go binary for SQLite WAL, PostgreSQL forced RLS &amp; MySQL / MariaDB</li>
-              <li>OpenAPI 3.1 (<code className="font-mono text-[13px]">/api/v1/openapi.json</code>), SSE realtime &amp; <code className="font-mono text-[13px]">@hydrogo/client</code></li>
+              <li>OpenAPI 3.1 (<code className="font-mono text-[13px]">/api/v1/openapi.json</code>), SSE realtime &amp; <code className="font-mono text-[13px]">@hydrohq/client</code></li>
               <li>Google, GitHub &amp; Apple OAuth2 (PKCE + JWT), Hooks/Cron &amp; S3/R2 storage</li>
               <li>12 YAML presets, schema-driven tabs &amp; embedded Svelte 5 Studio</li>
               <li>Core commerce primitives: catalog, variants, atomic stock holds &amp; outbox</li>

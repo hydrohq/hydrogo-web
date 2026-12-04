@@ -66,7 +66,7 @@ const ENDPOINTS: EndpointSpec[] = [
     summary: 'Localized collection read with keyset cursor pagination and inline author expansion.',
     curl: `curl -sS "https://cms.example.com/api/v1/content/articles?locale=en&expand=author" \\
   -H "Accept: application/json"`,
-    clientCode: `import { createHydroGoClient } from "@hydrogo/client";
+    clientCode: `import { createHydroGoClient } from "@hydrohq/client";
 
 const client = createHydroGoClient("https://cms.example.com");
 
@@ -130,7 +130,7 @@ const { data, metadata } = await client
     summary: 'Typed query filter with ETag caching and sub-millisecond SQLite WAL, PostgreSQL, or MySQL reads.',
     curl: `curl -sS "https://cms.example.com/api/v1/content/products?filter%5Bin_stock%5D=true" \\
   -H "Accept: application/json"`,
-    clientCode: `import { createHydroGoClient } from "@hydrogo/client";
+    clientCode: `import { createHydroGoClient } from "@hydrohq/client";
 
 const client = createHydroGoClient("https://cms.example.com");
 
@@ -413,7 +413,7 @@ export default function RunnableApiExplorer() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-pb-hint sm:text-[15px] dark:text-pb-dark-muted">
               Every collection gets OpenAPI 3.1 docs, keyset cursor paging, relation expansion, SSE realtime streams, and typed{' '}
-              <code className="font-mono text-[13px] text-pb-text dark:text-zinc-200">@hydrogo/client</code> methods out of the box.
+              <code className="font-mono text-[13px] text-pb-text dark:text-zinc-200">@hydrohq/client</code> methods out of the box.
             </p>
           </div>
           <a
@@ -502,7 +502,7 @@ export default function RunnableApiExplorer() {
                     [
                       { id: 'response', label: 'Response' },
                       { id: 'curl', label: 'cURL' },
-                      { id: 'client', label: '@hydrogo/client' },
+                      { id: 'client', label: '@hydrohq/client' },
                     ] as const
                   ).map((tab) => {
                     const isTabActive = activeTab === tab.id;
