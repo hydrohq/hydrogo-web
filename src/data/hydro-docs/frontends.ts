@@ -10,8 +10,10 @@ export const frontends: DocSection = {
       "A typed, dependency-free fetch client for the public API. Works in browsers, Node 20+, Deno, Bun and edge runtimes.",
       p("`@hydrohq/client` wraps the public endpoints with TypeScript types, request timeouts, size-capped responses and a proper error class. You can also call the API with plain `fetch`; the client just removes boilerplate."),
       h2('Use from GitHub'),
-      p("Use `@hydrohq/client` directly from GitHub (`packages/client` in `hydrohq/hydrogo`), or generate a standalone typed SDK directly from your HydroGo instance:"),
-      code('bash', "git clone --depth 1 https://github.com/hydrohq/hydrogo.git\n# Use ./hydrogo/packages/client directly, or generate a standalone typed SDK:\nhydro sdk generate --content-types-dir content-types --out ./sdk --lang typescript"),
+      p("`@hydrohq/client` is not on npm yet. Every GitHub release carries a pre-built tarball; npm, pnpm, yarn and bun all install it from the URL:"),
+      code('bash', 'npm install https://github.com/hydrohq/hydrogo/releases/latest/download/hydrohq-client.tgz'),
+      p("Or generate a standalone typed SDK from your own instance's content types:"),
+      code('bash', "hydro sdk generate --content-types-dir content-types --out ./sdk --lang typescript"),
       h2('Create a client'),
       code('ts', `import { createHydroGoClient } from '@hydrohq/client';
 
