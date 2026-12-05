@@ -28,7 +28,7 @@ export const comparisons: ComparisonEntry[] = [
     summary:
       'Compare a PHP + MySQL plugin stack (WooCommerce, ACF, Yoast, caching, 2FA, backups) against one CGO-free Go binary with CMS, commerce, Studio, and updates built in.',
     verdict:
-      'WordPress + WooCommerce wins on sheer third-party theme and plugin breadth. HydroGo wins when you want headless frontend freedom, sub-millisecond reads, zero plugin update chaos, and signed 60s rollback updates in a single binary.',
+      'WordPress + WooCommerce wins on sheer third-party theme and plugin breadth. HydroGo fits when you want a headless frontend, fewer separately updated parts, and signed updates with automatic rollback in a single binary.',
     rows: [
       {
         area: 'Runtime & Deployment',
@@ -42,7 +42,7 @@ export const comparisons: ComparisonEntry[] = [
       },
       {
         area: 'E-Commerce Core',
-        competitor: 'WooCommerce plugin + paid extensions for coupons/returns/API',
+        competitor: 'WooCommerce plugin: coupons, refunds and REST API in core; many advanced features as extensions',
         hydrogo: 'Variants, atomic stock holds, coupons, returns & idempotent checkout in core',
       },
       {
@@ -52,12 +52,12 @@ export const comparisons: ComparisonEntry[] = [
       },
       {
         area: 'Admin Security',
-        competitor: 'Public /wp-login.php target; security requires extra plugins',
+        competitor: 'Login at a well-known URL; 2FA and login rate limiting usually added with plugins',
         hydrogo: 'Argon2id, RBAC + RLS, SHA-256 tamper-evident audit chain, CSRF & rate limits',
       },
       {
         area: 'Updates & Rollback',
-        competitor: 'Independent core + 15–30 plugin updates; manual recovery on break',
+        competitor: 'Core, theme and each plugin update separately; rollback depends on host backups or plugins',
         hydrogo: 'Single Ed25519-signed binary release with automatic 60s health rollback',
       },
       {
@@ -73,7 +73,7 @@ export const comparisons: ComparisonEntry[] = [
     ],
     whenHydroGoWins: [
       'You build modern SvelteKit, Next.js, or Astro storefronts and want a fast, predictable Go backend with zero PHP overhead.',
-      'You are tired of plugin version conflicts, slow admin screens, and broken post-update checkouts.',
+      'You want core, commerce, admin and security to ship as one signed release instead of many separately updated plugins.',
       'You want Postgres Row-Level Security, atomic inventory reservations, signed auto-updates, and live MCP control in one binary.',
     ],
     migrationSteps: [
@@ -102,9 +102,9 @@ export const comparisons: ComparisonEntry[] = [
     category: 'Multi-Service Headless Stack',
     headline: 'HydroGo vs. Strapi + Medusa',
     summary:
-      'Replace two separate Node.js backends, two admin dashboards, Redis, and Docker orchestration with a single Go binary that unifies content and commerce.',
+      'Two Node.js services with two admin dashboards, compared with a single Go binary that runs content and commerce together.',
     verdict:
-      'Strapi + Medusa shines for large Node/TypeScript teams dividing CMS and ERP engineering. HydroGo wins for lean teams and agencies who want CMS + commerce + auth + media transforms + TLS in one process with a fraction of the RAM.',
+      'Strapi + Medusa shines for large Node/TypeScript teams dividing CMS and ERP engineering. HydroGo fits lean teams and agencies who want CMS, commerce, auth, media transforms and TLS in one process.',
     rows: [
       {
         area: 'Process Count',
@@ -118,22 +118,22 @@ export const comparisons: ComparisonEntry[] = [
       },
       {
         area: 'Idle Memory Footprint',
-        competitor: 'Typically 600 MB – 1.4 GB RAM across Node processes + Redis',
-        hydrogo: '~105 MB RSS on ARM64 with full Admin Studio & commerce active',
+        competitor: 'Depends on your setup: several Node.js processes plus supporting services',
+        hydrogo: '~105 MB RSS measured on ARM64 with Admin Studio and commerce active (see benchmarks)',
       },
       {
         area: 'Schema Edits',
-        competitor: 'Strapi restarts on model change; Medusa modules require TS rebuild',
+        competitor: 'In development Strapi restarts after model changes; Medusa modules are TypeScript code that is rebuilt',
         hydrogo: 'YAML or Studio edits update DB schema and OpenAPI routes live',
       },
       {
-        area: 'Shared Hosting & SQLite',
-        competitor: 'Not supported; requires managed containers or multi-service VPS',
-        hydrogo: 'Starts in 10s on SQLite WAL and even runs under CGI/FastCGI hosting',
+        area: 'Database & Hosting',
+        competitor: 'Strapi supports SQLite but recommends PostgreSQL or MySQL in production; Medusa uses PostgreSQL',
+        hydrogo: 'SQLite WAL, PostgreSQL or MySQL; also runs under CGI/FastCGI hosting',
       },
       {
         area: 'Enterprise Features',
-        competitor: 'Strapi gates SSO, audit logs & RBAC granularity behind paid tiers',
+        competitor: 'Strapi custom roles are free (since v4.8); SSO and audit logs are paid',
         hydrogo: 'OAuth 2.1, custom RBAC, Postgres RLS & SHA-256 audit log ship in core',
       },
     ],
@@ -143,7 +143,7 @@ export const comparisons: ComparisonEntry[] = [
     ],
     whenHydroGoWins: [
       'You want editors and merchandisers in one fast Studio where products link cleanly to rich editorial content.',
-      'You operate on a modest VPS (or single-server architecture) and do not want to babysit Redis, Node memory leaks, and multi-repo deploys.',
+      'You run on a modest VPS or a single server and want one process and one deploy instead of several services.',
       'You need atomic inventory holds, deterministic backups, and automatic updates without Kubernetes.',
     ],
     migrationSteps: [
@@ -172,9 +172,9 @@ export const comparisons: ComparisonEntry[] = [
     category: 'Single-Binary Go BaaS',
     headline: 'HydroGo vs. PocketBase',
     summary:
-      'Both ship as a single Go executable with embedded admin and realtime subscriptions. Here is where SQLite BaaS ends and production CMS + Commerce + Postgres RLS begins.',
+      'Both ship as a single Go executable with an embedded admin and realtime subscriptions. They differ in database choice, CMS and commerce features, and operations.',
     verdict:
-      'PocketBase is unbeatable for lightweight SQLite prototypes, indie apps, and tiny single-node backends under MIT. HydroGo is built for production content, multi-tenant PostgreSQL RLS, headless commerce, and AI/MCP operations.',
+      'PocketBase is an excellent, lean MIT-licensed choice for apps that fit a single SQLite database, and it embeds as a Go library. HydroGo adds PostgreSQL row-level security, editorial CMS features, headless commerce and a built-in MCP server.',
     rows: [
       {
         area: 'Database Support',
@@ -198,12 +198,12 @@ export const comparisons: ComparisonEntry[] = [
       },
       {
         area: 'MCP / Coding Agents',
-        competitor: 'Third-party community wrappers',
+        competitor: 'Not built in (community projects exist)',
         hydrogo: 'First-class stdio + Streamable HTTP MCP server + OAuth 2.1 + agent skills',
       },
       {
         area: 'Self-Updates & Recovery',
-        competitor: 'Manual CLI download',
+        competitor: 'Built-in `update` command; scheduling and rollback are up to you',
         hydrogo: 'Ed25519-signed updates, maintenance windows & 60s health-check rollback',
       },
     ],
@@ -213,7 +213,7 @@ export const comparisons: ComparisonEntry[] = [
     ],
     whenHydroGoWins: [
       'Your project outgrows single-file SQLite or requires PostgreSQL compliance, staging branches, and forced RLS tenant isolation.',
-      'You need commerce (SKUs, variant pricing, inventory locking) or multilingual editorial workflows without writing 5,000 lines of Go hooks.',
+      'You need commerce (SKUs, variant pricing, inventory locking) or multilingual editorial workflows built in rather than written as hooks.',
       'You want AI coding agents and production operators to manage schemas safely via MCP and signed rollbacks.',
     ],
     migrationSteps: [
@@ -239,7 +239,7 @@ export const comparisons: ComparisonEntry[] = [
     summary:
       'Payload embeds CMS collections inside a Node/Next.js codebase. HydroGo runs CMS, commerce, and Admin Studio cleanly as a standalone Go binary decoupled from your frontend.',
     verdict:
-      'Payload is ideal when your team wants everything in TypeScript inside a single Next.js repo with React field components. HydroGo wins when you want Go speed, tiny memory usage, zero Node upgrades in your backend, built-in commerce, and runtime updates without rebuilding your frontend.',
+      'Payload is ideal when your team wants everything in TypeScript inside a single Next.js repo with React field components. HydroGo fits when you want a separate compiled backend with low memory use, no Node.js runtime on the server, built-in commerce, and schema changes without rebuilding your frontend.',
     rows: [
       {
         area: 'Language & Runtime',
@@ -258,7 +258,7 @@ export const comparisons: ComparisonEntry[] = [
       },
       {
         area: 'Commerce Engine',
-        competitor: 'Requires custom modeling or pairing with Medusa/Shopify',
+        competitor: 'Through templates/plugins or an external platform such as Medusa or Shopify',
         hydrogo: 'Native catalog, variants, stock locks, cart & orders included',
       },
       {
@@ -289,15 +289,15 @@ export const comparisons: ComparisonEntry[] = [
     ],
   },
   {
-    slug: 'laravel-go',
-    competitor: 'Code-First Go Frameworks (incl. Laravel Go)',
-    shortName: 'Laravel Go',
+    slug: 'go-frameworks',
+    competitor: 'Code-First Go Frameworks (Gin, Echo, Chi)',
+    shortName: 'Go frameworks',
     category: 'Code-First Framework vs. Engine',
     headline: 'HydroGo vs. Code-First Go Frameworks',
     summary:
       'Code-first frameworks give Go programmers clean primitives to write an app from scratch. HydroGo gives teams and AI agents a turnkey, declarative backend that already runs on day one.',
     verdict:
-      'Choose a code-first Go framework (such as Laravel Go, Gin, or Chi) when you are engineering bespoke non-CMS business systems in Go code. Choose HydroGo when you want an instant Admin Studio, YAML content modeling, RBAC, headless commerce, and MCP without writing boilerplate.',
+      'Choose a code-first Go framework (such as Gin, Echo or Chi) when you are engineering bespoke non-CMS business systems in Go code. Choose HydroGo when you want an instant Admin Studio, YAML content modeling, RBAC, headless commerce, and MCP without writing boilerplate.',
     rows: [
       {
         area: 'Starting Point',
@@ -312,11 +312,11 @@ export const comparisons: ComparisonEntry[] = [
       {
         area: 'Commerce & Catalog',
         competitor: 'Build products, carts, stock reservations & promos from scratch',
-        hydrogo: 'Production-hardened catalog, variants, stock holds & checkout built in',
+        hydrogo: 'Catalog, variants, stock holds & checkout built in',
       },
       {
         area: 'Toolchain Requirements',
-        competitor: 'Go toolchain + Node.js + Vite + separate worker/scheduler ops',
+        competitor: 'Go toolchain, plus whatever frontend tooling your admin UI needs',
         hydrogo: 'One binary only (Go and Node are optional even for operators)',
       },
       {
@@ -330,7 +330,7 @@ export const comparisons: ComparisonEntry[] = [
       'Your engineering team wants full ownership over custom Go structs, ORM queries, and multi-day workflow code.',
     ],
     whenHydroGoWins: [
-      'You want 80–90% of backend plumbing (content, auth, commerce, media, audit logs, TLS, updates) solved cleanly on day one.',
+      'You want most backend plumbing (content, auth, commerce, media, audit logs, TLS, updates) solved on day one.',
       'Non-engineering editors need an immediate Admin Studio while AI agents wire the frontend cleanly.',
     ],
     migrationSteps: [

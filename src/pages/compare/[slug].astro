@@ -1,4 +1,5 @@
 ---
+import CompareDisclaimer from '../../components/CompareDisclaimer.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import InstallTabs from '../../components/InstallTabs';
 import { comparisons, type ComparisonEntry } from '../../data/comparisons';
@@ -154,6 +155,7 @@ const { entry } = Astro.props;
           </div>
         </div>
       </div>
+      <CompareDisclaimer />
     </section>
   </article>
 </BaseLayout>

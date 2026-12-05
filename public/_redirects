@@ -1,2 +1,3 @@
 /docs/frontends/sveltekit-starter /docs/frontends/ssr-frontends 301
 /demo/* /demo/index.html 200
+/compare/laravel-go /compare/go-frameworks 301

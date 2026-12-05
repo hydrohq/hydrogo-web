@@ -21,7 +21,7 @@ const ITEMS: CommandItem[] = [
   { group: 'Compare', label: 'HydroGo vs. Strapi + Medusa', hint: '/compare/strapi-medusa', href: '/compare/strapi-medusa' },
   { group: 'Compare', label: 'HydroGo vs. PocketBase', hint: '/compare/pocketbase', href: '/compare/pocketbase' },
   { group: 'Compare', label: 'HydroGo vs. Payload CMS', hint: '/compare/payload', href: '/compare/payload' },
-  { group: 'Compare', label: 'HydroGo vs. Laravel Go (Code-First)', hint: '/compare/laravel-go', href: '/compare/laravel-go' },
+  { group: 'Compare', label: 'HydroGo vs. Go frameworks (Code-First)', hint: '/compare/go-frameworks', href: '/compare/go-frameworks' },
   { group: 'Deploy', label: 'Deploy on Hetzner Cloud', hint: '/deploy/hetzner', href: '/deploy/hetzner' },
   { group: 'Deploy', label: 'Deploy on Oracle Cloud ARM64', hint: '/deploy/oracle-vps', href: '/deploy/oracle-vps' },
   { group: 'Deploy', label: 'Deploy on DigitalOcean', hint: '/deploy/digitalocean', href: '/deploy/digitalocean' },

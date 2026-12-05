@@ -37,7 +37,7 @@ const STORIES: StoryRow[] = [
     eyebrow: 'ATOMIC COMMERCE',
     title: 'Products, variant matrices, and stock holds in the same binary',
     description:
-      'No bolting WooCommerce onto PHP or orchestrating Medusa beside a second admin. Manage SKUs, custom variant pricing overrides, promo codes, refunds, and concurrent stock reservations with 0% platform fees.',
+      'No separate commerce plugin stack or second commerce service with its own admin. Manage SKUs, custom variant pricing overrides, promo codes, refunds, and concurrent stock reservations with 0% platform fees.',
     bullets: [
       '15-minute atomic inventory locks prevent ad-burst overselling',
       'Base-price fallback with explicit variant override indicators in Studio',

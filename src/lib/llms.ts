@@ -131,7 +131,7 @@ HydroGo is a single-binary application engine written in Go, licensed under Poly
 - [AI Agents & MCP](https://hydrogo.dev/mcp): Embedded stdio + Streamable HTTP MCP server, OAuth 2.1, agent skills.
 - [Security & RLS](https://hydrogo.dev/security): Forced PostgreSQL RLS, Argon2id, SHA-256 audit chain, hydro doctor.
 - [Signed Auto-Updates](https://hydrogo.dev/updates): Ed25519 manifest checks, migration gate, 60s readiness rollback.
-- [Compare Stacks](https://hydrogo.dev/compare): Honest comparisons vs. WordPress + Woo, Strapi + Medusa, PocketBase, Payload, Laravel Go.
+- [Compare Stacks](https://hydrogo.dev/compare): Honest comparisons vs. WordPress + Woo, Strapi + Medusa, PocketBase, Payload, code-first Go frameworks.
 - [Deploy Guides](https://hydrogo.dev/deploy): Hetzner, Oracle ARM64, DigitalOcean, Shared Hosting (CGI/FastCGI).
 - [Engineering Notes](https://hydrogo.dev/blog): Real-world 533-SKU store notes and self-update internals.
 - [HydroGo Documentation](https://hydrogo.dev/docs): Full developer guide and API documentation.

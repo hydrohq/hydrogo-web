@@ -183,7 +183,7 @@ export const gettingStarted: DocSection = {
         ['`pb.collection("posts").getList(...)`', '`client.collection("posts").list(...)`', '`@hydrohq/client` supports `filter`, `expand`, keyset cursor `after`, `iterate()`, and `subscribe()`.'],
         ['Realtime SSE', '`GET /api/v1/content/{type}/subscribe`', 'Built-in SSE event stream with `Last-Event-ID` resume and automatic reconnect in `@hydrohq/client`.'],
         ['SQLite only', 'SQLite WAL, PostgreSQL (forced RLS), or MySQL', 'Start on SQLite locally and switch `database.dialect` to `postgres` or `mysql` when you need multi-instance concurrency, shared hosting MySQL, or tenant RLS.'],
-        ['Manual binary swap', 'Ed25519 updates + 60s `.prev` rollback', 'Signed binary updates verify checksums, snapshot SQLite, and roll back automatically if `/healthz` fails within 60 seconds.'],
+        ['`pocketbase update` command', 'Ed25519 updates + 60s `.prev` rollback', 'Signed binary updates verify checksums, snapshot SQLite, and roll back automatically if `/healthz` fails within 60 seconds.'],
       ),
       h2('1. Five-second zero-config boot'),
       p("Run `./hydro serve` in an empty folder. HydroGo initializes `./hydro_data/hydro.db`, applies all migrations, and prints a single-use browser setup link (`/admin/setup?token=...`) plus `/api/v1/openapi.json`."),
