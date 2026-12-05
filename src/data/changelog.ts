@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.7.7',
+    date: 'December 2026',
+    highlights: [
+      'English first run: zero-config `hydro serve` and `hydro new` start with the `en` content locale (`tr-*` presets stay Turkish); existing `config.yaml` projects are unchanged.',
+      'Translated content type labels: optional `labels: {tr: ...}` on content types and fields, applied by the admin for its active language.',
+      'Complete OpenAPI: `/api/v1/openapi.json` and `hydro sdk generate` include Pages and News for active modules, without a repository checkout.',
+      'Getting-started card on an empty dashboard: create, read from the API, connect a frontend.',
+    ],
+  },
+  {
     version: 'v0.7.6',
     date: 'December 2026',
     highlights: [
