@@ -6,11 +6,15 @@ import InstallTabs from '../components/InstallTabs';
 import RunnableApiExplorer from '../components/RunnableApiExplorer';
 import AgentWorkflowSection from '../components/AgentWorkflowSection';
 import EnterpriseContact from '../components/EnterpriseContact';
+import UseCases from '../components/UseCases.astro';
 ---
 
 <BaseLayout>
   {/* 1. Centered Hero + 3-Tab Install Bar + Architecture / Film / Studio */}
   <HydroHero client:load />
+
+  {/* 1b. Four starting points: the backend is general, the presets are the doors in */}
+  <UseCases />
 
   {/* 2. All 3 Core Capabilities Directly Visible */}
   <StoryDeck />

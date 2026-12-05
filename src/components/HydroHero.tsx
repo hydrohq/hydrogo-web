@@ -98,13 +98,13 @@ export default function HydroHero() {
             </a>
 
             <h1 className="mt-6 heading-balance text-[clamp(2.75rem,5.9vw,4.65rem)] font-semibold leading-[1.01] tracking-[-0.045em] text-pb-text dark:text-white">
-              One Go binary.
+              Your whole backend in one Go binary.
               <br />
-              The whole backend.
+              With a real CMS built in.
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pb-hint sm:text-[17px] dark:text-pb-dark-muted">
-              YAML schemas, headless commerce, embedded Svelte 5 Studio, native MCP, and signed auto-updates with 60s rollback — from SQLite WAL to PostgreSQL RLS.
+              Auth, REST API, admin studio, PostgreSQL row-level security and MCP. Build a content site, a SaaS backend, an internal tool or a store — it already runs live stores.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
