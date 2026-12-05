@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.7.8',
+    date: 'December 2026',
+    highlights: [
+      '`hydro new` + `hydro serve` just works: a new project\'s empty SQLite database is migrated on first serve outside production, so the admin setup link opens straight away.',
+      'Frontend CORS out of the box: new projects allow the local Next.js, Vite/SvelteKit and Astro dev origins.',
+      '`hydro serve` prints the Admin and API/OpenAPI addresses on start.',
+      '`@hydrohq/client` ships as a pre-built tarball on every release: `npm install https://github.com/hydrohq/hydrogo/releases/latest/download/hydrohq-client.tgz`.',
+    ],
+  },
+  {
     version: 'v0.7.7',
     date: 'December 2026',
     highlights: [

@@ -92,7 +92,7 @@ export default function HydroHero() {
               className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-2.5 py-1 text-xs font-medium text-pb-text shadow-xs transition-colors hover:border-sky-300 dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-zinc-200"
             >
               <span className="rounded-full bg-[#0284c7] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-[#0ea5e9] dark:text-[#06131c]">
-                v0.7.7
+                v0.7.8
               </span>
               <span>English first run, translated labels &amp; full OpenAPI</span>
             </a>
@@ -262,7 +262,7 @@ export default function HydroHero() {
                   <>
                     <img
                       src="/images/hydro-admin.webp"
-                      alt="HydroGo v0.7.7 embedded Svelte 5 Admin Studio"
+                      alt="HydroGo v0.7.8 embedded Svelte 5 Admin Studio"
                       width={2000}
                       height={1069}
                       className="block h-full w-full object-cover"
