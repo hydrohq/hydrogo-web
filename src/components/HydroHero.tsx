@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
-import { Boxes, LayoutGrid, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { LayoutGrid, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import InstallTabs from './InstallTabs';
 
-type HeroMode = 'architecture' | 'film' | 'studio';
+type HeroMode = 'film' | 'studio';
 
 const ECOSYSTEM_ITEMS = [
   'SQLite WAL',
@@ -16,7 +16,7 @@ const ECOSYSTEM_ITEMS = [
 ];
 
 export default function HydroHero() {
-  const [mode, setMode] = useState<HeroMode>('architecture');
+  const [mode, setMode] = useState<HeroMode>('film');
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -130,7 +130,6 @@ export default function HydroHero() {
               >
                 {(
                   [
-                    { id: 'architecture', label: 'Architecture', icon: Boxes },
                     { id: 'film', label: 'Watch film (0:16)', icon: Play },
                     { id: 'studio', label: 'Admin Studio', icon: LayoutGrid },
                   ] as const
@@ -176,111 +175,98 @@ export default function HydroHero() {
               </a>
             </div>
 
-            {mode === 'architecture' ? (
-              <div className="ink-card overflow-hidden bg-[#F7F8FA] dark:bg-pb-dark-surface">
-                <img
-                  src="/images/art-hero-isometric.jpg"
-                  alt="Isometric architecture schematic showing one central Go binary connected to SQLite/Postgres storage, Svelte 5 Admin Studio, Commerce fulfillment, and MCP agent endpoints"
-                  width={1600}
-                  height={900}
-                  className="block h-auto w-full object-cover"
-                  loading="eager"
-                />
-              </div>
-            ) : (
-              <div className="ink-card group relative aspect-video overflow-hidden bg-[#090d14]">
-                {mode === 'film' ? (
-                  <>
-                    <video
-                      ref={videoRef}
-                      src="/video/hydrogo-promo-v2.mp4"
-                      poster="/images/hydrogo-promo-poster.png"
-                      autoPlay
-                      muted={muted}
-                      loop
-                      playsInline
-                      preload="metadata"
+            <div className="ink-card group relative aspect-video overflow-hidden bg-[#090d14]">
+              {mode === 'film' ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    src="/video/hydrogo-promo-v2.mp4"
+                    poster="/images/hydrogo-promo-poster.png"
+                    autoPlay
+                    muted={muted}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    onClick={togglePlay}
+                    onPlay={() => setPlaying(true)}
+                    onPause={() => setPlaying(false)}
+                    onTimeUpdate={handleTimeUpdate}
+                    className="block h-full w-full cursor-pointer object-cover"
+                    aria-label="HydroGo 16-second launch film"
+                  />
+
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/15">
+                    <div
+                      className="h-full bg-[#00add8] transition-[width] duration-150 ease-linear"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+
+                  <div className="absolute right-4 bottom-4 z-10 flex items-center gap-2">
+                    <button
+                      type="button"
                       onClick={togglePlay}
-                      onPlay={() => setPlaying(true)}
-                      onPause={() => setPlaying(false)}
-                      onTimeUpdate={handleTimeUpdate}
-                      className="block h-full w-full cursor-pointer object-cover"
-                      aria-label="HydroGo 16-second launch film"
-                    />
+                      aria-label={playing ? 'Pause film' : 'Play film'}
+                      className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#090d14]/80 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#090d14]"
+                    >
+                      {playing ? (
+                        <Pause className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Play className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
 
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/15">
-                      <div
-                        className="h-full bg-[#00add8] transition-[width] duration-150 ease-linear"
-                        style={{ width: `${progress}%` }}
-                      />
-                    </div>
+                    <button
+                      type="button"
+                      onClick={handleRestart}
+                      aria-label="Replay film from start"
+                      className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#090d14]/80 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#090d14]"
+                    >
+                      <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    </button>
 
-                    <div className="absolute right-4 bottom-4 z-10 flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={togglePlay}
-                        aria-label={playing ? 'Pause film' : 'Play film'}
-                        className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#090d14]/80 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#090d14]"
-                      >
-                        {playing ? (
-                          <Pause className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <Play className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={handleRestart}
-                        aria-label="Replay film from start"
-                        className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#090d14]/80 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#090d14]"
-                      >
-                        <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={toggleMute}
-                        aria-label={muted ? 'Turn sound on' : 'Mute film'}
-                        className="pressable inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-[#090d14]/80 px-3.5 text-xs font-medium text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#090d14]"
-                      >
-                        {muted ? (
-                          <>
-                            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Sound on</span>
-                          </>
-                        ) : (
-                          <>
-                            <Volume2 className="h-3.5 w-3.5 text-[#00add8]" aria-hidden="true" />
-                            <span>Mute</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <img
-                      src="/images/hydro-admin.webp"
-                      alt="HydroGo v0.7.8 embedded Svelte 5 Admin Studio"
-                      width={2000}
-                      height={1069}
-                      className="block h-full w-full object-cover"
-                      loading="eager"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center bg-[#090d14]/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
-                      <a
-                        href="/demo/"
-                        className="pressable inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0b1220] shadow-xl hover:bg-zinc-100"
-                      >
-                        <span>Open interactive sandbox</span>
-                        <span aria-hidden="true">→</span>
-                      </a>
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      aria-label={muted ? 'Turn sound on' : 'Mute film'}
+                      className="pressable inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-[#090d14]/80 px-3.5 text-xs font-medium text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#090d14]"
+                    >
+                      {muted ? (
+                        <>
+                          <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Sound on</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="h-3.5 w-3.5 text-[#00add8]" aria-hidden="true" />
+                          <span>Mute</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <img
+                    src="/images/hydro-admin.webp"
+                    alt="HydroGo v0.7.8 embedded Svelte 5 Admin Studio"
+                    width={2000}
+                    height={1069}
+                    className="block h-full w-full object-cover"
+                    loading="eager"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#090d14]/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                    <a
+                      href="/demo/"
+                      className="pressable inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0b1220] shadow-xl hover:bg-zinc-100"
+                    >
+                      <span>Open interactive sandbox</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
 
           {/* Clean Ecosystem Compatibility Strip */}
