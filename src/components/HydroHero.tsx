@@ -2,18 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { LayoutGrid, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import InstallTabs from './InstallTabs';
+import EcosystemMarquee from './EcosystemMarquee';
 
 type HeroMode = 'film' | 'studio';
-
-const ECOSYSTEM_ITEMS = [
-  'SQLite WAL',
-  'PostgreSQL 16+ RLS',
-  'MySQL / MariaDB',
-  'SvelteKit',
-  'Next.js',
-  'Astro',
-  'Claude / Cursor MCP',
-];
 
 export default function HydroHero() {
   const [mode, setMode] = useState<HeroMode>('film');
@@ -269,17 +260,7 @@ export default function HydroHero() {
             </div>
           </div>
 
-          {/* Clean Ecosystem Compatibility Strip */}
-          <div className="mx-auto mt-12 max-w-4xl border-t border-pb-alt1 pt-8 text-center dark:border-pb-dark-border">
-            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-pb-hint dark:text-pb-dark-muted">
-              Runs cleanly with your existing stack
-            </div>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-xs font-medium text-pb-hint/85 dark:text-pb-dark-muted">
-              {ECOSYSTEM_ITEMS.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          </div>
+          <EcosystemMarquee />
         </div>
       </section>
     </MotionConfig>
