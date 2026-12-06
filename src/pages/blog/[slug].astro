@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import InstallTabs from '../../components/InstallTabs';
+import InstallTabs from '../../components/InstallTabs.astro';
 import { blogPosts, type BlogPost } from '../../data/blogPosts';
 
 export function getStaticPaths() {
@@ -79,7 +79,7 @@ const { post } = Astro.props;
             Try HydroGo locally
           </h2>
           <div class="mt-5">
-            <InstallTabs client:visible compact />
+            <InstallTabs compact />
           </div>
         </div>
       </div>

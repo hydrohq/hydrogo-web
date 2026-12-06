@@ -1,7 +1,7 @@
 ---
 import CompareDisclaimer from '../../components/CompareDisclaimer.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import InstallTabs from '../../components/InstallTabs';
+import InstallTabs from '../../components/InstallTabs.astro';
 import { comparisons, type ComparisonEntry } from '../../data/comparisons';
 
 export function getStaticPaths() {
@@ -151,7 +151,7 @@ const { entry } = Astro.props;
             Evaluate locally in 10 seconds
           </h3>
           <div class="mt-5">
-            <InstallTabs client:visible compact />
+            <InstallTabs compact />
           </div>
         </div>
       </div>

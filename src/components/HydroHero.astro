@@ -1,0 +1,206 @@
+---
+// Home page hero. Static markup plus a small script for the media tabs and film
+// controls: no framework runtime on first load.
+import { LayoutGrid, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import InstallTabs from './InstallTabs.astro';
+import EcosystemMarquee from './EcosystemMarquee';
+
+const controlClass =
+  'pressable inline-flex h-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#090d14]/80 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#090d14]';
+const tabClass =
+  'inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-3.5 py-1.5 text-xs font-medium text-pb-hint transition-colors duration-200 hover:text-pb-text aria-selected:border-pb-alt2 aria-selected:bg-pb-base aria-selected:text-pb-text dark:text-pb-dark-muted dark:hover:text-white dark:aria-selected:border-pb-dark-border dark:aria-selected:bg-pb-dark-elevated dark:aria-selected:text-white';
+---
+
+<section
+  class="border-b border-pb-alt1 bg-[#F7F8FA] pt-12 pb-16 lg:pt-16 lg:pb-20 dark:border-pb-dark-border dark:bg-[#090d14]"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-3xl text-center">
+      <a
+        href="/changelog"
+        class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-2.5 py-1 text-xs font-medium text-pb-text shadow-xs transition-colors hover:border-sky-300 dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-zinc-200"
+      >
+        <span
+          class="rounded-full bg-[#0284c7] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-[#0ea5e9] dark:text-[#06131c]"
+        >
+          v0.7.8
+        </span>
+        <span>English first run, translated labels &amp; full OpenAPI</span>
+      </a>
+
+      <h1
+        class="mt-6 heading-balance text-[clamp(2.75rem,5.9vw,4.65rem)] font-semibold leading-[1.01] tracking-[-0.045em] text-pb-text dark:text-white"
+      >
+        Your whole backend in one Go binary.
+        <br />
+        With a real CMS built in.
+      </h1>
+
+      <p
+        class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pb-hint sm:text-[17px] dark:text-pb-dark-muted"
+      >
+        Auth, REST API, admin studio, PostgreSQL row-level security and MCP. Build a content site, a SaaS
+        backend, an internal tool or a store — it already runs live stores.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="/docs/getting-started/quick-start" class="pb-btn pb-btn-primary">
+          <span>Get Started</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/demo/" class="pb-btn pb-btn-outline">Open Live Sandbox</a>
+      </div>
+
+      <InstallTabs />
+    </div>
+
+    <div class="mx-auto mt-12 max-w-5xl lg:mt-14" data-hero-stage>
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="Hero media view"
+          class="inline-flex items-center gap-1 rounded-full border border-pb-alt1 bg-white p-1 dark:border-pb-dark-border dark:bg-pb-dark-surface"
+        >
+          <button type="button" role="tab" aria-selected="true" data-mode="film" class={tabClass}>
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Watch film (0:16)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-mode="studio" class={tabClass}>
+            <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Admin Studio</span>
+          </button>
+        </div>
+
+        <a
+          href="/demo/"
+          class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-pb-hint transition-colors hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white"
+        >
+          <span>Open interactive sandbox</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="ink-card group relative aspect-video overflow-hidden bg-[#090d14]">
+        <div data-view="film" class="h-full w-full">
+          <video
+            data-film
+            src="/video/hydrogo-promo-v2.mp4"
+            poster="/images/hydrogo-promo-poster.png"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            class="block h-full w-full cursor-pointer object-cover"
+            aria-label="HydroGo 16-second launch film"
+          ></video>
+
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/15">
+            <div data-progress class="h-full w-0 bg-[#00add8] transition-[width] duration-150 ease-linear"></div>
+          </div>
+
+          <div class="absolute right-4 bottom-4 z-10 flex items-center gap-2">
+            <button type="button" data-play aria-label="Play film" class={`${controlClass} w-9`}>
+              <Play className="h-4 w-4" aria-hidden="true" data-icon-play />
+              <Pause className="hidden h-4 w-4" aria-hidden="true" data-icon-pause />
+            </button>
+            <button type="button" data-restart aria-label="Replay film from start" class={`${controlClass} w-9`}>
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              data-mute
+              aria-label="Turn sound on"
+              class={`${controlClass} gap-1.5 px-3.5 text-xs font-medium`}
+            >
+              <span data-muted class="inline-flex items-center gap-1.5">
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Sound on</span>
+              </span>
+              <span data-unmuted class="hidden items-center gap-1.5">
+                <Volume2 className="h-3.5 w-3.5 text-[#00add8]" aria-hidden="true" />
+                <span>Mute</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div data-view="studio" hidden class="h-full w-full">
+          <img
+            src="/images/hydro-admin.webp"
+            alt="HydroGo v0.7.8 embedded Svelte 5 Admin Studio"
+            width="2000"
+            height="1069"
+            class="block h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 flex items-center justify-center bg-[#090d14]/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+          >
+            <a
+              href="/demo/"
+              class="pressable inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0b1220] shadow-xl hover:bg-zinc-100"
+            >
+              <span>Open interactive sandbox</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <EcosystemMarquee />
+  </div>
+</section>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
+  const video = stage?.querySelector<HTMLVideoElement>('[data-film]');
+  if (stage && video) {
+    const q = <T extends Element>(sel: string) => stage.querySelector<T>(sel);
+    const playBtn = q<HTMLButtonElement>('[data-play]');
+    const muteBtn = q<HTMLButtonElement>('[data-mute]');
+    const progress = q<HTMLElement>('[data-progress]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const syncPlaying = () => {
+      const playing = !video.paused;
+      q('[data-icon-play]')?.classList.toggle('hidden', playing);
+      q('[data-icon-pause]')?.classList.toggle('hidden', !playing);
+      playBtn?.setAttribute('aria-label', playing ? 'Pause film' : 'Play film');
+    };
+    const play = () => video.play().catch(syncPlaying);
+
+    video.addEventListener('play', syncPlaying);
+    video.addEventListener('pause', syncPlaying);
+    video.addEventListener('timeupdate', () => {
+      if (progress && video.duration) progress.style.width = `${(video.currentTime / video.duration) * 100}%`;
+    });
+    const toggle = () => (video.paused ? play() : video.pause());
+    video.addEventListener('click', toggle);
+    playBtn?.addEventListener('click', toggle);
+    q('[data-restart]')?.addEventListener('click', () => {
+      video.currentTime = 0;
+      play();
+    });
+    muteBtn?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      q('[data-muted]')?.classList.toggle('hidden', !video.muted);
+      q('[data-unmuted]')?.classList.toggle('hidden', video.muted);
+      q('[data-unmuted]')?.classList.toggle('inline-flex', !video.muted);
+      muteBtn.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Mute film');
+      if (!video.muted && video.paused) play();
+    });
+
+    for (const tab of stage.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.mode;
+        for (const t of stage.querySelectorAll('[data-mode]')) t.setAttribute('aria-selected', String(t === tab));
+        for (const v of stage.querySelectorAll<HTMLElement>('[data-view]')) v.hidden = v.dataset.view !== mode;
+        if (mode === 'film') play();
+        else video.pause();
+      });
+    }
+
+    if (!reduced) play();
+  }
+</script>

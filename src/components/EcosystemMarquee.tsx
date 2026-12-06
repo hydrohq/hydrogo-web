@@ -35,7 +35,7 @@ function Row({ hidden }: { hidden?: boolean }) {
           className="group/item inline-flex shrink-0 items-center gap-2.5 text-pb-hint transition-colors duration-200 hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white"
         >
           <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
-            <path d={icon.path} />
+            <use href={`#eco-${icon.slug}`} />
           </svg>
           <span className="whitespace-nowrap text-sm font-medium tracking-tight">{label}</span>
         </li>
@@ -50,6 +50,14 @@ export default function EcosystemMarquee() {
       <p className="text-center text-sm text-pb-hint dark:text-pb-dark-muted">
         Fits the stack you already run
       </p>
+      {/* Each logo path is written once and referenced by both rows. */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          {ITEMS.map(({ icon }) => (
+            <path key={icon.slug} id={`eco-${icon.slug}`} d={icon.path} />
+          ))}
+        </defs>
+      </svg>
       <div className="marquee mt-5">
         <div className="marquee-track">
           <Row />

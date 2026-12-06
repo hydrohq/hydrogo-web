@@ -81,10 +81,10 @@ export default function EnterpriseContact() {
         <div className="max-w-2xl">
           <div className="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true" />
-            <span>Open core &amp; commercial modules</span>
+            <span>Source-available core &amp; commercial modules</span>
           </div>
           <h2 className="mt-3 heading-balance text-3xl font-semibold tracking-[-0.035em] text-pb-text sm:text-4xl dark:text-white">
-            Open core. Commercial add-ons when you need them.
+            Source-available core. Commercial add-ons when you need them.
           </h2>
         </div>
 

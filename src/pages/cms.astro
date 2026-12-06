@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InstallTabs from '../components/InstallTabs';
+import InstallTabs from '../components/InstallTabs.astro';
 ---
 
 <BaseLayout
@@ -109,7 +109,7 @@ fields:
           Boot the Studio locally in 10 seconds
         </h2>
         <div class="mt-6">
-          <InstallTabs client:visible compact />
+          <InstallTabs compact />
         </div>
       </div>
     </section>

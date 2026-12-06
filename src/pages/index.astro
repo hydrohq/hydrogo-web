@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HydroHero from '../components/HydroHero';
+import HydroHero from '../components/HydroHero.astro';
 import StoryDeck from '../components/StoryDeck';
-import InstallTabs from '../components/InstallTabs';
+import InstallTabs from '../components/InstallTabs.astro';
 import RunnableApiExplorer from '../components/RunnableApiExplorer';
 import AgentWorkflowSection from '../components/AgentWorkflowSection';
 import EnterpriseContact from '../components/EnterpriseContact';
@@ -11,7 +11,7 @@ import UseCases from '../components/UseCases.astro';
 
 <BaseLayout>
   {/* 1. Centered Hero + 3-Tab Install Bar + Film / Studio */}
-  <HydroHero client:load />
+  <HydroHero />
 
   {/* 1b. Four starting points: the backend is general, the presets are the doors in */}
   <UseCases />
@@ -199,7 +199,7 @@ import UseCases from '../components/UseCases.astro';
         One Go binary, zero Node or PHP on the server. Boot locally in 10 seconds or deploy cleanly on Linux, Docker, or shared hosting.
       </p>
       <div class="mt-8">
-        <InstallTabs client:visible compact />
+        <InstallTabs compact />
       </div>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-pb-hint dark:text-pb-dark-muted">
         <a href="/docs" class="hover:text-[#0284c7] dark:hover:text-pb-cyan">Read the docs →</a>
