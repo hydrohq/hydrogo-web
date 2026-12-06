@@ -27,9 +27,9 @@ const TABS = [
     prefix: '$',
     icon: Container,
     command:
-      'docker run -p 8080:8080 -e HYDRO_DATABASE_DIALECT=postgres -e HYDRO_DATABASE_DSN="postgres://user:pass@host:5432/hydro" ghcr.io/hydrohq/hydrogo:latest serve',
+      'docker run -p 8080:8080 -e HYDRO_HTTP_ADDRESS=0.0.0.0:8080 -e HYDRO_DATABASE_DIALECT=postgres -e HYDRO_DATABASE_DSN="postgres://user:pass@host:5432/hydro" ghcr.io/hydrohq/hydrogo:latest serve',
     caption:
-      'Connect PostgreSQL with forced Row-Level Security (RLS) or MySQL/MariaDB. Migrations run embedded on boot.',
+      'Connect PostgreSQL with forced Row-Level Security (RLS) or MySQL/MariaDB. Run hydro migrate once on a new database before serving.',
   },
   {
     key: 'agent',
