@@ -8,6 +8,7 @@ const STATIC_ROUTES = [
   { path: '/cms', priority: '0.9', changefreq: 'weekly' },
   { path: '/commerce', priority: '0.9', changefreq: 'weekly' },
   { path: '/mcp', priority: '0.9', changefreq: 'weekly' },
+  { path: '/integrations', priority: '0.9', changefreq: 'weekly' },
   { path: '/security', priority: '0.8', changefreq: 'weekly' },
   { path: '/updates', priority: '0.8', changefreq: 'weekly' },
   { path: '/changelog', priority: '0.7', changefreq: 'weekly' },

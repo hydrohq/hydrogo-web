@@ -5,6 +5,7 @@ import { gettingStarted } from './getting-started';
 import { configuration } from './configuration';
 import { contentTypes } from './content-types';
 import { commerce } from './commerce';
+import { integrations } from './integrations';
 import { restApi } from './rest-api';
 import { adminGuide } from './admin-guide';
 import { frontends } from './frontends';
@@ -22,6 +23,7 @@ export const sections: DocSection[] = [
   configuration,
   contentTypes,
   commerce,
+  integrations,
   restApi,
   adminGuide,
   frontends,

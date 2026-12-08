@@ -104,8 +104,10 @@ export default function EnterpriseContact() {
             <ul className="mt-6 space-y-2.5 text-sm text-pb-text dark:text-zinc-200">
               <li>Single Go binary for SQLite WAL, PostgreSQL forced RLS &amp; MySQL / MariaDB</li>
               <li>OpenAPI 3.1 (<code className="font-mono text-[13px]">/api/v1/openapi.json</code>), SSE realtime &amp; <code className="font-mono text-[13px]">@hydrohq/client</code></li>
-              <li>Google, GitHub &amp; Apple OAuth2 (PKCE + JWT), Hooks/Cron &amp; S3/R2 storage</li>
-              <li>12 YAML presets, schema-driven tabs &amp; embedded Svelte 5 Studio</li>
+              <li>Google, GitHub, Apple, Discord, Microsoft OAuth2 + Generic OIDC discovery</li>
+              <li>Resend &amp; Postmark HTTP email, Slack/Discord/Telegram alerts, S3/R2 storage</li>
+              <li>12 YAML presets, 13-language Studio (including RTL) &amp; embedded Svelte 5 UI</li>
+              <li>Public MIT add-ons: <code className="font-mono text-[13px]">hydro-stripe</code>, <code className="font-mono text-[13px]">hydro-paddle</code>, <code className="font-mono text-[13px]">hydro-meilisearch</code></li>
               <li>Core commerce primitives: catalog, variants, atomic stock holds &amp; outbox</li>
               <li>
                 Native MCP (<code className="font-mono text-[13px]">stdio</code> &amp;{' '}
@@ -134,20 +136,26 @@ export default function EnterpriseContact() {
               <span className="font-mono text-xs text-pb-goblue dark:text-pb-cyan">Not in Core · Commercial</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-              Regional payment gateways, carrier webhooks, e-invoicing, and custom builds maintained separately by ArdaLabs.
+              Global enterprise compliance, logistics, and regional payment packs maintained separately by ArdaLabs.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-pb-text dark:text-zinc-200">
-              <li>PayTR, iyzico &amp; automated bank transfer reconciliation</li>
-              <li>Yurtiçi Kargo, Geliver shipping &amp; BizimHesap fiscal e-invoicing</li>
-              <li>SMS, IYS consent logging &amp; WhatsApp order notifications</li>
+              <li>SAML 2.0 SSO (Okta, Entra ID), SCIM 2.0 provisioning &amp; SIEM export (Splunk, Datadog)</li>
+              <li>Shippo multi-carrier (USPS/UPS/FedEx/DHL), Stripe Tax &amp; Xero accounting sync</li>
+              <li>Twilio global SMS/WhatsApp + Regional Pack: Turkey (PayTR, iyzico, Shopier, Geliver, BizimHesap)</li>
               <li>Private signed update gateway &amp; custom architecture rollouts</li>
             </ul>
-            <div className="mt-7">
+            <div className="mt-7 flex flex-wrap items-center gap-5">
               <a
                 href="#contact"
                 className="text-sm font-semibold text-pb-goblue hover:underline dark:text-pb-cyan"
               >
                 Jump to inquiry form ↓
+              </a>
+              <a
+                href="/integrations"
+                className="text-sm font-medium text-pb-hint hover:text-pb-goblue dark:text-pb-dark-muted dark:hover:text-pb-cyan"
+              >
+                Explore all integrations →
               </a>
             </div>
           </div>

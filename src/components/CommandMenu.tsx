@@ -17,6 +17,7 @@ const ITEMS: CommandItem[] = [
   { group: 'Product', label: 'AI Agents & Native MCP Server', hint: '/mcp', href: '/mcp' },
   { group: 'Product', label: 'Security Model & Forced Postgres RLS', hint: '/security', href: '/security' },
   { group: 'Product', label: 'Ed25519 Signed Auto-Updates & Rollback', hint: '/updates', href: '/updates' },
+  { group: 'Product', label: 'Integrations & Add-Ons (Stripe, Paddle, SAML, Shippo)', hint: '/integrations', href: '/integrations' },
   { group: 'Compare', label: 'HydroGo vs. WordPress + WooCommerce', hint: '/compare/wordpress-woocommerce', href: '/compare/wordpress-woocommerce' },
   { group: 'Compare', label: 'HydroGo vs. Strapi + Medusa', hint: '/compare/strapi-medusa', href: '/compare/strapi-medusa' },
   { group: 'Compare', label: 'HydroGo vs. PocketBase', hint: '/compare/pocketbase', href: '/compare/pocketbase' },
@@ -27,7 +28,7 @@ const ITEMS: CommandItem[] = [
   { group: 'Deploy', label: 'Deploy on DigitalOcean', hint: '/deploy/digitalocean', href: '/deploy/digitalocean' },
   { group: 'Deploy', label: 'Shared Hosting (CGI / FastCGI)', hint: '/deploy/shared-hosting-cgi', href: '/deploy/shared-hosting-cgi' },
   { group: 'Resources', label: 'Documentation', hint: '/docs', href: '/docs' },
-  { group: 'Resources', label: 'Engineering Notes (533-SKU Store, Rollbacks)', hint: '/blog', href: '/blog' },
+  { group: 'Resources', label: 'Engineering Notes (Commerce, Rollbacks, RLS)', hint: '/blog', href: '/blog' },
   { group: 'Resources', label: 'Release Changelog', hint: '/changelog', href: '/changelog' },
 ];
 
