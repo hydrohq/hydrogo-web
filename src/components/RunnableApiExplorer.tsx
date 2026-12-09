@@ -399,26 +399,26 @@ export default function RunnableApiExplorer() {
   return (
     <section
       id="api-explorer"
-      className="border-b border-pb-alt1 bg-white py-24 lg:py-28 dark:border-pb-dark-border dark:bg-pb-dark-surface"
+      className="border-b border-[#E4E4E7] bg-white py-20 lg:py-24 dark:border-[#26262A] dark:bg-[#09090B]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <div className="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true" />
+            <div className="ink-pill">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true" />
               <span>Live OpenAPI &amp; SSE</span>
             </div>
-            <h2 className="mt-3 heading-balance text-3xl font-semibold tracking-[-0.035em] text-pb-text sm:text-4xl dark:text-white">
+            <h2 className="mt-4 heading-balance text-3xl font-semibold tracking-[-0.035em] text-[#18181B] sm:text-[2.35rem] sm:leading-[1.1] dark:text-white">
               Inspect the API before installing a thing.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-pb-hint sm:text-[15px] dark:text-pb-dark-muted">
+            <p className="mt-3 text-sm leading-relaxed text-[#52525B] sm:text-[15px] dark:text-[#A1A1AA]">
               Every collection gets OpenAPI 3.1 docs, keyset cursor paging, relation expansion, SSE realtime streams, and typed{' '}
-              <code className="font-mono text-[13px] text-pb-text dark:text-zinc-200">@hydrohq/client</code> methods out of the box.
+              <code className="font-mono text-[13px] text-[#18181B] dark:text-zinc-200">@hydrohq/client</code> methods out of the box.
             </p>
           </div>
           <a
             href="/demo/"
-            className="text-xs font-semibold text-pb-goblue hover:underline dark:text-pb-cyan"
+            className="text-xs font-semibold text-[#0284c7] hover:underline dark:text-[#38bdf8]"
           >
             Edit live records in /demo →
           </a>
@@ -444,10 +444,10 @@ export default function RunnableApiExplorer() {
                     setLatencyMs(`${elapsed.toFixed(2)} ms`);
                     setRequestId(makeRequestId());
                   }}
-                  className={`w-full cursor-pointer rounded-xl border p-3.5 text-left transition-colors ${
+                  className={`w-full cursor-pointer rounded-xl border p-3.5 text-left transition-all ${
                     active
-                      ? 'border-[#0284c7] bg-sky-50/70 dark:border-pb-cyan/60 dark:bg-pb-dark-bg'
-                      : 'border-pb-alt1 bg-transparent hover:border-pb-alt2 hover:bg-pb-base/50 dark:border-pb-dark-border dark:hover:bg-pb-dark-bg/60'
+                      ? 'border-[#18181B] bg-[#FAFAFA] shadow-[0_8px_22px_-14px_rgba(24,24,27,0.18)] dark:border-white/30 dark:bg-[#111113]'
+                      : 'border-[#E4E4E7] bg-white hover:border-[#D4D4D8] hover:bg-[#FAFAFA]/60 dark:border-[#26262A] dark:bg-transparent dark:hover:bg-[#111113]/60'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -455,16 +455,16 @@ export default function RunnableApiExplorer() {
                       className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tracking-wide ${
                         ep.method === 'POST'
                           ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                          : 'bg-pb-goblue/12 text-pb-goblue dark:bg-pb-cyan/15 dark:text-pb-cyan'
+                          : 'bg-[#0284c7]/10 text-[#0284c7] dark:bg-[#38bdf8]/15 dark:text-[#38bdf8]'
                       }`}
                     >
                       {ep.method}
                     </span>
-                    <span className="truncate font-mono text-xs font-medium text-pb-text dark:text-zinc-100">
+                    <span className="truncate font-mono text-xs font-medium text-[#18181B] dark:text-zinc-100">
                       {ep.path}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs text-pb-hint dark:text-pb-dark-muted">
+                  <p className="mt-1.5 text-xs text-[#52525B] dark:text-[#A1A1AA]">
                     {ep.summary}
                   </p>
                 </button>
@@ -472,110 +472,112 @@ export default function RunnableApiExplorer() {
             })}
           </div>
 
-          {/* Right column: Dark terminal runner */}
+          {/* Right column: Dark terminal runner inside matching frosted double-bezel */}
           <div className="lg:col-span-7">
-            <div className="ink-card overflow-hidden bg-[#111113] text-zinc-100">
-              {/* Top request bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 sm:px-6">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="font-mono text-xs font-semibold text-[#31c4ea]">
-                    {selected.method}
-                  </span>
-                  <code className="truncate font-mono text-xs text-zinc-200">
-                    {selected.path}
-                  </code>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleRun}
-                  className="pressable inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-[#007699] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#00617E]"
-                >
-                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <span>Run Request</span>
-                </button>
-              </div>
-
-              {/* Status + Tab bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/[0.02] px-5 py-2.5 sm:px-6">
-                <div className="flex items-center gap-1" role="tablist" aria-label="Request output format">
-                  {(
-                    [
-                      { id: 'response', label: 'Response' },
-                      { id: 'curl', label: 'cURL' },
-                      { id: 'client', label: '@hydrohq/client' },
-                    ] as const
-                  ).map((tab) => {
-                    const isTabActive = activeTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isTabActive}
-                        onClick={() => {
-                          setActiveTab(tab.id);
-                          setCopied(false);
-                        }}
-                        className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11.5px] transition-colors ${
-                          isTabActive
-                            ? 'bg-white/12 font-semibold text-white'
-                            : 'text-zinc-400 hover:text-zinc-200'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
-                  <span className="inline-flex items-center gap-1.5 text-[#38bdf8]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8]" aria-hidden="true" />
-                    HTTP 200
-                  </span>
-                  <span key={runCount} className="tabular-nums text-zinc-300">
-                    {latencyMs}
-                  </span>
-                  {syncedDemo && (
-                    <span className="hidden rounded bg-[#31c4ea]/15 px-1.5 py-0.5 text-[10px] text-[#31c4ea] sm:inline">
-                      Synced with /demo
+            <div className="rounded-[22px] border border-[#E4E4E7] bg-[#FAFAFA] p-2 shadow-[0_20px_48px_-24px_rgba(24,24,27,0.18)] dark:border-[#26262A] dark:bg-[#18181B]/75">
+              <div className="overflow-hidden rounded-[14px] border border-white/10 bg-[#0C0D10] text-zinc-100">
+                {/* Top request bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 sm:px-6">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="font-mono text-xs font-semibold text-[#38bdf8]">
+                      {selected.method}
                     </span>
-                  )}
+                    <code className="truncate font-mono text-xs text-zinc-200">
+                      {selected.path}
+                    </code>
+                  </div>
                   <button
                     type="button"
-                    onClick={handleCopy}
-                    aria-label={`Copy ${activeTab} snippet`}
-                    className="pressable inline-flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                    onClick={handleRun}
+                    className="pressable inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#09090B] transition-colors hover:bg-zinc-200"
                   >
-                    {copied ? (
-                      <>
-                        <Check className="h-3 w-3 text-[#31c4ea]" aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3 w-3" aria-hidden="true" />
-                        <span>Copy</span>
-                      </>
-                    )}
+                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    <span>Run Request</span>
                   </button>
                 </div>
-              </div>
 
-              {/* Code body */}
-              <div className="max-h-[410px] min-h-[320px] overflow-auto p-5 sm:p-6">
-                <pre className="bg-transparent p-0 font-mono text-[12.5px] leading-[1.7] text-zinc-200">
-                  <code
-                    className={`language-${activeContent.lang}`}
-                    dangerouslySetInnerHTML={{ __html: highlighted }}
-                  />
-                </pre>
-              </div>
+                {/* Status + Tab bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/[0.02] px-5 py-2.5 sm:px-6">
+                  <div className="flex items-center gap-1" role="tablist" aria-label="Request output format">
+                    {(
+                      [
+                        { id: 'response', label: 'Response' },
+                        { id: 'curl', label: 'cURL' },
+                        { id: 'client', label: '@hydrohq/client' },
+                      ] as const
+                    ).map((tab) => {
+                      const isTabActive = activeTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isTabActive}
+                          onClick={() => {
+                            setActiveTab(tab.id);
+                            setCopied(false);
+                          }}
+                          className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11.5px] transition-colors ${
+                            isTabActive
+                              ? 'bg-white/12 font-semibold text-white'
+                              : 'text-zinc-400 hover:text-zinc-200'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
 
-              {/* Footer metadata */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-2.5 font-mono text-[11px] text-zinc-500 sm:px-6">
-                <span>x-request-id: {requestId}</span>
-                <span>OpenAPI 3.1: /api/v1/openapi.json</span>
+                  <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
+                    <span className="inline-flex items-center gap-1.5 text-[#38bdf8]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8]" aria-hidden="true" />
+                      HTTP 200
+                    </span>
+                    <span key={runCount} className="tabular-nums text-zinc-300">
+                      {latencyMs}
+                    </span>
+                    {syncedDemo && (
+                      <span className="hidden rounded bg-[#38bdf8]/15 px-1.5 py-0.5 text-[10px] text-[#38bdf8] sm:inline">
+                        Synced with /demo
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      aria-label={`Copy ${activeTab} snippet`}
+                      className="pressable inline-flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3 w-3 text-[#38bdf8]" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Code body */}
+                <div className="max-h-[410px] min-h-[320px] overflow-auto p-5 sm:p-6">
+                  <pre className="bg-transparent p-0 font-mono text-[12.5px] leading-[1.7] text-zinc-200">
+                    <code
+                      className={`language-${activeContent.lang}`}
+                      dangerouslySetInnerHTML={{ __html: highlighted }}
+                    />
+                  </pre>
+                </div>
+
+                {/* Footer metadata */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-2.5 font-mono text-[11px] text-zinc-500 sm:px-6">
+                  <span>x-request-id: {requestId}</span>
+                  <span>OpenAPI 3.1: /api/v1/openapi.json</span>
+                </div>
               </div>
             </div>
           </div>

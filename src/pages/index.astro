@@ -8,14 +8,18 @@ import RunnableApiExplorer from '../components/RunnableApiExplorer';
 import AgentWorkflowSection from '../components/AgentWorkflowSection';
 import EnterpriseContact from '../components/EnterpriseContact';
 import UseCases from '../components/UseCases.astro';
+import '../styles/scrollcraft.css';
+import '../styles/home-scrollcraft.css';
 ---
 
 <BaseLayout>
-  {/* 1. Centered Hero + 2-Tab Film/Studio Dock + Atmospheric Background */}
+  <div data-sc-root>
+    <div data-sc-progress aria-hidden="true"></div>
+    {/* 1. Centered Hero + 2-Tab Film/Studio Dock + Atmospheric Background */}
   <HeroShowcase client:load />
 
   {/* 1a. Stack ecosystem marquee */}
-  <div class="border-b border-pb-alt1 bg-white py-10 dark:border-pb-dark-border dark:bg-[#09090B]">
+  <div class="border-b border-[#E4E4E7] bg-[#FAFAFA] py-10 dark:border-[#26262A] dark:bg-[#111113]">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 [&>div]:mt-0">
       <EcosystemMarquee />
     </div>
@@ -36,81 +40,82 @@ import UseCases from '../components/UseCases.astro';
   {/* 5. Side-by-Side Comparison Matrix + Hardware Footprint & Trust */}
   <section
     id="why-declarative"
-    class="border-b border-pb-alt1 bg-white py-20 lg:py-24 dark:border-pb-dark-border dark:bg-pb-dark-surface"
+    data-sc-act="flow"
+    class="border-b border-[#E4E4E7] bg-white py-20 lg:py-24 dark:border-[#26262A] dark:bg-[#09090B]"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
-          <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true"></span>
+          <div class="ink-pill">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
             <span>Why HydroGo</span>
           </div>
-          <h2 class="mt-3 heading-balance text-3xl font-semibold tracking-[-0.035em] text-pb-text sm:text-4xl dark:text-white">
+          <h2 class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.035em] text-[#18181B] sm:text-[2.35rem] sm:leading-[1.1] dark:text-white">
             Six services, twenty plugins — or one binary.
           </h2>
         </div>
         <a
           href="/compare"
-          class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[#0284c7] hover:underline dark:text-pb-cyan"
+          class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[#0284c7] hover:underline dark:text-[#38bdf8]"
         >
           <span>See all 5 honest comparisons</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <div class="ink-card mt-10 overflow-x-auto bg-pb-bg dark:bg-pb-dark-bg">
+      <div class="mt-10 overflow-x-auto rounded-2xl border border-[#E4E4E7] bg-white shadow-[0_14px_38px_-24px_rgba(24,24,27,0.10)] dark:border-[#26262A] dark:bg-[#111113]" data-sc-in>
         <table class="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
-            <tr class="border-b border-pb-alt1 bg-pb-base font-mono text-xs uppercase tracking-[0.1em] text-pb-hint dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-pb-dark-muted">
+            <tr class="border-b border-[#E4E4E7] bg-[#FAFAFA] font-mono text-xs uppercase tracking-[0.1em] text-[#52525B] dark:border-[#26262A] dark:bg-[#18181B]/60 dark:text-[#A1A1AA]">
               <th class="px-6 py-4 font-semibold w-1/4">Capability</th>
               <th class="px-6 py-4 font-semibold w-[37.5%]">Multi-Service / Plugin Stack</th>
-              <th class="px-6 py-4 font-semibold text-[#0284c7] w-[37.5%] dark:text-pb-cyan">HydroGo Binary</th>
+              <th class="px-6 py-4 font-semibold text-[#0284c7] w-[37.5%] dark:text-[#38bdf8]">HydroGo Binary</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-pb-alt1 dark:divide-pb-dark-border">
-            <tr class="bg-white/70 dark:bg-transparent">
-              <td class="px-6 py-4 font-medium text-pb-text dark:text-white">Schema changes</td>
-              <td class="px-6 py-4 text-pb-hint dark:text-pb-dark-muted">
+          <tbody class="divide-y divide-[#E4E4E7] dark:divide-[#26262A]">
+            <tr class="bg-[#FAFAFA]/60 dark:bg-white/[0.02]">
+              <td class="px-6 py-4 font-medium text-[#18181B] dark:text-white">Schema changes</td>
+              <td class="px-6 py-4 text-[#52525B] dark:text-[#A1A1AA]">
                 <span class="font-mono text-xs mr-1.5 opacity-70">✕</span> Edit structs or code, run migration, rebuild &amp; redeploy container
               </td>
-              <td class="px-6 py-4 text-pb-text dark:text-zinc-200">
-                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-pb-cyan">✓</span> Declare YAML or click Studio — tables &amp; OpenAPI routes update live
+              <td class="px-6 py-4 text-[#18181B] dark:text-zinc-200">
+                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Declare YAML or click Studio — tables &amp; OpenAPI routes update live
               </td>
             </tr>
             <tr>
-              <td class="px-6 py-4 font-medium text-pb-text dark:text-white">CMS + E-Commerce</td>
-              <td class="px-6 py-4 text-pb-hint dark:text-pb-dark-muted">
+              <td class="px-6 py-4 font-medium text-[#18181B] dark:text-white">CMS + E-Commerce</td>
+              <td class="px-6 py-4 text-[#52525B] dark:text-[#A1A1AA]">
                 <span class="font-mono text-xs mr-1.5 opacity-70">✕</span> Run a separate CMS and commerce stack, or a long list of WordPress plugins
               </td>
-              <td class="px-6 py-4 text-pb-text dark:text-zinc-200">
-                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-pb-cyan">✓</span> Unified Admin Studio: content, SKUs, variant pricing &amp; stock holds together
+              <td class="px-6 py-4 text-[#18181B] dark:text-zinc-200">
+                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Unified Admin Studio: content, SKUs, variant pricing &amp; stock holds together
               </td>
             </tr>
-            <tr class="bg-white/70 dark:bg-transparent">
-              <td class="px-6 py-4 font-medium text-pb-text dark:text-white">Local evaluation</td>
-              <td class="px-6 py-4 text-pb-hint dark:text-pb-dark-muted">
+            <tr class="bg-[#FAFAFA]/60 dark:bg-white/[0.02]">
+              <td class="px-6 py-4 font-medium text-[#18181B] dark:text-white">Local evaluation</td>
+              <td class="px-6 py-4 text-[#52525B] dark:text-[#A1A1AA]">
                 <span class="font-mono text-xs mr-1.5 opacity-70">✕</span> Docker Compose + Node + Postgres + env ceremony
               </td>
-              <td class="px-6 py-4 text-pb-text dark:text-zinc-200">
-                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-pb-cyan">✓</span> Run <code class="font-mono text-xs">hydro serve</code> anywhere in 10 seconds with SQLite WAL
+              <td class="px-6 py-4 text-[#18181B] dark:text-zinc-200">
+                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Run <code class="font-mono text-xs">hydro serve</code> anywhere in 10 seconds with SQLite WAL
               </td>
             </tr>
             <tr>
-              <td class="px-6 py-4 font-medium text-pb-text dark:text-white">AI coding agents</td>
-              <td class="px-6 py-4 text-pb-hint dark:text-pb-dark-muted">
+              <td class="px-6 py-4 font-medium text-[#18181B] dark:text-white">AI coding agents</td>
+              <td class="px-6 py-4 text-[#52525B] dark:text-[#A1A1AA]">
                 <span class="font-mono text-xs mr-1.5 opacity-70">✕</span> Agents grep source files or require community wrappers
               </td>
-              <td class="px-6 py-4 text-pb-text dark:text-zinc-200">
-                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-pb-cyan">✓</span> Built-in MCP server (stdio &amp; HTTP) with OAuth 2.1 &amp; audit trail
+              <td class="px-6 py-4 text-[#18181B] dark:text-zinc-200">
+                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Built-in MCP server (stdio &amp; HTTP) with OAuth 2.1 &amp; audit trail
               </td>
             </tr>
-            <tr class="bg-white/70 dark:bg-transparent">
-              <td class="px-6 py-4 font-medium text-pb-text dark:text-white">Upgrades</td>
-              <td class="px-6 py-4 text-pb-hint dark:text-pb-dark-muted">
+            <tr class="bg-[#FAFAFA]/60 dark:bg-white/[0.02]">
+              <td class="px-6 py-4 font-medium text-[#18181B] dark:text-white">Upgrades</td>
+              <td class="px-6 py-4 text-[#52525B] dark:text-[#A1A1AA]">
                 <span class="font-mono text-xs mr-1.5 opacity-70">✕</span> Hope plugin updates or multi-container rolls stay healthy
               </td>
-              <td class="px-6 py-4 text-pb-text dark:text-zinc-200">
-                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-pb-cyan">✓</span> Ed25519-signed release + migration gate + automatic 60s rollback
+              <td class="px-6 py-4 text-[#18181B] dark:text-zinc-200">
+                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Ed25519-signed release + migration gate + automatic 60s rollback
               </td>
             </tr>
           </tbody>
@@ -118,75 +123,75 @@ import UseCases from '../components/UseCases.astro';
       </div>
 
       {/* Measured Footprint + 3 Trust Pillars */}
-      <dl id="benchmarks" class="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-b border-pb-alt1 py-12 lg:grid-cols-4 dark:border-pb-dark-border">
+      <dl id="benchmarks" class="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-b border-[#E4E4E7] py-12 lg:grid-cols-4 dark:border-[#26262A]">
         <div>
-          <dt class="font-mono text-3xl font-semibold tracking-[-0.03em] text-pb-text tabular-nums sm:text-4xl dark:text-white">
-            0.48 ms
+          <dt class="font-mono text-3xl font-semibold tracking-[-0.03em] text-[#18181B] tabular-nums sm:text-4xl dark:text-white">
+            <span data-sc-count="0.00 0.48" data-sc-count-ms="1000">0.48</span> ms
           </dt>
-          <dd class="mt-2 text-sm text-pb-hint dark:text-pb-dark-muted">
+          <dd class="mt-2 text-sm text-[#52525B] dark:text-[#A1A1AA]">
             p95 cached read latency
           </dd>
         </div>
 
         <div>
-          <dt class="font-mono text-3xl font-semibold tracking-[-0.03em] text-pb-text tabular-nums sm:text-4xl dark:text-white">
-            5,581/s
+          <dt class="font-mono text-3xl font-semibold tracking-[-0.03em] text-[#18181B] tabular-nums sm:text-4xl dark:text-white">
+            <span data-sc-count="0 5,581" data-sc-count-ms="1100">5,581</span>/s
           </dt>
-          <dd class="mt-2 text-sm text-pb-hint dark:text-pb-dark-muted">
+          <dd class="mt-2 text-sm text-[#52525B] dark:text-[#A1A1AA]">
             sustained req/s on Postgres 16
           </dd>
         </div>
 
         <div>
-          <dt class="font-mono text-3xl font-semibold tracking-[-0.03em] text-pb-text tabular-nums sm:text-4xl dark:text-white">
-            105 MB
+          <dt class="font-mono text-3xl font-semibold tracking-[-0.03em] text-[#18181B] tabular-nums sm:text-4xl dark:text-white">
+            <span data-sc-count="0 105" data-sc-count-ms="1000">105</span> MB
           </dt>
-          <dd class="mt-2 text-sm text-pb-hint dark:text-pb-dark-muted">
+          <dd class="mt-2 text-sm text-[#52525B] dark:text-[#A1A1AA]">
             idle ARM64 RSS with Studio
           </dd>
         </div>
 
         <div>
-          <dt class="font-mono text-3xl font-semibold tracking-[-0.03em] text-[#0284c7] tabular-nums sm:text-4xl dark:text-pb-cyan">
-            60s
+          <dt class="font-mono text-3xl font-semibold tracking-[-0.03em] text-[#0284c7] tabular-nums sm:text-4xl dark:text-[#38bdf8]">
+            <span data-sc-count="0 60" data-sc-count-ms="900">60</span>s
           </dt>
-          <dd class="mt-2 text-sm text-pb-hint dark:text-pb-dark-muted">
+          <dd class="mt-2 text-sm text-[#52525B] dark:text-[#A1A1AA]">
             startup health auto-rollback
           </dd>
         </div>
       </dl>
 
-      <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+      <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3" data-sc-in data-sc-stagger="70">
         <div>
-          <div class="font-mono text-xs font-semibold text-[#0284c7] dark:text-pb-cyan">License</div>
-          <h3 class="mt-1.5 text-base font-semibold text-pb-text dark:text-white">PolyForm Shield 1.0.0</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+          <div class="font-mono text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8]">License</div>
+          <h3 class="mt-1.5 text-base font-semibold text-[#18181B] dark:text-white">PolyForm Shield 1.0.0</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
             Free to self-host, build client storefronts, and distribute apps. Only reselling HydroGo itself as a hosted competitor is restricted.
           </p>
         </div>
         <div>
-          <div class="font-mono text-xs font-semibold text-[#0284c7] dark:text-pb-cyan">Privacy</div>
-          <h3 class="mt-1.5 text-base font-semibold text-pb-text dark:text-white">Zero telemetry by default</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+          <div class="font-mono text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8]">Privacy</div>
+          <h3 class="mt-1.5 text-base font-semibold text-[#18181B] dark:text-white">Zero telemetry by default</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
             Strictly opt-in with live JSON payload preview inside Admin Studio and one-click deletion of prior records.
           </p>
         </div>
         <div>
-          <div class="font-mono text-xs font-semibold text-[#0284c7] dark:text-pb-cyan">Sovereignty</div>
-          <h3 class="mt-1.5 text-base font-semibold text-pb-text dark:text-white">Your DB, your disk, exit anytime</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+          <div class="font-mono text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8]">Sovereignty</div>
+          <h3 class="mt-1.5 text-base font-semibold text-[#18181B] dark:text-white">Your DB, your disk, exit anytime</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
             Plain SQLite/Postgres schemas, standard JSON REST, and signed <code class="font-mono text-xs">hydro backup</code> archives — zero lock-in.
           </p>
         </div>
       </div>
 
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-pb-alt1 pt-6 text-xs text-pb-hint dark:border-pb-dark-border dark:text-pb-dark-muted">
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E4E7] pt-6 text-xs text-[#52525B] dark:border-[#26262A] dark:text-[#A1A1AA]">
         <p>
           Measured on Oracle Linux ARM64 (2 vCPU) · SQLite WAL, PostgreSQL, MySQL / MariaDB · Works with any frontend.
         </p>
         <a
           href="/docs/reliability/engineering-guarantees"
-          class="font-medium text-[#0284c7] hover:underline dark:text-pb-cyan"
+          class="font-medium text-[#0284c7] hover:underline dark:text-[#38bdf8]"
         >
           Full benchmark report →
         </a>
@@ -198,23 +203,53 @@ import UseCases from '../components/UseCases.astro';
   <EnterpriseContact client:visible />
 
   {/* 7. Closing Install Band */}
-  <section class="border-t border-pb-alt1 bg-white py-20 lg:py-24 dark:border-pb-dark-border dark:bg-pb-dark-surface">
-    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <h2 class="heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-[2.6rem] sm:leading-[1.06] dark:text-white">
+  <section class="relative overflow-hidden bg-white py-20 lg:py-28 dark:bg-[#09090B]">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] sm:h-[340px]"
+    >
+      <img
+        src="/images/hero-nexora-horizon.webp"
+        alt=""
+        width={1344}
+        height={756}
+        class="h-full w-full object-cover object-bottom opacity-35 dark:opacity-15"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-white via-white/75 to-transparent dark:from-[#09090B] dark:via-[#09090B]/80 dark:to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6" data-sc-in data-sc-stagger="60">
+      <h2 class="heading-balance text-3xl font-semibold tracking-[-0.04em] text-[#18181B] sm:text-[2.6rem] sm:leading-[1.06] dark:text-white">
         Run it yourself, or hand it to your agent.
       </h2>
-      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-pb-hint sm:text-base dark:text-pb-dark-muted">
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#52525B] sm:text-base dark:text-[#A1A1AA]">
         One Go binary, zero Node or PHP on the server. Boot locally in 10 seconds or deploy cleanly on Linux, Docker, or shared hosting.
       </p>
       <div class="mt-8">
         <InstallTabs compact />
       </div>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-pb-hint dark:text-pb-dark-muted">
-        <a href="/integrations" class="hover:text-[#0284c7] dark:hover:text-pb-cyan">Explore integrations →</a>
-        <a href="/docs" class="hover:text-[#0284c7] dark:hover:text-pb-cyan">Read the docs →</a>
-        <a href="/blog" class="hover:text-[#0284c7] dark:hover:text-pb-cyan">Engineering notes →</a>
-        <a href="/changelog" class="hover:text-[#0284c7] dark:hover:text-pb-cyan">Release changelog →</a>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+        <a href="/integrations" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8]">Explore integrations →</a>
+        <a href="/docs" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8]">Read the docs →</a>
+        <a href="/blog" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8]">Engineering notes →</a>
+        <a href="/changelog" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8]">Release changelog →</a>
       </div>
     </div>
   </section>
+  </div>
+
+  <script is:inline src="/vendor/scrollcraft.js"></script>
+  <script is:inline>
+    (function () {
+      var root = document.querySelector('[data-sc-root]');
+      if (!root || !window.ScrollCraft) return;
+      var inst = window.ScrollCraft.mount(root);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          inst.layout();
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

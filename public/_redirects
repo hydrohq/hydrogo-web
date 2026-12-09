@@ -1,3 +1,4 @@
 /docs/frontends/sveltekit-starter /docs/frontends/ssr-frontends 301
+/blog/running-533-sku-store-single-go-binary /blog/running-production-commerce-single-go-binary 301
 /demo/* /demo/index.html 200
 /compare/laravel-go /compare/go-frameworks 301

@@ -133,7 +133,7 @@ HydroGo is a single-binary application engine written in Go, licensed under Poly
 - [Signed Auto-Updates](https://hydrogo.dev/updates): Ed25519 manifest checks, migration gate, 60s readiness rollback.
 - [Compare Stacks](https://hydrogo.dev/compare): Honest comparisons vs. WordPress + Woo, Strapi + Medusa, PocketBase, Payload, code-first Go frameworks.
 - [Deploy Guides](https://hydrogo.dev/deploy): Hetzner, Oracle ARM64, DigitalOcean, Shared Hosting (CGI/FastCGI).
-- [Engineering Notes](https://hydrogo.dev/blog): Real-world 533-SKU store notes and self-update internals.
+- [Engineering Notes](https://hydrogo.dev/blog): Production commerce notes, self-update internals, and database isolation.
 - [HydroGo Documentation](https://hydrogo.dev/docs): Full developer guide and API documentation.
 - [GitHub](https://github.com/hydrohq/hydrogo): Source repository.
 - [Arda Labs Studio](https://ardalabs.dev/): Engineering studio and creator of HydroGo.

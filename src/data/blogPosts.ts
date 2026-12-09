@@ -18,26 +18,26 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: 'running-533-sku-store-single-go-binary',
-    title: 'Running a 533-SKU live e-commerce store on a single Go binary',
+    slug: 'running-production-commerce-single-go-binary',
+    title: 'Running a multi-variant e-commerce store on a single Go binary',
     excerpt:
       'What actually breaks (and what disappears) when you replace PHP plugins, separate commerce servers, and Redis fleets with one Go binary + Postgres RLS.',
     date: 'December 2, 2026',
     readTime: '6 min read',
-    author: 'Arda Ozyildirim',
+    author: 'HydroGo Engineering',
     category: 'Production Notes',
     sections: [
       {
         heading: 'Why we tested HydroGo against real money before marketing it',
         paragraphs: [
-          'Most headless CMS projects look fast in synthetic hello-world benchmarks, then fall apart when an actual store combines 533 variant SKUs, conditional shipping rules, payment gateway callbacks, and ad-burst checkout traffic.',
-          'For BEYOND Leather, we ran HydroGo in front of real orders on an Oracle ARM64 instance paired with PostgreSQL 16 and a SvelteKit storefront. Instead of splitting CMS pages into one service and products into another, everything runs inside one static Go binary.',
+          'Most headless CMS projects look fast in synthetic hello-world benchmarks, then fall apart when an actual store combines 500+ variant SKUs, conditional shipping rules, payment gateway callbacks, and ad-burst checkout traffic.',
+          'In production, we ran HydroGo in front of real orders on a Linux ARM64 instance paired with PostgreSQL 16 and a SvelteKit storefront. Instead of splitting CMS pages into one service and products into another, everything runs inside one static Go binary.',
         ],
       },
       {
         heading: 'Variant resolution without fragile ad-hoc overrides',
         paragraphs: [
-          'Real catalogs rarely price every SKU independently. A belt might sell across 10 waist sizes and 12 interchangeable buckles, where default variants inherit base_price and only specific upgrades override it.',
+          'Real catalogs rarely price every SKU independently. A single product often spans dozens of size and finish combinations, where default variants inherit base_price and only specific upgrades override it.',
           'We learned early that treating zero as an explicit override breaks pricing silently. HydroGo falls back cleanly to base_price whenever price_override is null or 0, and warns operators directly in the Product Editor if specific variants carry custom prices.',
         ],
         code: `# Declarative collection + commerce schema in one project
@@ -64,7 +64,7 @@ content-types/
       'Self-updating a production CMS shouldn’t leave operators SSHing in at 3 a.m. A walkthrough of signature verification, pre-update migration guards, and readiness rollbacks.',
     date: 'December 2, 2026',
     readTime: '5 min read',
-    author: 'Arda Ozyildirim',
+    author: 'HydroGo Engineering',
     category: 'Architecture',
     sections: [
       {
@@ -103,7 +103,7 @@ content-types/
       'Why forcing Docker + PostgreSQL on every developer evaluation kills adoption — and how HydroGo keeps both SQLite simplicity and enterprise Postgres isolation in one schema layer.',
     date: 'December 1, 2026',
     readTime: '4 min read',
-    author: 'Arda Ozyildirim',
+    author: 'HydroGo Engineering',
     category: 'Databases',
     sections: [
       {

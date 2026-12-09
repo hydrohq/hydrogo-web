@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -12,37 +12,19 @@ import {
   VolumeX,
 } from 'lucide-react';
 
-type WorkspaceTab = 'film' | 'studio';
+type WorkspaceTab = 'studio' | 'film';
 
 const QUICK_INSTALL_CMD =
   'curl -fsSL https://hydrogo.dev/install.sh | sh && hydro new mysite && cd mysite && hydro serve';
 
-function GitHubIcon({ className = 'h-4 w-4' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 2.88-.39c.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-    </svg>
-  );
-}
-
 export default function HeroShowcase() {
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('film');
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>('studio');
   const [copied, setCopied] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    v.muted = true;
-    v.play()
-      .then(() => setIsPlaying(true))
-      .catch(() => {});
-  }, []);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(QUICK_INSTALL_CMD).catch(() => {});
@@ -55,6 +37,24 @@ export default function HeroShowcase() {
     const v = videoRef.current;
     if (!v) return;
     if (next === 'film') {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  };
+
+  const handleHeroPlayClick = () => {
+    const v = videoRef.current;
+    if (activeTab !== 'film') {
+      setActiveTab('film');
+      if (v) {
+        v.muted = true;
+        v.play().catch(() => {});
+      }
+      return;
+    }
+    if (!v) return;
+    if (v.paused) {
       v.play().catch(() => {});
     } else {
       v.pause();
@@ -89,234 +89,245 @@ export default function HeroShowcase() {
   };
 
   return (
-    <section className="relative overflow-x-clip border-b border-pb-alt1 bg-white pt-14 pb-16 sm:pt-20 sm:pb-20 dark:border-pb-dark-border dark:bg-[#09090B]">
-      {/* Luminous Go-blue atmospheric backdrop behind hero, dock, and showcase window */}
+    <section className="relative overflow-x-clip border-b border-[#E4E4E7] bg-white pt-12 pb-0 sm:pt-16 dark:border-[#26262A] dark:bg-[#09090B]">
+      {/* Painterly Nexora-style coastal forest horizon anchored across the lower half */}
       <div
         aria-hidden="true"
-        className="hero-mist pointer-events-none absolute inset-x-0 top-[96px] h-[680px]"
-      />
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[380px] sm:h-[480px] lg:h-[540px]"
+      >
+        <img
+          src="/images/hero-nexora-horizon.webp"
+          alt=""
+          width={1344}
+          height={756}
+          className="h-full w-full object-cover object-bottom dark:opacity-25 dark:brightness-75"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/35 to-transparent dark:from-[#09090B] dark:via-[#09090B]/60 dark:to-transparent" />
+      </div>
 
-      <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
-        <h1 className="mx-auto max-w-3xl text-[clamp(2.55rem,5.4vw,4.35rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[#18181B] dark:text-white">
-          The open backend
-          <span className="block text-[#0284c7] dark:text-[#38bdf8]">for humans and AI.</span>
+      <div className="relative z-10 mx-auto max-w-6xl px-4 text-center sm:px-6">
+        {/* Minimal Announcement Pill */}
+        <a
+          href="/changelog"
+          className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white/95 px-3.5 py-1 text-[12px] font-medium text-[#52525B] shadow-sm transition-colors hover:border-[#D4D4D8] hover:text-[#18181B] dark:border-[#26262A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-white"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true" />
+          <span>v0.8.0 · Single-binary Go backend &amp; CMS</span>
+        </a>
+
+        {/* Unified Geist Headline */}
+        <h1 className="heading-balance mx-auto mt-6 max-w-4xl text-[clamp(2.35rem,5.2vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.042em] text-[#18181B] dark:text-white">
+          Your whole backend in one Go binary.
+          <span className="block text-[#52525B] dark:text-[#A1A1AA]">With a real CMS built in.</span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-[1.6] text-[#52525B] sm:text-[18px] dark:text-[#A1A1AA]">
-          Start with a single Go binary, then turn on CMS, Commerce, Auth, and MCP as modules for
-          each project. Everything stays in SQLite, Postgres or MySQL — zero vendor lock-in.
+        <p className="mx-auto mt-5 max-w-[54ch] text-[15.5px] leading-[1.6] text-[#52525B] sm:text-[17px] dark:text-[#A1A1AA]">
+          Auth, REST API, embedded Svelte 5 Admin Studio, PostgreSQL row-level security, and native MCP. Start in 10
+          seconds on SQLite or scale on Postgres and MySQL.
         </p>
 
-        {/* Dual Pill CTAs */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        {/* Nexora CTA Pair: Primary Dark Pill + Circular Play Button */}
+        <div className="mt-7 flex items-center justify-center gap-3">
           <a
             href="/docs/getting-started/install"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#18181B] px-6 text-[14.5px] font-medium text-white shadow-[0_4px_14px_rgba(24,24,27,0.16)] transition-all hover:-translate-y-[1px] hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-zinc-200"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#18181B] px-6 text-[14.5px] font-medium text-white shadow-[0_6px_18px_rgba(24,24,27,0.16)] transition-all hover:-translate-y-[1px] hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-zinc-200"
           >
             <Download className="h-4 w-4 opacity-90" />
             <span>Download v0.8.0</span>
           </a>
-          <a
-            href="https://github.com/hydrohq/hydrogo"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-6 text-[14.5px] font-medium text-[#18181B] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all hover:-translate-y-[1px] hover:border-[#D4D4D8] hover:bg-[#FAFAFA] dark:border-[#26262A] dark:bg-[#111113] dark:text-white dark:hover:border-[#3F3F46] dark:hover:bg-[#18181B]"
+
+          <button
+            type="button"
+            onClick={handleHeroPlayClick}
+            aria-label={activeTab === 'film' && isPlaying ? 'Pause launch film' : 'Watch 16-second launch film'}
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] shadow-[0_4px_14px_rgba(24,24,27,0.08)] transition-all hover:-translate-y-[1px] hover:border-[#D4D4D8] dark:border-[#26262A] dark:bg-[#111113] dark:text-white dark:hover:border-[#3F3F46]"
           >
-            <GitHubIcon className="h-4 w-4" />
-            <span>Star on GitHub</span>
-          </a>
+            {activeTab === 'film' && isPlaying ? (
+              <Pause className="h-4 w-4" />
+            ) : (
+              <Play className="ml-0.5 h-4 w-4 fill-current" />
+            )}
+          </button>
         </div>
 
-        <p className="mt-3.5 text-[12.5px] text-[#71717A] dark:text-[#A1A1AA]">
-          Single binary for macOS, Linux &amp; Windows · 13-language Admin Studio.{' '}
-          <a
-            href="/demo/"
-            className="font-medium text-[#0284c7] underline underline-offset-2 hover:text-[#0369a1] dark:text-[#38bdf8] dark:hover:text-[#7dd3fc]"
-          >
-            Open live sandbox
-          </a>
-        </p>
-
-        {/* Always-visible Quick Install bar */}
-        <div className="mx-auto mt-5 flex max-w-2xl items-center justify-between gap-3 rounded-2xl border border-[#E4E4E7] bg-white/95 px-4 py-2.5 text-left shadow-xs backdrop-blur dark:border-[#26262A] dark:bg-[#111113]">
-          <code className="truncate font-mono text-[12.5px] text-[#18181B] dark:text-zinc-100">
+        {/* Quiet 1-line install pill + GitHub / Sandbox links */}
+        <div className="mx-auto mt-5 flex max-w-xl items-center justify-between gap-2 rounded-full border border-[#E4E4E7]/90 bg-white/85 px-4 py-1.5 text-left shadow-sm backdrop-blur-sm dark:border-[#26262A] dark:bg-[#111113]/90">
+          <code className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-[#18181B] dark:text-zinc-200">
+            <span className="mr-1.5 select-none text-[#0284c7] dark:text-[#38bdf8]">$</span>
             {QUICK_INSTALL_CMD}
           </code>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#EBF7FB] px-3 py-1 text-[12px] font-medium text-[#007699] transition-colors hover:bg-[#BCE7F5]/60 dark:bg-[#18181B] dark:text-[#38bdf8] dark:ring-1 dark:ring-[#26262A] dark:hover:bg-[#27272A]"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#F4F4F5] px-2.5 py-0.5 text-[11px] font-medium text-[#18181B] transition-colors hover:bg-[#E4E4E7] dark:bg-[#18181B] dark:text-zinc-200 dark:hover:bg-[#27272A]"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5" />
-                Copied
+                <Check className="h-3 w-3 text-[#0284c7] dark:text-[#38bdf8]" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" />
-                Copy
+                <Copy className="h-3 w-3" />
+                <span>Copy</span>
               </>
             )}
           </button>
         </div>
 
-        {/* Floating Segmented Pill Dock (2 tabs) */}
-        <div id="workspace" className="mt-10 flex justify-center sm:mt-12">
-          <div
-            role="tablist"
-            aria-label="Hero media view"
-            className="inline-flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-[#E4E4E7]/90 bg-white/95 p-1.5 shadow-[0_8px_28px_rgba(24,24,27,0.06)] backdrop-blur dark:border-[#26262A] dark:bg-[#111113]/95"
-          >
-            {(
-              [
-                { id: 'film', label: 'Watch Film (0:16)', icon: Play },
-                { id: 'studio', label: 'Admin Studio', icon: LayoutGrid },
-              ] as const
-            ).map(({ id, label, icon: Icon }) => {
-              const active = activeTab === id;
-              return (
+        {/* Frosted-Glass Framed Product Window overlapping the horizon */}
+        <div
+          id="workspace"
+          className="mx-auto mt-10 max-w-5xl rounded-t-[20px] border border-b-0 border-white/85 bg-white/60 p-2 pb-0 shadow-[0_24px_70px_-18px_rgba(12,24,48,0.22)] backdrop-blur-md sm:mt-12 sm:rounded-t-[26px] sm:p-3 sm:pb-0 dark:border-white/15 dark:bg-white/10"
+        >
+          <div className="overflow-hidden rounded-t-[14px] border border-b-0 border-black/10 bg-white text-left sm:rounded-t-[18px] dark:border-white/10 dark:bg-[#111113]">
+            {/* Clean Workspace Top Chrome */}
+            <div className="flex items-center justify-between gap-2 border-b border-[#EFEFF2] bg-[#FAFAFC] px-2.5 py-2 sm:px-4 sm:py-2.5 dark:border-[#26262A] dark:bg-[#09090B]">
+              <div role="tablist" aria-label="Hero showcase view" className="flex items-center gap-1">
                 <button
-                  key={id}
                   type="button"
                   role="tab"
-                  aria-selected={active}
-                  onClick={() => handleTabSwitch(id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-[13.5px] font-medium transition-all ${
-                    active
-                      ? 'bg-[#EBF7FB] text-[#18181B] shadow-[inset_0_0_0_1px_rgba(2,132,199,0.22)] dark:bg-[#18181B] dark:text-white dark:shadow-[inset_0_0_0_1px_#3F3F46]'
-                      : 'text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B]/60 dark:hover:text-white'
+                  aria-selected={activeTab === 'studio'}
+                  onClick={() => handleTabSwitch('studio')}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors sm:px-3 sm:text-[12px] ${
+                    activeTab === 'studio'
+                      ? 'bg-[#18181B] text-white dark:bg-white dark:text-[#09090B]'
+                      : 'text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-white'
                   }`}
                 >
-                  <Icon
-                    className={`h-4 w-4 ${
-                      active ? 'text-[#0284c7] dark:text-[#38bdf8]' : 'text-[#71717A] dark:text-[#A1A1AA]'
-                    }`}
-                  />
-                  <span>{label}</span>
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                  <span>Admin Studio</span>
                 </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Interactive macOS Showcase Frame */}
-        <div className="mx-auto mt-6 max-w-5xl overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white text-left shadow-[0_28px_72px_-18px_rgba(24,24,27,0.12),0_0_0_1px_rgba(24,24,27,0.03)] dark:border-[#26262A] dark:bg-[#111113]">
-          {/* Window Chrome */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEFF2] bg-[#FAFAFC] px-4 py-2.5 dark:border-[#26262A] dark:bg-[#09090B]">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-3 w-3 rounded-full bg-[#FF5F56]" />
-                <span className="h-3 w-3 rounded-full bg-[#FFBD2E]" />
-                <span className="h-3 w-3 rounded-full bg-[#27C93F]" />
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'film'}
+                  onClick={() => handleTabSwitch('film')}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors sm:px-3 sm:text-[12px] ${
+                    activeTab === 'film'
+                      ? 'bg-[#18181B] text-white dark:bg-white dark:text-[#09090B]'
+                      : 'text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-white'
+                  }`}
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  <span>Film (0:16)</span>
+                </button>
               </div>
-              <div className="hidden items-center gap-1.5 rounded-md bg-white px-2.5 py-1 text-[12px] font-medium text-[#52525B] ring-1 ring-[#E4E4E7] sm:inline-flex dark:bg-[#18181B] dark:text-zinc-200 dark:ring-[#26262A]">
+
+              <div className="hidden items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3 py-0.5 text-[11.5px] font-medium text-[#52525B] md:inline-flex dark:border-[#26262A] dark:bg-[#111113] dark:text-zinc-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 <span>hydrogo.dev · v0.8.0</span>
               </div>
-            </div>
 
-            <a
-              href="/demo/"
-              className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#0284c7] hover:underline dark:text-[#38bdf8]"
-            >
-              <span>Live Sandbox</span>
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
-
-          {/* 1. REAL LAUNCH FILM */}
-          <div className={activeTab === 'film' ? 'block' : 'hidden'}>
-            <div className="group relative aspect-video bg-[#09090B]">
-              <video
-                ref={videoRef}
-                src="/video/hydrogo-promo-v2.mp4"
-                poster="/images/hydrogo-promo-poster.png"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onTimeUpdate={(e) => {
-                  const v = e.currentTarget;
-                  if (v.duration) setProgress((v.currentTime / v.duration) * 100);
-                }}
-                onClick={togglePlay}
-                className="block h-full w-full cursor-pointer object-cover"
-                aria-label="HydroGo 16-second launch film"
-              />
-
-              {/* Progress bar */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/15">
-                <div
-                  className="h-full bg-[#00add8] transition-[width] duration-150 ease-linear"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-
-              {/* Controls overlay */}
-              <div className="absolute right-4 bottom-4 z-10 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  aria-label={isPlaying ? 'Pause film' : 'Play film'}
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#09090B]/85 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#18181B]"
+              <div className="flex shrink-0 items-center gap-3 text-[12px] font-medium">
+                <a
+                  href="https://github.com/hydrohq/hydrogo"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hidden text-[#52525B] hover:text-[#18181B] sm:inline dark:text-[#A1A1AA] dark:hover:text-white"
                 >
-                  {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleRestart}
-                  aria-label="Replay film from start"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#09090B]/85 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#18181B]"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  aria-label={isMuted ? 'Turn sound on' : 'Mute film'}
-                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-[#09090B]/85 px-3.5 text-xs font-medium text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#18181B]"
-                >
-                  {isMuted ? (
-                    <>
-                      <VolumeX className="h-3.5 w-3.5" />
-                      <span>Sound on</span>
-                    </>
-                  ) : (
-                    <>
-                      <Volume2 className="h-3.5 w-3.5 text-[#38bdf8]" />
-                      <span>Mute</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* 2. REAL ADMIN STUDIO (DESKTOPSCREENSHOT + HOVER LIVE DEMO CTA) */}
-          {activeTab === 'studio' && (
-            <div className="group relative aspect-video overflow-hidden bg-[#18181B]">
-              <img
-                src="/images/hydro-admin-real.png"
-                alt="HydroGo embedded Svelte 5 Admin Studio"
-                width="2000"
-                height="1069"
-                className="block h-full w-full object-cover object-top"
-              />
-              <div className="absolute inset-0 flex items-center justify-center bg-[#09090B]/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                  GitHub ↗
+                </a>
                 <a
                   href="/demo/"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#09090B] shadow-xl transition-transform hover:scale-[1.02] hover:bg-zinc-100"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-[#0284c7] hover:underline dark:text-[#38bdf8]"
                 >
-                  <span>Live Demo</span>
-                  <span aria-hidden="true">→</span>
+                  <span><span className="hidden sm:inline">Live </span>Sandbox</span>
+                  <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
             </div>
-          )}
+
+            {/* 1. REAL ADMIN STUDIO (Native 2000x1069 aspect ratio with zero clipping) */}
+            <div className={activeTab === 'studio' ? 'block' : 'hidden'}>
+              <div className="group relative w-full bg-[#09090B]">
+                <img
+                  src="/images/hydro-admin-real.png"
+                  alt="HydroGo embedded Svelte 5 Admin Studio"
+                  width={2000}
+                  height={1069}
+                  className="block h-auto w-full"
+                />
+                <div className="absolute inset-0 flex items-center justify-center bg-[#09090B]/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                  <a
+                    href="/demo/"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#09090B] shadow-xl transition-transform hover:scale-[1.02] hover:bg-zinc-100"
+                  >
+                    <span>Open Live Sandbox</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. 16-SECOND LAUNCH FILM */}
+            <div className={activeTab === 'film' ? 'block' : 'hidden'}>
+              <div className="group relative aspect-video bg-[#09090B]">
+                <video
+                  ref={videoRef}
+                  src="/video/hydrogo-promo-v2.mp4"
+                  poster="/images/hydrogo-promo-poster.png"
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onTimeUpdate={(e) => {
+                    const v = e.currentTarget;
+                    if (v.duration) setProgress((v.currentTime / v.duration) * 100);
+                  }}
+                  onClick={togglePlay}
+                  className="block h-full w-full cursor-pointer object-cover"
+                  aria-label="HydroGo 16-second launch film"
+                />
+
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/15">
+                  <div
+                    className="h-full bg-[#38bdf8] transition-[width] duration-150 ease-linear"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+
+                <div className="absolute right-4 bottom-4 z-10 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    aria-label={isPlaying ? 'Pause film' : 'Play film'}
+                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#09090B]/85 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#18181B]"
+                  >
+                    {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRestart}
+                    aria-label="Replay film from start"
+                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#09090B]/85 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#18181B]"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    aria-label={isMuted ? 'Turn sound on' : 'Mute film'}
+                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-[#09090B]/85 px-3.5 text-xs font-medium text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#18181B]"
+                  >
+                    {isMuted ? (
+                      <>
+                        <VolumeX className="h-3.5 w-3.5" />
+                        <span>Sound on</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="h-3.5 w-3.5 text-[#38bdf8]" />
+                        <span>Mute</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

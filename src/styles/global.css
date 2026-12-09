@@ -267,9 +267,9 @@ html.dark .surface-blueprint {
   }
 
   .ink-card {
-    border: 1px solid #dbe4ee;
-    border-radius: 1.5rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 36px -24px rgba(15, 23, 42, 0.14);
+    border: 1px solid #e4e4e7;
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 18px 42px -24px rgba(24, 24, 27, 0.14);
   }
 
   html.dark .ink-card {
@@ -278,9 +278,9 @@ html.dark .surface-blueprint {
   }
 
   .ink-card-sm {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e4e4e7;
     border-radius: 1rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
     transition:
       transform 160ms var(--ease-out),
       box-shadow 160ms var(--ease-out),
@@ -296,13 +296,13 @@ html.dark .surface-blueprint {
   @media (hover: hover) {
     .ink-card-hover:hover {
       transform: translateY(-2px);
-      border-color: #7dd3fc;
-      box-shadow: 0 10px 24px -16px rgba(2, 132, 199, 0.22);
+      border-color: #d4d4d8;
+      box-shadow: 0 10px 24px -16px rgba(24, 24, 27, 0.14);
     }
 
     html.dark .ink-card-hover:hover {
       transform: translateY(-2px);
-      border-color: #38bdf8;
+      border-color: #3f3f46;
       box-shadow: none;
     }
   }
@@ -312,19 +312,19 @@ html.dark .surface-blueprint {
     align-items: center;
     gap: 0.45rem;
     border-radius: 9999px;
-    border: 1px solid #bae6fd;
-    background-color: #f0f9ff;
-    padding: 0.25rem 0.75rem;
+    border: 1px solid #e4e4e7;
+    background-color: #ffffff;
+    padding: 0.25rem 0.875rem;
     font-size: 0.75rem;
-    font-weight: 600;
-    color: #0369a1;
-    box-shadow: none;
+    font-weight: 500;
+    color: #52525b;
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
   }
 
   html.dark .ink-pill {
-    border-color: rgba(56, 189, 248, 0.28);
-    background-color: rgba(56, 189, 248, 0.1);
-    color: #38bdf8;
+    border-color: #26262a;
+    background-color: #111113;
+    color: #a1a1aa;
     box-shadow: none;
   }
 

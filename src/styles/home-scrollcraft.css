@@ -1,0 +1,35 @@
+/* ============================================================================
+   HydroGo Native ScrollCraft Layer
+   Keeps HydroGo's exact native palette & typography while driving scroll motion.
+   ========================================================================== */
+
+:root {
+  --sc-canvas: #ffffff;
+  --sc-surface: #ffffff;
+  --sc-ink: #18181b;
+  --sc-ink-soft: #52525b;
+  --sc-accent: #0284c7;
+  --sc-accent-ink: #ffffff;
+
+  --sc-font-display: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sc-font-text: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sc-font-mono: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html.dark {
+  --sc-canvas: #09090b;
+  --sc-surface: #111113;
+  --sc-ink: #fafafa;
+  --sc-ink-soft: #a1a1aa;
+  --sc-accent: #38bdf8;
+  --sc-accent-ink: #06131c;
+}
+
+/* Preserve HydroGo's exact native body typography and ground */
+body {
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
