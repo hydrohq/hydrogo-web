@@ -96,9 +96,9 @@ export default function AgentWorkflowSection() {
           </div>
 
           {/* Right: Dark Workspace File Tree + Quick Commands */}
-          <div className="ink-card overflow-hidden bg-[#090d14] text-[#e8eef5] lg:col-span-6">
-            <div className="flex items-center justify-between border-b border-[#222d40] bg-[#101622] px-5 py-3.5">
-              <span className="font-mono text-xs font-medium text-[#94a3b8]">
+          <div className="ink-card overflow-hidden bg-[#09090B] text-[#FAFAFA] lg:col-span-6">
+            <div className="flex items-center justify-between border-b border-[#26262A] bg-[#111113] px-5 py-3.5">
+              <span className="font-mono text-xs font-medium text-[#A1A1AA]">
                 workspace — hydro new my-app --preset saas
               </span>
               <a
@@ -125,8 +125,8 @@ export default function AgentWorkflowSection() {
         └── `}<span className="text-[#38bdf8]">hydrogo-mcp-and-testing/SKILL.md</span>
             </pre>
 
-            <div className="space-y-2 border-t border-[#222d40] bg-[#101622] px-5 py-4">
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#222d40] bg-[#090d14] px-3.5 py-2 font-mono text-xs">
+            <div className="space-y-2 border-t border-[#26262A] bg-[#111113] px-5 py-4">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#26262A] bg-[#09090B] px-3.5 py-2 font-mono text-xs">
                 <div className="truncate">
                   <span className="mr-2 select-none text-[#00add8]">$</span>
                   <span className="text-[#e8eef5]">{CMD_INIT}</span>
@@ -145,10 +145,10 @@ export default function AgentWorkflowSection() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#222d40] bg-[#090d14] px-3.5 py-2 font-mono text-xs">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#26262A] bg-[#09090B] px-3.5 py-2 font-mono text-xs">
                 <div className="truncate">
                   <span className="mr-2 select-none text-[#00add8]">$</span>
-                  <span className="text-[#e8eef5]">{CMD_MCP_URL}</span>
+                  <span className="text-[#FAFAFA]">{CMD_MCP_URL}</span>
                 </div>
                 <button
                   type="button"
@@ -164,10 +164,10 @@ export default function AgentWorkflowSection() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#222d40] bg-[#090d14] px-3.5 py-2 font-mono text-xs">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#26262A] bg-[#09090B] px-3.5 py-2 font-mono text-xs">
                 <div className="truncate">
                   <span className="mr-2 select-none text-[#00add8]">$</span>
-                  <span className="text-[#e8eef5]">{CMD_CLAUDE}</span>
+                  <span className="text-[#FAFAFA]">{CMD_CLAUDE}</span>
                 </div>
                 <button
                   type="button"

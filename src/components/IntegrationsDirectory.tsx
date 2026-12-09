@@ -280,7 +280,7 @@ export default function IntegrationsDirectory() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 rounded-xl border border-pb-alt1 bg-white p-5 dark:border-pb-dark-border dark:bg-pb-dark-surface">
+      <div className="surface-card flex flex-col gap-4 p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap gap-2">
             {TIERS.map((entry) => {
@@ -290,10 +290,10 @@ export default function IntegrationsDirectory() {
                   key={entry}
                   type="button"
                   onClick={() => setTier(entry)}
-                  className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-xs transition-colors ${
+                  className={`cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
                     active
-                      ? 'border-[#0284c7] bg-[#0284c7] text-white dark:border-pb-cyan dark:bg-pb-cyan dark:text-slate-950'
-                      : 'border-pb-alt1 bg-pb-bg text-pb-hint hover:text-pb-text dark:border-pb-dark-border dark:bg-pb-dark-bg dark:text-pb-dark-muted dark:hover:text-white'
+                      ? 'bg-[#18181B] text-white dark:bg-white dark:text-[#09090B]'
+                      : 'border border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] hover:border-[#D4D4D8] hover:text-[#18181B] dark:border-[#26262A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#3F3F46] dark:hover:text-white'
                   }`}
                 >
                   {entry}
@@ -303,19 +303,19 @@ export default function IntegrationsDirectory() {
           </div>
 
           <div className="relative w-full md:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-pb-hint" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-pb-hint" aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter integrations..."
               aria-label="Filter integrations"
-              className="h-9 w-full rounded-lg border border-pb-alt1 bg-pb-bg pl-8 pr-3 text-xs text-pb-text placeholder:text-pb-hint focus:border-[#0284c7] focus:outline-none dark:border-pb-dark-border dark:bg-pb-dark-bg dark:text-white dark:focus:border-pb-cyan"
+              className="h-9 w-full rounded-full border border-[#E4E4E7] bg-[#FAFAFA] pl-9 pr-3.5 text-xs text-pb-text placeholder:text-pb-hint focus:border-[#0284c7] focus:bg-white focus:outline-none dark:border-[#26262A] dark:bg-[#09090B] dark:text-white dark:focus:border-[#38bdf8]"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-pb-alt1 pt-3 dark:border-pb-dark-border">
+        <div className="flex flex-wrap gap-1.5 border-t border-pb-alt1 pt-3 dark:border-pb-dark-border">
           {CATEGORIES.map((entry) => {
             const active = category === entry;
             return (
@@ -323,10 +323,10 @@ export default function IntegrationsDirectory() {
                 key={entry}
                 type="button"
                 onClick={() => setCategory(entry)}
-                className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-pb-base text-pb-text dark:bg-pb-dark-elevated dark:text-white'
-                    : 'text-pb-hint hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white'
+                    ? 'bg-[#EBF7FB] text-[#007699] dark:bg-[#18181B] dark:text-[#38bdf8] dark:ring-1 dark:ring-[#26262A]'
+                    : 'text-pb-hint hover:bg-[#FAFAFA] hover:text-pb-text dark:text-pb-dark-muted dark:hover:bg-[#18181B]/60 dark:hover:text-white'
                 }`}
               >
                 {entry}
@@ -337,7 +337,7 @@ export default function IntegrationsDirectory() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="ink-card-sm bg-white p-10 text-center text-sm text-pb-hint dark:bg-pb-dark-surface dark:text-pb-dark-muted">
+        <div className="surface-card p-10 text-center text-sm text-pb-hint dark:text-pb-dark-muted">
           No integrations match the active filters.
         </div>
       ) : (
@@ -346,7 +346,7 @@ export default function IntegrationsDirectory() {
             <a
               key={item.id}
               href={item.href}
-              className="ink-card-sm group flex flex-col justify-between bg-white p-6 transition-colors hover:border-[#0284c7]/50 dark:bg-pb-dark-surface dark:hover:border-pb-cyan/50"
+              className="surface-card surface-card-hover group flex flex-col justify-between p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

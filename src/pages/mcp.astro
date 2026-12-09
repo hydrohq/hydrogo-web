@@ -1,59 +1,59 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import AgentWorkflowSection from '../components/AgentWorkflowSection';
 import InstallTabs from '../components/InstallTabs.astro';
 ---
 
 <BaseLayout
-  title="AI Agents &amp; MCP Server — HydroGo"
+  title="AI Agents & MCP Server — HydroGo"
   description="Built-in stdio and Streamable HTTP MCP server with OAuth 2.1 consent, auto-scaffolded agent skills, and audit-logged tool execution."
 >
   <article>
-    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-24 dark:border-pb-dark-border dark:bg-[#090d14]">
+    <PageHero
+      eyebrow="Product · AI Agents & MCP"
+      title="Let coding agents operate"
+      accent="under deterministic rules."
+      subtitle="HydroGo ships a native Model Context Protocol (MCP) server inside the binary — supporting both local stdio and remote Streamable HTTP (/api/v1/mcp, protocol 2025-03-26) with OAuth 2.1 browser consent."
+    >
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="/docs/mcp/overview" class="pb-btn pb-btn-primary">
+          <span>Open MCP guide</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/security" class="pb-btn pb-btn-outline">
+          <span>Audit &amp; OAuth 2.1 model</span>
+        </a>
+      </div>
+    </PageHero>
+
+    <section class="border-b border-pb-alt1 bg-[#FAFAFA] py-16 lg:py-20 dark:border-pb-dark-border dark:bg-[#09090B]">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
-        <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true"></span>
-          <span>Product · AI Agents &amp; MCP</span>
-        </div>
-        <h1 class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl sm:leading-[1.06] dark:text-white">
-          Let coding agents build and operate your backend under deterministic rules.
-        </h1>
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-pb-hint sm:text-[17px] dark:text-pb-dark-muted">
-          HydroGo ships a native Model Context Protocol (MCP) server inside the binary — supporting both local <code class="font-mono text-sm">stdio</code> and remote Streamable HTTP (<code class="font-mono text-sm">/api/v1/mcp</code>, protocol <code class="font-mono text-sm">2025-03-26</code>) with OAuth 2.1 browser consent.
-        </p>
-
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href="/docs/mcp/overview" class="pb-btn pb-btn-primary">
-            <span>Open MCP guide</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="/security" class="pb-btn pb-btn-outline">
-            <span>Inspect RLS &amp; audit log</span>
-          </a>
-        </div>
-
-        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div class="ink-card-sm bg-white p-6 dark:bg-pb-dark-surface">
-            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-              01 · CLIENTS
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div class="surface-card surface-card-hover p-6">
+            <span class="kicker-label">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+              01 · Clients
             </span>
             <h2 class="mt-3 text-base font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Every Major AI IDE</h2>
             <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
               Generate ready-to-paste configs via <code class="font-mono text-xs">hydro mcp config</code> for Claude Code, Claude Desktop, Cursor, Codex, and Google Antigravity.
             </p>
           </div>
-          <div class="ink-card-sm bg-[#EDF9FC] p-6 dark:bg-[#0D1A26]">
-            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-              02 · SECURITY
+          <div class="surface-card surface-card-hover p-6">
+            <span class="kicker-label">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+              02 · Security
             </span>
             <h2 class="mt-3 text-base font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Scoped OAuth 2.1 + Audit</h2>
             <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
               Agents authenticate with explicit scopes and every tool mutation is recorded in the SHA-256 tamper-evident audit chain.
             </p>
           </div>
-          <div class="ink-card-sm bg-white p-6 dark:bg-pb-dark-surface">
-            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-              03 · SKILLS
+          <div class="surface-card surface-card-hover p-6">
+            <span class="kicker-label">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+              03 · Skills
             </span>
             <h2 class="mt-3 text-base font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Versioned Agent Skills</h2>
             <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
@@ -66,7 +66,7 @@ import InstallTabs from '../components/InstallTabs.astro';
 
     <AgentWorkflowSection client:visible />
 
-    <section class="bg-[#F7F8FA] py-16 lg:py-20 dark:bg-[#090d14]">
+    <section class="bg-[#FAFAFA] py-16 lg:py-20 dark:bg-[#09090B]">
       <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <h2 class="text-2xl font-semibold tracking-[-0.03em] text-pb-text sm:text-3xl dark:text-white">
           Connect your coding agent in 60 seconds

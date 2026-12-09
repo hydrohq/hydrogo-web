@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HydroHero from '../components/HydroHero.astro';
+import HeroShowcase from '../components/HeroShowcase';
+import EcosystemMarquee from '../components/EcosystemMarquee';
 import StoryDeck from '../components/StoryDeck';
 import InstallTabs from '../components/InstallTabs.astro';
 import RunnableApiExplorer from '../components/RunnableApiExplorer';
@@ -10,8 +11,15 @@ import UseCases from '../components/UseCases.astro';
 ---
 
 <BaseLayout>
-  {/* 1. Centered Hero + 3-Tab Install Bar + Film / Studio */}
-  <HydroHero />
+  {/* 1. Centered Hero + 2-Tab Film/Studio Dock + Atmospheric Background */}
+  <HeroShowcase client:load />
+
+  {/* 1a. Stack ecosystem marquee */}
+  <div class="border-b border-pb-alt1 bg-white py-10 dark:border-pb-dark-border dark:bg-[#09090B]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 [&>div]:mt-0">
+      <EcosystemMarquee />
+    </div>
+  </div>
 
   {/* 1b. Four starting points: the backend is general, the presets are the doors in */}
   <UseCases />

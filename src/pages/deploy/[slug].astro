@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { deployGuides, type DeployGuide } from '../../data/deployGuides';
 
 export function getStaticPaths() {
@@ -21,34 +22,23 @@ const { guide } = Astro.props;
   description={guide.summary}
 >
   <article>
-    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-20 dark:border-pb-dark-border dark:bg-[#090d14]">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6">
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="/deploy" class="ink-pill font-mono text-xs hover:bg-[#EDF9FC] dark:hover:bg-pb-dark-elevated">
-            ← All deploy guides
-          </a>
-          <span class="inline-flex h-6 items-center rounded-full bg-sky-100/90 px-2.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-            {guide.badge}
-          </span>
-          <span class="font-mono text-xs text-pb-hint dark:text-pb-dark-muted">
-            {guide.specs}
-          </span>
-        </div>
-        <h1 class="mt-5 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl sm:leading-[1.06] dark:text-white">
-          {guide.headline}
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-          {guide.summary}
-        </p>
-      </div>
-    </section>
+    <PageHero
+      backHref="/deploy"
+      backLabel="← All deploy guides"
+      eyebrow={guide.badge}
+      title={guide.headline}
+      subtitle={guide.summary}
+      meta={guide.specs}
+      compact
+    />
 
-    <section class="border-b border-pb-alt1 bg-white py-16 dark:border-pb-dark-border dark:bg-pb-dark-surface">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 space-y-8">
+    <section class="bg-[#FAFAFA] py-16 dark:bg-[#09090B]">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 space-y-6">
         {guide.steps.map((step, idx) => (
-          <section class="ink-card-sm bg-white p-6 sm:p-8 dark:bg-pb-dark-bg">
-            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-              0{idx + 1}
+          <section class="surface-card p-6 sm:p-8">
+            <span class="kicker-label">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+              Step 0{idx + 1}
             </span>
             <h2 class="mt-3 text-lg font-semibold text-pb-text dark:text-white">
               {step.title}
@@ -56,21 +46,28 @@ const { guide } = Astro.props;
             <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
               {step.description}
             </p>
-            <pre class="mt-4 overflow-x-auto rounded-xl border border-pb-text/20 bg-[#0b1220] p-4 font-mono text-xs leading-relaxed text-zinc-100 dark:border-pb-dark-border"><code>{step.code}</code></pre>
+            <div class="mt-4 overflow-hidden rounded-xl border border-[#26262A] bg-[#111113]">
+              <div class="flex items-center gap-1.5 border-b border-[#26262A] bg-[#09090B] px-3.5 py-2" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#FF5F56]"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#27C93F]"></span>
+              </div>
+              <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-100"><code>{step.code}</code></pre>
+            </div>
           </section>
         ))}
 
-        <section class="ink-card-sm bg-[#EDF9FC] p-6 sm:p-8 dark:bg-[#0D1A26]">
-          <span class="inline-flex h-6 items-center rounded-md bg-[#0284c7] px-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-white dark:bg-pb-cyan dark:text-[#06131c]">
+        <section class="surface-card border-l-4 border-l-[#0284c7] p-6 sm:p-8 dark:border-l-[#38bdf8]">
+          <span class="kicker-label text-[#0284c7] dark:text-[#38bdf8]">
             Checklist
           </span>
-          <h2 class="mt-3 text-lg font-semibold text-pb-text dark:text-white">
+          <h2 class="mt-2 text-lg font-semibold text-pb-text dark:text-white">
             Production hardening checklist
           </h2>
           <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-pb-text dark:text-zinc-200">
             {guide.hardening.map((item) => (
               <li class="flex gap-3">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-goblue dark:bg-pb-cyan" aria-hidden="true"></span>
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
                 <span>{item}</span>
               </li>
             ))}

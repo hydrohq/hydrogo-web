@@ -30,7 +30,7 @@ const STORIES: StoryRow[] = [
     ctaHref: '/cms',
     image: '/images/art-story-schema.jpg',
     imageAlt: 'Isometric diagram of a YAML schema compiling into database cylinders, Studio UI, and REST endpoints',
-    frameBgClass: 'bg-[#EDF9FC] dark:bg-[#0D1A26]',
+    frameBgClass: 'bg-[#F0F9FF] dark:bg-[#18181B]',
   },
   {
     num: '02',
@@ -41,13 +41,13 @@ const STORIES: StoryRow[] = [
     bullets: [
       '15-minute atomic inventory locks prevent ad-burst overselling',
       'Base-price fallback with explicit variant override indicators in Studio',
-      'Production-hardened across 533 live SKUs and real payment gateways',
+      'Production-hardened across 500+ variant SKUs and real payment gateways',
     ],
     ctaLabel: 'Explore Commerce Core',
     ctaHref: '/commerce',
     image: '/images/art-story-commerce.jpg',
     imageAlt: 'Isometric diagram showing product variant cubes passing through a lock shield into a verified order card',
-    frameBgClass: 'bg-[#EFF6FF] dark:bg-[#0D1829]',
+    frameBgClass: 'bg-[#FAFAFA] dark:bg-[#18181B]',
     reverse: true,
   },
   {
@@ -65,7 +65,7 @@ const STORIES: StoryRow[] = [
     ctaHref: '/updates',
     image: '/images/art-story-updates.jpg',
     imageAlt: 'Isometric diagram showing an Ed25519 signed binary passing a health pulse check with a rollback rail',
-    frameBgClass: 'bg-[#F0F7FF] dark:bg-[#0E1726]',
+    frameBgClass: 'bg-[#F0F9FF] dark:bg-[#18181B]',
   },
 ];
 

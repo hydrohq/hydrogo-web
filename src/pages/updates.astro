@@ -1,66 +1,67 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 ---
 
 <BaseLayout
-  title="Signed Auto-Updates &amp; 60s Rollback — HydroGo"
+  title="Signed Auto-Updates & 60s Rollback — HydroGo"
   description="Ed25519 cryptographic release verification, pre-update backup snapshots, migration gating, and 60-second automatic rollback to .prev."
 >
   <article>
-    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-24 dark:border-pb-dark-border dark:bg-[#090d14]">
+    <PageHero
+      eyebrow="Run · Self-Updates & Recovery"
+      title="Updates that verify themselves."
+      accent="Automatic 60s rollback on failure."
+      subtitle="Updating a CMS should not mean juggling 24 plugins or crossing your fingers after SSHing into production. HydroGo updates one static binary inside an explicit maintenance flow with cryptographic trust."
+    >
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="/blog/ed25519-signed-self-updates-with-auto-rollback" class="pb-btn pb-btn-primary">
+          <span>Read engineering deep dive</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog" class="pb-btn pb-btn-outline">
+          <span>View release changelog</span>
+        </a>
+      </div>
+    </PageHero>
+
+    <section class="bg-[#FAFAFA] py-16 lg:py-20 dark:bg-[#09090B]">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
-        <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true"></span>
-          <span>Run · Self-Updates &amp; Recovery</span>
-        </div>
-        <h1 class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl sm:leading-[1.06] dark:text-white">
-          Updates that check themselves — and undo themselves if anything fails.
-        </h1>
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-pb-hint sm:text-[17px] dark:text-pb-dark-muted">
-          Updating a CMS should not mean juggling 24 plugins or crossing your fingers after SSHing into production. HydroGo updates one static binary inside an explicit maintenance flow with cryptographic trust and a 60-second readiness watchdog.
-        </p>
-
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href="/blog/ed25519-signed-self-updates-with-auto-rollback" class="pb-btn pb-btn-primary">
-            <span>Read engineering deep dive</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="/changelog" class="pb-btn pb-btn-outline">
-            <span>View release changelog</span>
-          </a>
-        </div>
-
-        <ol class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <li class="ink-card-sm bg-white p-7 dark:bg-pb-dark-surface">
-            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-              STEP 01
+        <ol class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <li class="surface-card surface-card-hover p-7">
+            <span class="kicker-label">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+              Step 01
             </span>
             <h2 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Ed25519 Signature &amp; SHA-256 Check</h2>
             <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
               Every update manifest is verified against the binary’s pinned Ed25519 public key. The downloaded executable’s SHA-256 digest and <code class="font-mono text-xs">min_upgrade_from</code> path are checked before touching disk.
             </p>
           </li>
-          <li class="ink-card-sm bg-[#EDF9FC] p-7 dark:bg-[#0D1A26]">
-            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-              STEP 02
+          <li class="surface-card surface-card-hover p-7">
+            <span class="kicker-label">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+              Step 02
             </span>
             <h2 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Pre-Update Snapshot &amp; Migration Gate</h2>
             <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
               Before restarting, HydroGo snapshots SQLite databases, swaps atomically while preserving <code class="font-mono text-xs">.prev</code>, and runs migrations with the new binary. Any migration failure triggers immediate rollback.
             </p>
           </li>
-          <li class="ink-card-sm bg-[#F0F7FF] p-7 dark:bg-[#0E1726]">
-            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-              STEP 03
+          <li class="surface-card surface-card-hover p-7">
+            <span class="kicker-label">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+              Step 03
             </span>
             <h2 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">60-Second Readiness Watchdog</h2>
             <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
               After in-place <code class="font-mono text-xs">syscall.Exec</code> restart, the new binary monitors readiness probes for 60 seconds. If the new release fails to listen or pass health checks, it automatically restores <code class="font-mono text-xs">.prev</code> and re-execs back.
             </p>
           </li>
-          <li class="ink-card-sm bg-white p-7 dark:bg-pb-dark-surface">
-            <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-              STEP 04
+          <li class="surface-card surface-card-hover p-7">
+            <span class="kicker-label">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+              Step 04
             </span>
             <h2 class="mt-3 text-lg font-semibold tracking-[-0.02em] text-pb-text dark:text-white">Maintenance Window &amp; Sidebar Alert</h2>
             <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">

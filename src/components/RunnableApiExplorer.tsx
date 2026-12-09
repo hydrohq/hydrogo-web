@@ -474,7 +474,7 @@ export default function RunnableApiExplorer() {
 
           {/* Right column: Dark terminal runner */}
           <div className="lg:col-span-7">
-            <div className="ink-card overflow-hidden bg-[#0b1019] text-zinc-100">
+            <div className="ink-card overflow-hidden bg-[#111113] text-zinc-100">
               {/* Top request bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 sm:px-6">
                 <div className="flex min-w-0 items-center gap-2.5">

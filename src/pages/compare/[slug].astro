@@ -1,5 +1,6 @@
 ---
 import CompareDisclaimer from '../../components/CompareDisclaimer.astro';
+import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import InstallTabs from '../../components/InstallTabs.astro';
 import { comparisons, type ComparisonEntry } from '../../data/comparisons';
@@ -23,31 +24,21 @@ const { entry } = Astro.props;
   description={entry.summary}
 >
   <article>
-    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 lg:py-20 dark:border-pb-dark-border dark:bg-[#090d14]">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6">
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="/compare" class="ink-pill font-mono text-xs hover:bg-[#EDF9FC] dark:hover:bg-pb-dark-elevated">
-            ← All comparisons
-          </a>
-          <span class="inline-flex h-6 items-center rounded-full bg-sky-100/90 px-2.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-            {entry.category}
-          </span>
-        </div>
-        <h1 class="mt-5 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl sm:leading-[1.06] dark:text-white">
-          {entry.headline}
-        </h1>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-          {entry.summary}
-        </p>
-
-        <div class="ink-card-sm mt-8 bg-[#EDF9FC] p-6 text-sm leading-relaxed text-pb-text dark:bg-[#0D1A26] dark:text-zinc-200">
-          <span class="inline-flex h-5 items-center rounded bg-[#0284c7] px-2 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-white dark:bg-pb-cyan dark:text-[#06131c] mr-2">
-            Short verdict
-          </span>
-          {entry.verdict}
-        </div>
+    <PageHero
+      backHref="/compare"
+      backLabel="← All comparisons"
+      eyebrow={entry.category}
+      title={entry.headline}
+      subtitle={entry.summary}
+      compact
+    >
+      <div class="mx-auto mt-8 max-w-3xl rounded-2xl border border-[#E4E4E7] border-l-4 border-l-[#0284c7] bg-[#FAFAFA] p-6 text-left text-sm leading-relaxed text-pb-text dark:border-[#26262A] dark:border-l-[#38bdf8] dark:bg-[#111113] dark:text-zinc-200">
+        <span class="kicker-label text-[#0284c7] dark:text-[#38bdf8] mb-2 block">
+          Short Verdict
+        </span>
+        {entry.verdict}
       </div>
-    </section>
+    </PageHero>
 
     <section class="border-b border-pb-alt1 bg-white py-16 dark:border-pb-dark-border dark:bg-pb-dark-surface">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
@@ -55,18 +46,18 @@ const { entry } = Astro.props;
           Side-by-side comparison
         </h2>
 
-        <div class="ink-card mt-8 overflow-x-auto bg-white dark:bg-pb-dark-bg">
+        <div class="surface-card mt-8 overflow-x-auto">
           <table class="w-full min-w-[640px] border-collapse text-left text-sm">
             <thead>
-              <tr class="border-b border-pb-alt1 bg-[#F7F8FA] text-xs font-mono uppercase tracking-[0.1em] text-pb-hint dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-pb-dark-muted">
+              <tr class="border-b border-pb-alt1 bg-[#FAFAFA] text-xs font-mono uppercase tracking-[0.1em] text-pb-hint dark:border-pb-dark-border dark:bg-[#09090B] dark:text-pb-dark-muted">
                 <th class="px-6 py-4 font-semibold w-1/5">Dimension</th>
                 <th class="px-6 py-4 font-semibold w-2/5">{entry.competitor}</th>
-                <th class="px-6 py-4 font-semibold text-pb-goblue w-2/5 dark:text-pb-cyan">HydroGo</th>
+                <th class="px-6 py-4 font-semibold text-[#0284c7] w-2/5 dark:text-[#38bdf8]">HydroGo</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-pb-alt1 dark:divide-pb-dark-border">
               {entry.rows.map((row, idx) => (
-                <tr class={idx % 2 === 0 ? 'bg-white dark:bg-transparent' : 'bg-[#F7F8FA]/70 dark:bg-white/[0.02]'}>
+                <tr class={idx % 2 === 0 ? 'bg-white dark:bg-transparent' : 'bg-[#FAFAFA]/70 dark:bg-white/[0.02]'}>
                   <td class="px-6 py-4 font-medium text-pb-text align-top dark:text-white">
                     {row.area}
                   </td>
@@ -82,11 +73,9 @@ const { entry } = Astro.props;
           </table>
         </div>
 
-        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div class="ink-card-sm bg-white p-7 dark:bg-pb-dark-bg">
-            <span class="inline-flex h-6 items-center rounded-md bg-pb-base px-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-pb-hint dark:bg-pb-dark-surface dark:text-pb-dark-muted">
-              Honest Fit Check
-            </span>
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="surface-card p-7">
+            <span class="kicker-label">Honest Fit Check</span>
             <h3 class="mt-3 text-lg font-semibold text-pb-text dark:text-white">
               When {entry.shortName} is the better choice
             </h3>
@@ -100,8 +89,9 @@ const { entry } = Astro.props;
             </ul>
           </div>
 
-          <div class="ink-card-sm bg-[#EDF9FC] p-7 dark:bg-[#0D1A26]">
-            <span class="inline-flex h-6 items-center rounded-md bg-[#0284c7] px-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-white dark:bg-pb-cyan dark:text-[#06131c]">
+          <div class="surface-card border-[#0284c7]/30 p-7 dark:border-[#38bdf8]/30">
+            <span class="kicker-label text-[#0284c7] dark:text-[#38bdf8]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
               HydroGo Advantage
             </span>
             <h3 class="mt-3 text-lg font-semibold text-pb-text dark:text-white">
@@ -110,7 +100,7 @@ const { entry } = Astro.props;
             <ul class="mt-4 space-y-3 text-sm leading-relaxed text-pb-text dark:text-zinc-200">
               {entry.whenHydroGoWins.map((pt) => (
                 <li class="flex gap-3">
-                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pb-goblue dark:bg-pb-cyan" aria-hidden="true"></span>
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
                   <span>{pt}</span>
                 </li>
               ))}
@@ -120,16 +110,17 @@ const { entry } = Astro.props;
       </div>
     </section>
 
-    <section class="border-b border-pb-alt1 bg-[#F7F8FA] py-16 dark:border-pb-dark-border dark:bg-[#090d14]">
+    <section class="border-b border-pb-alt1 bg-[#FAFAFA] py-16 dark:border-pb-dark-border dark:bg-[#09090B]">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
         <h2 class="text-2xl font-semibold tracking-[-0.03em] text-pb-text dark:text-white">
           How teams move from {entry.shortName}
         </h2>
-        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {entry.migrationSteps.map((step, idx) => (
-            <div class="ink-card-sm bg-white p-6 dark:bg-pb-dark-surface">
-              <span class="inline-flex h-6 items-center rounded-md bg-sky-100/90 px-2 font-mono text-[11px] font-bold text-sky-900 dark:bg-sky-500/15 dark:text-sky-300">
-                STEP 0{idx + 1}
+            <div class="surface-card surface-card-hover p-6">
+              <span class="kicker-label">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+                Step 0{idx + 1}
               </span>
               <h3 class="mt-3 text-base font-semibold text-pb-text dark:text-white">
                 {step.title}
@@ -138,7 +129,7 @@ const { entry } = Astro.props;
                 {step.detail}
               </p>
               {step.command && (
-                <pre class="mt-3 overflow-x-auto rounded-xl border border-pb-text/20 bg-[#0b1220] px-3.5 py-2.5 font-mono text-xs text-zinc-100 dark:border-pb-dark-border">
+                <pre class="mt-4 overflow-x-auto rounded-xl border border-[#26262A] bg-[#111113] px-3.5 py-2.5 font-mono text-xs text-zinc-100">
                   <code>{step.command}</code>
                 </pre>
               )}

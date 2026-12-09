@@ -6,8 +6,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="404 — Route Not Found | HydroGo"
   description="The requested route does not exist on hydrogo.dev."
 >
-  <section class="bg-[#F7F8FA] py-20 lg:py-28 dark:bg-[#090d14]">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+  <section class="relative overflow-x-clip bg-white py-20 lg:py-28 dark:bg-[#09090B]">
+    <div aria-hidden="true" class="page-hero-mist pointer-events-none absolute inset-x-0 top-0 h-[320px]"></div>
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6">
       <div class="ink-card bg-white p-8 sm:p-12 dark:bg-pb-dark-surface">
         <div class="font-mono text-6xl font-semibold tracking-[-0.05em] text-pb-goblue tabular-nums sm:text-7xl dark:text-pb-cyan">
           404
@@ -19,12 +20,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           The page you asked for could not be found. It may have moved inside the documentation hierarchy or never existed on this static host.
         </p>
 
-        <div class="ink-card-sm mt-6 bg-[#0b1019] px-4 py-3 font-mono text-xs text-zinc-200">
-          <div class="text-zinc-400"># request diagnostic</div>
-          <div class="mt-1">
-            <span class="text-[#38bdf8]">GET</span>{' '}
-            <span id="missing-route-path" class="text-white">/unknown</span>{' '}
-            <span class="text-rose-300">-&gt; 404 Not Found</span>
+        <div class="surface-card overflow-hidden mt-6 bg-[#111113] dark:border-[#26262A]">
+          <div class="flex items-center gap-1.5 border-b border-[#26262A] bg-[#09090B] px-4 py-2" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#FF5F56]"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#27C93F]"></span>
+          </div>
+          <div class="px-4 py-3 font-mono text-xs text-zinc-200">
+            <div class="text-zinc-400"># request diagnostic</div>
+            <div class="mt-1">
+              <span class="text-[#38bdf8]">GET</span>{' '}
+              <span id="missing-route-path" class="text-white">/unknown</span>{' '}
+              <span class="text-rose-300">-&gt; 404 Not Found</span>
+            </div>
           </div>
         </div>
 

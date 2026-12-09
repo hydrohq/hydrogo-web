@@ -8,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <div class="mx-auto max-w-4xl px-4 sm:px-6 py-16 lg:py-24">
     <div class="border-b border-pb-alt1 pb-8 dark:border-pb-dark-border">
-      <a href="/" class="ink-pill font-mono text-xs hover:bg-[#EDF9FC] dark:hover:bg-pb-dark-elevated mb-5">
+      <a href="/" class="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1 font-mono text-xs font-medium text-[#52525B] transition-colors hover:border-[#D4D4D8] hover:text-[#18181B] dark:border-[#26262A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:border-[#3F3F46] dark:hover:text-white mb-5">
         ← Back to HydroGo Home
       </a>
       <h1 class="font-semibold text-3xl sm:text-5xl text-pb-text dark:text-white tracking-[-0.04em]">
@@ -27,7 +27,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>
           HydroGo is a software engine built with transparency and data sovereignty in mind.
         </p>
-        <div class="ink-card-sm mt-4 bg-[#EDF9FC] p-5 text-xs text-pb-text dark:bg-[#0D1A26] dark:text-zinc-200 space-y-2">
+        <div class="surface-card border-l-4 border-l-[#0284c7] mt-4 p-5 text-xs text-pb-text dark:border-l-[#38bdf8] dark:text-zinc-200 space-y-2">
           <p><strong>Disabled by Default (Strict Opt-In):</strong> Self-hosted HydroGo binaries do <strong>NOT</strong> send telemetry unless an administrator reads the exact JSON payload preview under <strong>Admin → System → System Updates</strong> and explicitly clicks to enable it. Set <code>HYDRO_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to lock telemetry permanently off.</p>
           <p><strong>What Is Never Sent:</strong> Zero IP addresses, domains, hostnames, emails, customer records, media, or stack traces. Only coarse buckets (version, edition, OS/arch, DB dialect, memory/traffic/5xx buckets, and random anonymous <code>install_id</code> UUID; 2-letter country derived transiently at the edge without storing raw IP). You can disable telemetry and delete your past record in one click.</p>
         </div>

@@ -130,7 +130,7 @@ export default function EnterpriseContact() {
             </div>
           </div>
 
-          <div className="ink-card-sm bg-[#EDF9FC] p-7 sm:p-8 dark:bg-[#0D1A26]">
+          <div className="ink-card-sm bg-[#F0F9FF] p-7 sm:p-8 dark:bg-[#18181B]">
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="text-lg font-semibold text-pb-text dark:text-white">Enterprise Add-Ons</h3>
               <span className="font-mono text-xs text-pb-goblue dark:text-pb-cyan">Not in Core · Commercial</span>

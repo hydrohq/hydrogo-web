@@ -180,7 +180,7 @@ export default function HydroShowcase() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="ink-card overflow-hidden bg-[#0b1019] p-6 text-zinc-100 sm:p-7">
+              <div className="ink-card overflow-hidden bg-[#111113] p-6 text-zinc-100 sm:p-7">
                 <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
                   <span className="font-mono text-xs text-zinc-400">{current.filename}</span>
                   <button

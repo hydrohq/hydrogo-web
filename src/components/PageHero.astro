@@ -1,0 +1,73 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  subtitle?: string;
+  backHref?: string;
+  backLabel?: string;
+  meta?: string;
+  compact?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  accent,
+  subtitle,
+  backHref,
+  backLabel,
+  meta,
+  compact = false,
+} = Astro.props;
+---
+
+<section
+  class={`relative overflow-x-clip border-b border-pb-alt1 bg-white dark:border-pb-dark-border dark:bg-[#09090B] ${
+    compact ? 'py-14 lg:py-16' : 'pt-14 pb-16 sm:pt-20 sm:pb-20'
+  }`}
+>
+  <div aria-hidden="true" class="page-hero-mist pointer-events-none absolute inset-x-0 top-0 h-[380px]"></div>
+
+  <div class="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
+    {(backHref || eyebrow) && (
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        {backHref && backLabel && (
+          <a
+            href={backHref}
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1 text-xs font-medium text-[#52525B] shadow-xs transition-colors hover:border-[#D4D4D8] hover:text-[#18181B] dark:border-[#26262A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:border-[#3F3F46] dark:hover:text-white"
+          >
+            {backLabel}
+          </a>
+        )}
+        {eyebrow && (
+          <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+            <span>{eyebrow}</span>
+          </div>
+        )}
+      </div>
+    )}
+
+    <h1 class="mx-auto mt-5 max-w-3xl heading-balance text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[#18181B] dark:text-white">
+      {title}
+      {accent && (
+        <span class="block text-[#0284c7] dark:text-[#38bdf8]">{accent}</span>
+      )}
+    </h1>
+
+    {subtitle && (
+      <p class="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.6] text-[#52525B] sm:text-[17.5px] dark:text-[#A1A1AA]">
+        {subtitle}
+      </p>
+    )}
+
+    {meta && (
+      <p class="mt-4 font-mono text-xs text-[#71717A] dark:text-[#A1A1AA]">
+        {meta}
+      </p>
+    )}
+
+    <slot />
+  </div>
+</section>

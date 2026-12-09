@@ -34,12 +34,14 @@ const SECTION_ICONS: Record<string, React.ElementType> = {
   configuration: Settings,
   'content-types': Layers,
   commerce: ShoppingCart,
+  integrations: Layers,
   'rest-api': Code,
   'admin-guide': FileText,
   frontends: Globe,
   'multi-language': Globe,
   mcp: Sparkles,
   security: Shield,
+  reliability: Shield,
   deployment: Server,
   upgrading: RefreshCw,
   reference: FolderGit2,
@@ -195,9 +197,16 @@ const CodeBlockRenderer = memo(function CodeBlockRenderer({
   };
 
   return (
-    <div className="ink-card-sm group relative my-4 overflow-hidden bg-[#1a1e28] text-zinc-100">
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#141720] px-4 py-2 font-mono text-xs">
-        <span className="font-semibold text-zinc-300">{title || lang.toUpperCase()}</span>
+    <div className="surface-card group relative my-4 overflow-hidden border-[#26262A] bg-[#111113] text-zinc-100">
+      <div className="flex items-center justify-between border-b border-[#26262A] bg-[#09090B] px-4 py-2 font-mono text-xs">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+          </div>
+          <span className="font-semibold text-zinc-300">{title || lang.toUpperCase()}</span>
+        </div>
         <button
           type="button"
           onClick={handleCopy}
@@ -234,8 +243,8 @@ const TabsRenderer = memo(function TabsRenderer({ tabs }: { tabs: CodeSample[] }
   );
 
   return (
-    <div className="ink-card-sm my-5 overflow-hidden bg-[#1a1e28] text-zinc-100">
-      <div className="flex overflow-x-auto border-b border-white/10 bg-[#141720] px-2 py-1">
+    <div className="surface-card my-5 overflow-hidden border-[#26262A] bg-[#111113] text-zinc-100">
+      <div className="flex overflow-x-auto border-b border-[#26262A] bg-[#09090B] px-2 py-1.5 gap-1">
         {tabs.map((tab, idx) => (
           <button
             key={idx}
@@ -294,9 +303,9 @@ const BlockRenderer = memo(function BlockRenderer({
       return <TabsRenderer tabs={block.tabs} />;
     case 'callout': {
       const styles = {
-        note: 'ink-card-sm bg-white text-pb-text dark:bg-pb-dark-card dark:text-zinc-200',
-        tip: 'ink-card-sm bg-[#EDF9FC] text-pb-text dark:bg-[#0D1A26] dark:text-zinc-200',
-        warning: 'ink-card-sm bg-[#EFF6FF] text-pb-text dark:bg-[#0D1829] dark:text-zinc-200',
+        note: 'surface-card text-pb-text dark:text-zinc-200',
+        tip: 'surface-card border-l-4 border-l-[#0284c7] bg-[#F0F9FF]/60 text-pb-text dark:border-l-[#38bdf8] dark:bg-[#111113] dark:text-zinc-200',
+        warning: 'surface-card border-l-4 border-l-amber-500 bg-amber-50/50 text-pb-text dark:border-l-amber-400 dark:bg-[#111113] dark:text-zinc-200',
       }[block.kind];
 
       return (
@@ -677,13 +686,13 @@ export function DocsViewer({
           )}
 
           <div className="relative mb-5">
-            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-pb-hint" />
+            <Search className="absolute left-3.5 top-2.5 h-3.5 w-3.5 text-pb-hint" />
             <input
               type="text"
               placeholder="Search documentation..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-pb-alt2 bg-white pl-9 pr-3 py-2 text-xs text-pb-text focus:border-[#0284c7] focus:outline-none dark:border-pb-dark-border dark:bg-pb-dark-card dark:text-white"
+              className="w-full rounded-full border border-[#E4E4E7] bg-[#FAFAFA] pl-9 pr-3.5 py-2 text-xs text-pb-text focus:border-[#0284c7] focus:bg-white focus:outline-none dark:border-[#26262A] dark:bg-[#111113] dark:text-white dark:focus:border-[#38bdf8]"
             />
           </div>
 
@@ -710,7 +719,7 @@ export function DocsViewer({
                             }}
                             className={`block w-full text-left py-1.5 px-2.5 rounded-lg transition cursor-pointer text-xs ${
                               isPageActive
-                                ? 'bg-sky-50 border border-sky-200 font-semibold text-[#0369a1] dark:bg-pb-cyan/15 dark:border-pb-cyan/30 dark:text-pb-cyan'
+                                ? 'bg-[#EBF7FB] border border-[#BCE7F5] font-semibold text-[#007699] dark:bg-[#18181B] dark:border-[#26262A] dark:text-[#38bdf8]'
                                 : 'text-pb-hint hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white'
                             }`}
                           >

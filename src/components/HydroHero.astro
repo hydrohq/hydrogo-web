@@ -6,13 +6,13 @@ import InstallTabs from './InstallTabs.astro';
 import EcosystemMarquee from './EcosystemMarquee';
 
 const controlClass =
-  'pressable inline-flex h-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#090d14]/80 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#090d14]';
+  'pressable inline-flex h-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#09090B]/80 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#09090B]';
 const tabClass =
   'inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-3.5 py-1.5 text-xs font-medium text-pb-hint transition-colors duration-200 hover:text-pb-text aria-selected:border-pb-alt2 aria-selected:bg-pb-base aria-selected:text-pb-text dark:text-pb-dark-muted dark:hover:text-white dark:aria-selected:border-pb-dark-border dark:aria-selected:bg-pb-dark-elevated dark:aria-selected:text-white';
 ---
 
 <section
-  class="border-b border-pb-alt1 bg-[#F7F8FA] pt-12 pb-16 lg:pt-16 lg:pb-20 dark:border-pb-dark-border dark:bg-[#090d14]"
+  class="border-b border-pb-alt1 bg-white pt-12 pb-16 lg:pt-16 lg:pb-20 dark:border-pb-dark-border dark:bg-[#09090B]"
 >
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="mx-auto max-w-3xl text-center">
@@ -80,7 +80,7 @@ const tabClass =
         </a>
       </div>
 
-      <div class="ink-card group relative aspect-video overflow-hidden bg-[#090d14]">
+      <div class="ink-card group relative aspect-video overflow-hidden bg-[#09090B]">
         <div data-view="film" class="h-full w-full">
           <video
             data-film
@@ -126,7 +126,7 @@ const tabClass =
 
         <div data-view="studio" hidden class="h-full w-full">
           <img
-            src="/images/hydro-admin.webp"
+            src="/images/hydro-admin-real.png"
             alt="HydroGo v0.7.8 embedded Svelte 5 Admin Studio"
             width="2000"
             height="1069"
@@ -134,11 +134,11 @@ const tabClass =
             loading="lazy"
           />
           <div
-            class="absolute inset-0 flex items-center justify-center bg-[#090d14]/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+            class="absolute inset-0 flex items-center justify-center bg-[#09090B]/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
           >
             <a
               href="/demo/"
-              class="pressable inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0b1220] shadow-xl hover:bg-zinc-100"
+              class="pressable inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#09090B] shadow-xl hover:bg-zinc-100"
             >
               <span>Open interactive sandbox</span>
               <span aria-hidden="true">→</span>

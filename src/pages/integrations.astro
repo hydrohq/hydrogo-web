@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import IntegrationsDirectory from '../components/IntegrationsDirectory';
 import EnterpriseContact from '../components/EnterpriseContact';
 ---
@@ -8,24 +9,16 @@ import EnterpriseContact from '../components/EnterpriseContact';
   title="Integrations — HydroGo"
   description="Community MIT add-ons, built-in OAuth2/OIDC/HTTP email providers, zero-code webhook automations, and commercial Enterprise & Regional packs for HydroGo."
 >
-  <section class="border-b border-pb-alt1 bg-pb-bg py-16 lg:py-24 dark:border-pb-dark-border dark:bg-pb-dark-bg">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="max-w-3xl">
-        <div class="ink-pill font-mono text-[11px] uppercase tracking-[0.14em]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-pb-cyan" aria-hidden="true"></span>
-          <span>Ecosystem &amp; Add-On Architecture</span>
-        </div>
-        <h1 class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.04em] text-pb-text sm:text-5xl dark:text-white">
-          Zero-bloat core. Plug in only what you ship.
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-pb-hint sm:text-lg dark:text-pb-dark-muted">
-          Core stays a fast single Go binary with built-in HTTP email, OAuth2/OIDC, alerts, webhooks, and 13-language Studio. Add public MIT modules (<code class="font-mono text-sm">hydro-stripe</code>, <code class="font-mono text-sm">hydro-paddle</code>, <code class="font-mono text-sm">hydro-meilisearch</code>) or license global Enterprise &amp; Regional packs as your business scales.
-        </p>
-      </div>
+  <PageHero
+    eyebrow="Ecosystem & Add-On Architecture"
+    title="Zero-bloat core."
+    accent="Plug in only what you ship."
+    subtitle="Core stays a fast single Go binary with built-in HTTP email, OAuth2/OIDC, alerts, webhooks, and 13-language Studio. Add public MIT modules (hydro-stripe, hydro-paddle, hydro-meilisearch) or license Enterprise & Regional packs as your business scales."
+  />
 
-      <div class="mt-12">
-        <IntegrationsDirectory client:load />
-      </div>
+  <section class="border-b border-pb-alt1 bg-[#FAFAFA] py-14 lg:py-16 dark:border-pb-dark-border dark:bg-[#09090B]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <IntegrationsDirectory client:load />
     </div>
   </section>
 
