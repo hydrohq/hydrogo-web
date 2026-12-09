@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -33,6 +33,16 @@ export default function HeroShowcase() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    v.muted = true;
+    v.play()
+      .then(() => setIsPlaying(true))
+      .catch(() => {});
+  }, []);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(QUICK_INSTALL_CMD).catch(() => {});
@@ -222,10 +232,11 @@ export default function HeroShowcase() {
                 ref={videoRef}
                 src="/video/hydrogo-promo-v2.mp4"
                 poster="/images/hydrogo-promo-poster.png"
+                autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 onTimeUpdate={(e) => {
