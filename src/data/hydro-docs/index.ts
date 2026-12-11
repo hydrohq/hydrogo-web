@@ -6,6 +6,7 @@ import { configuration } from './configuration';
 import { contentTypes } from './content-types';
 import { commerce } from './commerce';
 import { integrations } from './integrations';
+import { extensibility } from './extensibility';
 import { restApi } from './rest-api';
 import { adminGuide } from './admin-guide';
 import { frontends } from './frontends';
@@ -24,6 +25,7 @@ export const sections: DocSection[] = [
   contentTypes,
   commerce,
   integrations,
+  extensibility,
   restApi,
   adminGuide,
   frontends,

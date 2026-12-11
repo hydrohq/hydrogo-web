@@ -6,6 +6,41 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.10.0',
+    date: 'December 2026',
+    highlights: [
+      'Declarative durable workflows (`workflows/*.yaml`, opt-in `workflows` module): event (`member.registered`, `content.*`, `order.paid`), distributed cron (`cron`), and manual triggers persisted in SQL.',
+      'Crash-recoverable execution engine (`internal/workflows`): lease-based claiming, step checkpoints, exponential backoff retries, durable `delay` suspension/resumption, SSRF-protected `http.request/post/get`, `mail.send`, `record.create/update`, and Go `go.handler` actions.',
+      'Three-dialect migrations (`workflow_runs`, `workflow_steps`) for SQLite, PostgreSQL (fail-closed forced RLS), and MySQL.',
+      'Admin Studio `/admin/workflows` dashboard with run inspector & one-click failed-step Replay, `hydro workflow validate|list|runs` CLI, and `workflow_list` / `workflow_runs` MCP tools.',
+    ],
+  },
+  {
+    version: 'v0.9.0',
+    date: 'December 2026',
+    highlights: [
+      'Public Go Extensibility SDK (`github.com/hydrohq/hydrogo`, ADR 0039): attach synchronous `Before*` validation/enrichment hooks (`OnBeforeMemberRegister`, `OnBeforeRecordCreate/Update/Delete`) and post-commit `After*` hooks (`OnAfterOrderPaid`, etc.) without forking core.',
+      'Authenticated custom HTTP routes (`PublicAccess`, `RequireMember`, `RequireStaff`, optional `CSRFExempt`), distributed cron jobs (`App.Cron`), and named `App.WorkflowAction` handlers.',
+      '`hydro build --with <module-or-dir>` CLI compiles external Go plugin modules into a single static binary alongside `examples/custom-backend` and `member.registered` outbox/workflow events.',
+      'Fail-closed error boundary (`hydrogo.HTTPError` for controlled 4xx field errors; arbitrary internal errors remain sanitized).',
+    ],
+  },
+  {
+    version: 'v0.8.0',
+    date: 'December 2026',
+    highlights: [
+      'Opt-out anonymous installation heartbeat telemetry (ADR 0038): disabled by `HYDRO_TELEMETRY=0` / `DO_NOT_TRACK=1`, dev/CI excluded, with live toggle & past-record deletion in Admin Studio.',
+    ],
+  },
+  {
+    version: 'v0.7.9',
+    date: 'December 2026',
+    highlights: [
+      'Go 1.27.5 toolchain and CI matrix upgrade across build, security, resilience, and release workflows.',
+      'Aligned docs and starter examples with zero-step `hydro serve` and the pre-built `@hydrohq/client` tarball.',
+    ],
+  },
+  {
     version: 'v0.7.8',
     date: 'December 2026',
     highlights: [

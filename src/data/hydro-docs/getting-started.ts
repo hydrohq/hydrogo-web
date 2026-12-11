@@ -184,6 +184,8 @@ export const gettingStarted: DocSection = {
         ['`pb.collection("posts").getList(...)`', '`client.collection("posts").list(...)`', '`@hydrohq/client` supports `filter`, `expand`, keyset cursor `after`, `iterate()`, and `subscribe()`.'],
         ['Realtime SSE', '`GET /api/v1/content/{type}/subscribe`', 'Built-in SSE event stream with `Last-Event-ID` resume and automatic reconnect in `@hydrohq/client`.'],
         ['SQLite only', 'SQLite WAL, PostgreSQL (forced RLS), or MySQL', 'Start on SQLite locally and switch `database.dialect` to `postgres` or `mysql` when you need multi-instance concurrency, shared hosting MySQL, or tenant RLS.'],
+        ['`pocketbase.New()` Go extension', '`github.com/hydrohq/hydrogo` + `hydro build --with`', 'Attach `Before*`/`After*` hooks, custom auth routes, distributed cron jobs, and Go workflow actions without forking core.'],
+        ['Custom background queues / `pb_hooks`', 'Opt-in Durable YAML Workflows (`workflows/*.yaml`)', 'Multi-step `delay` waits, SSRF-protected HTTP calls, exponential retries, and step-level `/admin/workflows` Replay UI backed by SQL.'],
         ['`pocketbase update` command', 'Ed25519 updates + 60s `.prev` rollback', 'Signed binary updates verify checksums, snapshot SQLite, and roll back automatically if `/healthz` fails within 60 seconds.'],
       ),
       h2('1. Five-second zero-config boot'),

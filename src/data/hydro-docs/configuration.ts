@@ -34,8 +34,9 @@ audit:
       table(
         ['Key', 'Default', 'Meaning'],
         ['`profile`', '`compact`', 'Capacity profile: `compact`, `standard` or `distributed`. See [Modules and profiles](doc:configuration/modules-and-profiles).'],
-        ['`modules`', 'per preset', 'Which modules run: `core`, `auth`, `members`, `pages`, `media`, `site`, `news`, `collections`, `commerce`, `analytics`.'],
+        ['`modules`', 'per preset', 'Which modules run: `core`, `auth`, `members`, `pages`, `media`, `site`, `news`, `collections`, `commerce`, `analytics`, `workflows`.'],
         ['`content_types_dir`', '`content-types`', 'Folder with the content type YAML files.'],
+        ['`workflows_dir`', '`workflows`', 'Folder with durable YAML workflows when `workflows` is enabled (`HYDRO_WORKFLOWS_DIR`).'],
         ['`safe_mode`', '`false`', 'Start with a restricted feature set for recovery.'],
       ),
       h2('http'),

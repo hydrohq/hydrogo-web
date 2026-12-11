@@ -206,6 +206,11 @@ export const comparisons: ComparisonEntry[] = [
         competitor: 'Built-in `update` command; scheduling and rollback are up to you',
         hydrogo: 'Ed25519-signed updates, maintenance windows & 60s health-check rollback',
       },
+      {
+        area: 'Workflows & Extensibility',
+        competitor: 'Go library embedding + Goja JS hooks (`pb_hooks`); no built-in durable multi-step runner',
+        hydrogo: 'Public Go SDK (`hydro build --with`) + opt-in durable YAML workflows (`delay`, retry & Replay UI)',
+      },
     ],
     whenCompetitorWins: [
       'You want an ultra-minimal MIT-licensed SQLite BaaS to embed as a Go library for mobile/SPA side projects.',
