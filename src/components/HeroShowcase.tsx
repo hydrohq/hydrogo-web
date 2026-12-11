@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -17,9 +17,22 @@ type WorkspaceTab = 'studio' | 'film';
 const QUICK_INSTALL_CMD =
   'curl -fsSL https://hydrogo.dev/install.sh | sh && hydro new mysite && cd mysite && hydro serve';
 
-export default function HeroShowcase() {
+export default function HeroShowcase({ initialVersion = 'v0.10.0' }: { initialVersion?: string }) {
+  const [version, setVersion] = useState(initialVersion);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('studio');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/releases', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { latest?: { version?: string } } | null) => {
+        const nextVer = data?.latest?.version?.trim();
+        if (nextVer) setVersion(nextVer);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -112,7 +125,7 @@ export default function HeroShowcase() {
           className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white/95 px-3.5 py-1 text-[12px] font-medium text-[#52525B] shadow-sm transition-colors hover:border-[#D4D4D8] hover:text-[#18181B] dark:border-[#26262A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-white"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true" />
-          <span>v0.8.0 · Single-binary Go backend &amp; CMS</span>
+          <span>{version} · Single-binary Go backend &amp; CMS</span>
         </a>
 
         {/* Unified Geist Headline */}
@@ -133,7 +146,7 @@ export default function HeroShowcase() {
             className="inline-flex h-11 items-center gap-2 rounded-full bg-[#18181B] px-6 text-[14.5px] font-medium text-white shadow-[0_6px_18px_rgba(24,24,27,0.16)] transition-all hover:-translate-y-[1px] hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-zinc-200"
           >
             <Download className="h-4 w-4 opacity-90" />
-            <span>Download v0.8.0</span>
+            <span>Download {version}</span>
           </a>
 
           <button
@@ -216,7 +229,7 @@ export default function HeroShowcase() {
 
               <div className="hidden items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3 py-0.5 text-[11.5px] font-medium text-[#52525B] md:inline-flex dark:border-[#26262A] dark:bg-[#111113] dark:text-zinc-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <span>hydrogo.dev · v0.8.0</span>
+                <span>hydrogo.dev · {version}</span>
               </div>
 
               <div className="flex shrink-0 items-center gap-3 text-[12px] font-medium">

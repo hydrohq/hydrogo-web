@@ -10,13 +10,16 @@ import EnterpriseContact from '../components/EnterpriseContact';
 import UseCases from '../components/UseCases.astro';
 import '../styles/scrollcraft.css';
 import '../styles/home-scrollcraft.css';
+import { getBuildLatestVersion } from '../lib/releases';
+
+const latestVersion = await getBuildLatestVersion();
 ---
 
 <BaseLayout>
   <div data-sc-root>
     <div data-sc-progress aria-hidden="true"></div>
     {/* 1. Centered Hero + 2-Tab Film/Studio Dock + Atmospheric Background */}
-  <HeroShowcase client:load />
+  <HeroShowcase client:load initialVersion={latestVersion} />
 
   {/* 1a. Stack ecosystem marquee */}
   <div class="border-b border-[#E4E4E7] bg-[#FAFAFA] py-10 dark:border-[#26262A] dark:bg-[#111113]">

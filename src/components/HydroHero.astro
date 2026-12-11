@@ -4,6 +4,9 @@
 import { LayoutGrid, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import InstallTabs from './InstallTabs.astro';
 import EcosystemMarquee from './EcosystemMarquee';
+import { getBuildLatestVersion } from '../lib/releases';
+
+const latestVersion = await getBuildLatestVersion();
 
 const controlClass =
   'pressable inline-flex h-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#09090B]/80 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#09090B]';
@@ -23,7 +26,7 @@ const tabClass =
         <span
           class="rounded-full bg-[#0284c7] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-[#0ea5e9] dark:text-[#06131c]"
         >
-          v0.10.0
+          {latestVersion}
         </span>
         <span>Go Extensibility SDK, Durable YAML Workflows &amp; Admin Replay UI</span>
       </a>
@@ -127,7 +130,7 @@ const tabClass =
         <div data-view="studio" hidden class="h-full w-full">
           <img
             src="/images/hydro-admin-real.png"
-            alt="HydroGo v0.10.0 embedded Svelte 5 Admin Studio"
+            alt={`HydroGo ${latestVersion} embedded Svelte 5 Admin Studio`}
             width="2000"
             height="1069"
             class="block h-full w-full object-cover"

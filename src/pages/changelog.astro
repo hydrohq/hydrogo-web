@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { changelog } from '../data/changelog';
+import ChangelogList from '../components/ChangelogList';
+import { getBuildReleases } from '../lib/releases';
+
+const initialReleases = await getBuildReleases();
 ---
 
 <BaseLayout
@@ -12,7 +15,7 @@ import { changelog } from '../data/changelog';
     <PageHero
       eyebrow="Releases"
       title="Changelog"
-      subtitle="What shipped recently across HydroGo core, embedded Svelte 5 Admin Studio, add-on modules, and MCP server integration."
+      subtitle="Live release notes synced from GitHub Releases across HydroGo core, embedded Svelte 5 Admin Studio, workflows, Go SDK, and MCP server."
     >
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a
@@ -32,40 +35,7 @@ import { changelog } from '../data/changelog';
 
     <section class="bg-[#FAFAFA] py-16 lg:py-20 dark:bg-[#09090B]">
       <div class="mx-auto max-w-4xl px-4 sm:px-6">
-        <div class="space-y-5">
-          {changelog.map((release, idx) => (
-            <section
-              class={`surface-card p-6 sm:p-8 ${
-                idx === 0 ? 'border-[#0284c7]/30 dark:border-[#38bdf8]/30' : ''
-              }`}
-            >
-              <div class="grid grid-cols-1 gap-5 sm:grid-cols-12">
-                <div class="sm:col-span-4">
-                  <span
-                    class={`inline-flex h-7 items-center rounded-full px-3 font-mono text-xs font-semibold ${
-                      idx === 0
-                        ? 'bg-[#18181B] text-white dark:bg-white dark:text-[#09090B]'
-                        : 'border border-[#E4E4E7] bg-[#FAFAFA] text-pb-text dark:border-[#26262A] dark:bg-[#18181B] dark:text-zinc-200'
-                    }`}
-                  >
-                    {release.version}
-                  </span>
-                  <div class="mt-2.5 font-mono text-xs text-pb-hint dark:text-pb-dark-muted">
-                    {release.date}
-                  </div>
-                </div>
-                <ul class="sm:col-span-8 space-y-2.5 text-sm leading-relaxed text-pb-text dark:text-zinc-300">
-                  {release.highlights.map((item) => (
-                    <li class="flex gap-3">
-                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          ))}
-        </div>
+        <ChangelogList client:load initialReleases={initialReleases} />
       </div>
     </section>
   </article>
