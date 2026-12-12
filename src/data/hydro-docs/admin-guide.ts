@@ -23,7 +23,7 @@ export const adminGuide: DocSection = {
         ['Sidebar', 'Dashboard, Pages, News, Media Library, Members, your content types, Commerce (only when the `commerce` module is enabled; screens live under `/admin/commerce`), Settings, Users and Roles, Telemetry, Audit Log. Collapses to icons; on phones it opens as a drawer.'],
         ['Quick Create', 'A button at the top of the sidebar for the most common new things: page, article, media upload.'],
         ['Search', 'Global admin search across content (the search box in the header).'],
-        ['Notifications', 'In-app notices such as content awaiting attention. Daily digests can be switched on per user.'],
+        ['Notifications', 'In-app notices such as content awaiting attention, plus real-time SSE toast alerts when commerce orders are paid (`staff:commerce`) or durable workflows fail (`staff:workflows`, `v0.14.1+`). Daily digests can be switched on per user.'],
         ['User menu', 'My Account, theme (light, dark or system) and log out.'],
       ),
       note("The sidebar only shows what your role and permissions allow. The server is always the authority: hiding a button is a convenience, not security."),

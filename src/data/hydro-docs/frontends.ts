@@ -38,6 +38,8 @@ const hydro = createHydroGoClient({
         ['`getNews(locale, slug)`', '`GET /api/v1/news/by-slug`', '`NewsItem`'],
         ['`listContent<T>(type, query)`', '`GET /api/v1/content/{type}`', '`{ data: T[], metadata }`'],
         ['`getContent<T>(type, id, locale?)`', '`GET /api/v1/content/{type}/{id}`', '`T`'],
+        ['`search(query)`', '`GET /api/v1/search`', '`CollectionSearchResponse` (`v0.14.1+`)'],
+        ['`realtime.subscribe(channels, cb, opts?)`', '`GET /api/v1/realtime/events` (SSE) or `/ws`', 'Unsubscribe cleanup (`v0.14.1+`)'],
         ['`memberLogin`, `memberRegister`, `memberRefresh`, `memberLogout`, `memberDevices`, `memberMe`', '`/api/v1/mobile/member/*`', 'Token pairs, devices, profile'],
       ),
       p("Every method takes an optional last argument `{ signal }` for cancellation. The `query` for `listContent` accepts `limit`, `offset`, `sort`, `search`, `locale` and `filter`."),
@@ -47,7 +49,15 @@ const latest = await hydro.listNews('en', 5);
 
 type Faq = { id: string; question: string; answer: string };
 const faq = await hydro.listContent<Faq>('faq', { limit: 20, search: 'refund' });
-const one = await hydro.getContent<Faq>('faq', faq.data[0].id);`),
+const one = await hydro.getContent<Faq>('faq', faq.data[0].id);
+
+// Full-text declarative search across collections (v0.14.1+)
+const results = await hydro.search({ q: 'titanium bottle', collections: ['products'], limit: 10 });
+
+// Live SSE / RFC 6455 WebSocket channel subscription with auto-reconnect (v0.14.1+)
+const stop = hydro.realtime.subscribe(['public:alerts', 'member:mem_1'], (ev) => {
+  console.log(ev.topic, ev.data);
+}, { transport: 'ws', token: memberToken });`),
       h2('Error handling'),
       p("Failures throw `HydroGoError` with `status`, `code`, `message` and `requestId`. Quote the request id when you report a problem."),
       code('ts', `import { HydroGoError } from '@hydrohq/client';
