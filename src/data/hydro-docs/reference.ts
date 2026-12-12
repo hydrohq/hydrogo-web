@@ -56,6 +56,7 @@ export const reference: DocSection = {
         ['`hydro schema diff --baseline RELEASE.json --current RELEASE.json --public-key KEY`', 'Compare signed release migration ledgers.'],
         ['`hydro db diff [runtime flags]`', 'Compare the database with the expected schema.'],
         ['`hydro db reindex [runtime flags]`', 'Rebuild database indexes.'],
+        ['`hydro search reindex [--collection ID] [--json] [runtime flags]`', 'Rebuild declarative collection full-text search documents (`SQL` or `Meilisearch`, `v0.14.0+`).'],
       ),
       h2('Content and users'),
       table(

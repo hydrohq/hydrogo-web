@@ -29,7 +29,14 @@ export const restApiMore: DocPage[] = [
     h2('Search'),
     table(
       ['Path', 'Description'],
-      ['`GET /api/v1/search/autocomplete`', 'Suggestions across published content (needs the search capability to be enabled).'],
+      ['`GET /api/v1/search`', 'Declarative full-text collection search (`q`, `collections`, `locale`, `limit`, `offset`) backed by SQLite FTS5, PostgreSQL `tsvector` + GIN, MySQL `FULLTEXT`, or Meilisearch (`v0.14.0+`). Enforces `access_rules` and hides drafts unless authorized.'],
+      ['`GET /api/v1/search/autocomplete`', 'Suggestions across published pages and news (needs the `search` module).'],
+    ),
+    h2('Realtime streams (SSE & WebSockets)'),
+    table(
+      ['Path', 'Description'],
+      ['`GET /api/v1/realtime/events`', 'Auth-aware Server-Sent Events stream (`?channels=public:alerts,member:m_1`) with `Last-Event-ID` replay (`v0.14.0+`).'],
+      ['`GET /api/v1/realtime/ws`', 'Pure-Go RFC 6455 WebSocket upgrade for live channel subscriptions (`public:*`, `member:<id>`, `staff:*`, `content:<type>`) with Origin validation (`v0.14.0+`).'],
     ),
     h2('SEO helpers'),
     table(

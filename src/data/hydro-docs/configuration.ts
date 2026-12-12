@@ -215,6 +215,7 @@ backup:
         ['`HYDRO_SEO_OG_CACHE_DIR`, `HYDRO_SEO_FONTS_DIR`', '`seo.og_cache_dir`, `seo.fonts_dir`'],
         ['`HYDRO_ANALYTICS_NO_COOKIE_ENABLED`, `HYDRO_ANALYTICS_HASH_KEY`', '`analytics.*`'],
         ['`HYDRO_COMMERCE_MAX_PENDING_ORDERS_PER_IP`', '`commerce.max_pending_orders_per_ip`'],
+        ['`HYDRO_SEARCH_DRIVER`, `_URL`, `_API_KEY`, `_INDEX`', '`search.driver` (`sql` or `meilisearch`), `search.url`, `search.api_key`, and `search.index` (`v0.14.0+`)'],
         ['`HYDRO_SENTRY_DSN`', '`observability.sentry_dsn`'],
         ['`HYDRO_BACKUP_SIGNING_SEED`', 'Hex seed (64 characters) that signs backup manifests'],
       ),
