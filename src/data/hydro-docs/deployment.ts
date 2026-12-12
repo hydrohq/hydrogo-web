@@ -102,6 +102,15 @@ server {
       p("The repository contains complete, hardened examples in `deploy/caddy/Caddyfile` and `deploy/nginx/nginx.conf`."),
       h2('Built-in TLS'),
       p("Without a proxy, HydroGo can obtain certificates itself: set `http.auto_tls: true` and `http.domain: cms.example.com` (ports 80 and 443 must be reachable). It cannot be combined with `http.behind_proxy`."),
+      h2('Deploying a custom binary (`hydro.build.yaml`)'),
+      p("If your project includes compiled Go plugins, cross-compile a static Linux binary from your laptop or CI with `hydro build --goos linux --goarch amd64`, copy it to `/usr/local/bin/hydro`, then run `hydro migrate` and `hydro doctor` before restarting systemd."),
+      code('bash', `hydro build --goos linux --goarch amd64 --output dist/hydro-linux-amd64
+scp dist/hydro-linux-amd64 your-vps:/tmp/hydro
+# On the VPS:
+sudo systemctl stop hydrogo
+sudo install -m 0755 /tmp/hydro /usr/local/bin/hydro
+sudo -u hydro /usr/local/bin/hydro migrate --config /srv/mysite/config.yaml
+sudo systemctl start hydrogo`),
       h2('Verify'),
       code('bash', `curl -fsS https://cms.example.com/readyz
 curl -fsS https://cms.example.com/api/v1/news?locale=en\\&limit=1
@@ -114,13 +123,31 @@ hydro doctor --config /srv/mysite/config.yaml`),
       "Run the published image, or the production Compose stack with Caddy, PostgreSQL and Redis.",
       h2('Run the image'),
       code('bash', 'docker run -p 8080:8080 -e HYDRO_HTTP_ADDRESS=0.0.0.0:8080 -v "$PWD/config.yaml:/app/config.yaml:ro" -v hydro-data:/app/data ghcr.io/hydrohq/hydrogo:latest'),
-      p("Images are published to `ghcr.io/hydrohq/hydrogo` for linux/amd64 and arm64. Tags follow releases (`v0.2.0`) and `latest`; pre-release tags (with a hyphen, like `v0.2.0-rc.1`) never move `latest`. Pin a version in production."),
+      p("Images are published to `ghcr.io/hydrohq/hydrogo` for linux/amd64 and arm64. Tags follow releases (`v0.12.0`) and `latest`; pre-release tags (with a hyphen, like `v0.12.0-rc.1`) never move `latest`. Pin a version in production."),
       p("Mount a project folder at `/app` (it holds `config.yaml`, `content-types/` and `data/`), or just a config file at `/app/config.yaml`, and set `HYDRO_HTTP_ADDRESS=0.0.0.0:8080` so Docker port forwarding can reach the container (the binary defaults to `127.0.0.1:8080`):"),
       code('bash', `docker run -d --name hydrogo -p 8080:8080 \\
   -v "$(pwd)":/app \\
   -e HYDRO_HTTP_ADDRESS=0.0.0.0:8080 \\
   -e HYDRO_PUBLIC_ORIGIN=https://cms.example.com \\
-  ghcr.io/hydrohq/hydrogo:v0.2.0`),
+  ghcr.io/hydrohq/hydrogo:v0.12.0`),
+      h3('Custom binary multi-stage Dockerfile'),
+      p("When deploying custom Go plugins in a container, build with `hydro build` in a Go builder stage and copy the resulting single binary into a minimal Alpine/distroless runtime image:"),
+      code('dockerfile', `FROM ghcr.io/hydrohq/hydrogo:v0.12.0 AS base
+FROM golang:1.27-alpine AS builder
+WORKDIR /src
+COPY --from=base /usr/local/bin/hydro /usr/local/bin/hydro
+COPY hydro.build.yaml ./
+COPY plugins/ ./plugins/
+RUN CGO_ENABLED=0 hydro build --manifest hydro.build.yaml --output /out/hydro
+
+FROM alpine:3.21
+RUN adduser -D -H hydro
+WORKDIR /app
+COPY --from=builder /out/hydro /usr/local/bin/hydro
+COPY config.yaml content-types/ workflows/ ./
+USER hydro
+HEALTHCHECK --interval=15s --timeout=4s CMD ["hydro", "healthcheck"]
+CMD ["hydro", "serve", "--config", "config.yaml"]`, 'Dockerfile.custom'),
       note("The `Dockerfile` uses `WORKDIR /app` and runs as non-root user `hydro`. Always mount a persistent volume where your `database.dsn` and `media.dir` point."),
       h2('Production Compose stack'),
       p("`deploy/docker-compose.prod.yml` is a complete example: Caddy for TLS, HydroGo, PostgreSQL and Redis on a private network, with credentials supplied as Docker secrets. The entrypoint reads secret files and exports the matching `HYDRO_*` variables (database DSN, Redis URL, MFA key, S3 and SMTP credentials)."),

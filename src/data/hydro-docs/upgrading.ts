@@ -48,7 +48,7 @@ hydro migrate --config config.yaml                                  # 4. apply m
 hydro doctor --config config.yaml                                   # 5. verify the install
 hydro serve --config config.yaml`),
       p("Pin a version in automation instead of taking whatever is newest:"),
-      code('bash', "HYDRO_VERSION=v0.2.0 sh install.sh\n# or the matching image tag\ndocker pull ghcr.io/hydrohq/hydrogo:v0.2.0"),
+      code('bash', "HYDRO_VERSION=v0.12.0 sh install.sh\n# or the matching image tag\ndocker pull ghcr.io/hydrohq/hydrogo:v0.12.0"),
       h2('Rolling back'),
       p("`hydro rollback` restores a pre-migration **SQLite database snapshot** (whereas `hydro upgrade rollback` restores the previous `.prev` **Go binary**). `hydro migrate` takes a snapshot of a **SQLite** database before it applies anything. If the upgrade misbehaves, restore it:"),
       code('bash', "hydro rollback --snapshot PATH --confirm --config config.yaml"),
@@ -87,6 +87,14 @@ GET  /api/v1/admin/system/updates         # check status & changelog (?refresh=1
 POST /api/v1/admin/system/updates/apply   # verify, migrate, & trigger graceful re-exec
 GET  /api/v1/admin/system/updates/policy  # read auto-update channel & maintenance window
 POST /api/v1/admin/system/updates/policy  # save channel (off | patch | minor) & hours (0-23)`),
+      h2('Upgrading custom `hydro build` binaries (`edition=custom`)'),
+      p("When you compile Go plugins into your binary with `hydro build`, HydroGo stamps `edition=custom` and your plugin list into the executable. In-place stock auto-updates (`hydro upgrade apply`) are **blocked on purpose** so a stock release binary cannot overwrite your compiled Go plugins."),
+      code('bash', `# 1. Bump the core version in hydro.build.yaml (e.g. core: v0.12.0) and update go.mod if needed
+# 2. Rebuild locally or in CI with your plugins intact
+hydro build --goos linux --goarch amd64 --output dist/hydro-linux-amd64
+# 3. Back up, swap the binary, migrate, verify
+hydro backup sqlite --destination backups/ --config config.yaml
+hydro migrate --config config.yaml && hydro doctor --config config.yaml`, 'custom upgrade workflow'),
       h2('Private update gateways & domain locking'),
       p("Commercial `hydro-modules` builds (`-tags hydromodules`) distribute updates through a private gateway (`HYDRO_UPDATE_MANIFEST_URL`) authenticated with a Bearer token (`HYDRO_UPDATE_TOKEN`) and optional `X-Hydro-Site` (`HYDRO_SITE_HOST`) + edge IP pinning (`token=domain@ip`). Contact `info@ardalabs.dev` for private distribution access."),
       h2('Related commands'),
@@ -112,10 +120,10 @@ POST /api/v1/admin/system/updates/policy  # save channel (off | patch | minor) &
         "Move the **Unreleased** notes in `CHANGELOG.md` under a new `## [x.y.z] - date` heading.",
         "Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.",
         "The release workflow (`.github/workflows/release.yml`) builds binaries for Linux, macOS and Windows (amd64 and arm64), the Windows `Setup.exe`, `SHA256SUMS` and the container image, and creates the GitHub release with that changelog section.",
-        "Tags containing a hyphen (`v0.2.0-rc.1`) publish as pre-releases and do not move the `latest` image tag.",
+        "Tags containing a hyphen (`v0.12.0-rc.1`) publish as pre-releases and do not move the `latest` image tag.",
         "If the public API changed, update `packages/client` and any copies of it in your frontends. Nothing is published to npm.",
       ),
-      code('bash', "git tag v0.2.0\ngit push origin v0.2.0"),
+      code('bash', "git tag -a v0.12.0 -m \"HydroGo v0.12.0\"\ngit push origin v0.12.0"),
       h2('Verifying a download'),
       p("Every release includes `SHA256SUMS`. The install scripts verify it automatically; to check by hand:"),
       code('bash', "sha256sum -c SHA256SUMS --ignore-missing"),

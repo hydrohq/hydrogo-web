@@ -5,6 +5,51 @@ export const extensibility: DocSection = {
   title: 'Workflows & Go SDK',
   pages: [
     page(
+      'architecture-guide',
+      'Extensibility lifecycle, modules & deploy',
+      'The complete mental model: how to choose between YAML rules, Go plugins, and side services — plus local dev, module management, production builds, and upgrades.',
+      p("HydroGo keeps simple projects **zero-code** while giving teams full Go extensibility when custom business rules demand it — **without ever forking core**."),
+      h2('1. Choose the right extension level'),
+      table(
+        ['Level', 'When to use', 'Tools / Files', 'Rebuild binary?'],
+        ['**Level 1: Declarative YAML**', 'Schemas, RBAC rules, conditional drips (`when:`), delays, webhooks, CRM pushes, email drips', '`content-types/*.yaml`, `workflows/*.yaml`', 'No (hot reload / restart)'],
+        ['**Level 2: Compiled Go Plugins**', 'Synchronous `4xx` gates (`OnBefore*`), custom REST endpoints, custom auth/pricing logic, `go.handler` actions', '`plugins/<name>/*.go` + `hydro.build.yaml`', 'Yes (`hydro build` / `hydro dev`)'],
+        ['**Level 3: Side Services / Frontends**', 'Heavy ML/PDF workers, separate queues, SvelteKit / Next.js / Astro storefronts', 'TypeScript SDK (`@hydrohq/client`), webhooks, MCP', 'Independent deploy'],
+      ),
+      h2('2. Built-in modules vs. Go plugins'),
+      ul(
+        "**Built-in modules (`modules:` in `config.yaml`):** First-party capabilities already shipped inside HydroGo (`core`, `auth`, `members`, `pages`, `news`, `media`, `site`, `seo`, `collections`, `commerce`, `workflows`, `tenancy`). Turn them on/off in `config.yaml` and run `hydro migrate`.",
+        "**Go plugins (`plugins:` in `hydro.build.yaml`):** External or local Go packages importing `github.com/hydrohq/hydrogo` (such as your own business rules or third-party modules like `github.com/acme/hydro-erp@v1.2.0`). They register at startup via `hydrogo.Register(...)` and compile into your single binary via `hydro build`.",
+      ),
+      h2('3. Day-to-day local development'),
+      code('bash', `# 1. Start a project and scaffold a Go plugin (auto-creates hydro.build.yaml)
+hydro new myshop --preset commerce --admin-email dev@example.com
+cd myshop
+hydro plugin new vip-rules
+
+# 2. Run unit tests on your plugin logic directly
+(cd plugins/vip-rules && go mod tidy && go test ./...)
+
+# 3. Start the dev server (hydro dev auto-builds hydro.build.yaml first!)
+hydro dev            # pass --no-build to skip rebuilding plugins on fast content edits`, 'local workflow'),
+      h2('4. Production builds & deployments'),
+      p("Because `hydro` is a single pure-Go static binary (SQLite uses pure-Go `modernc.org/sqlite`), you can cross-compile on your Mac/CI and ship one binary to any Linux VPS — or package a multi-stage Docker image:"),
+      code('bash', `# Cross-compile from macOS/Windows to a Linux VPS:
+hydro build --goos linux --goarch amd64 --output dist/hydro-linux-amd64
+
+# Deploy on VPS:
+hydro backup sqlite --destination backups/ --config config.yaml
+sudo systemctl stop hydrogo && sudo install -m 0755 dist/hydro-linux-amd64 /usr/local/bin/hydro
+hydro migrate --config config.yaml && hydro doctor --config config.yaml
+sudo systemctl start hydrogo`, 'VPS deploy'),
+      h2('5. How upgrades work (stock vs. custom binary)'),
+      ul(
+        "**Stock binary (`edition=core`):** Update with one click in **Admin → System → System Updates** or `hydro upgrade apply --yes` (Ed25519-verified + automatic rollback watchdog).",
+        "**Custom binary (`edition=custom`):** `hydro build` automatically stamps `edition=custom` and your compiled plugin list (`hydro version --json`). In-place stock auto-updates are **safely blocked** so your plugins cannot be accidentally overwritten. To upgrade HydroGo core, bump `core:` in `hydro.build.yaml`, run `hydro build`, back up, and run `hydro migrate`.",
+      ),
+      tip("Run `hydro plugin list` and `hydro version --json` in any environment to verify exactly which core version and Go plugins are compiled into the running binary."),
+    ),
+    page(
       'durable-workflows',
       'Durable Workflows (YAML)',
       'Build crash-recoverable multi-step automations in YAML with delays, retries, SSRF-protected HTTP calls, email, collection writes, and Admin Studio replay.',
@@ -98,10 +143,20 @@ steps:
     page(
       'go-extensibility',
       'Extending with Go (hydro build)',
-      'Attach synchronous validation hooks, authenticated HTTP routes, distributed cron jobs, and workflow handlers in Go without forking HydroGo.',
-      p("When YAML workflows are not enough — for example, blocking uninvited registrations with a `403`, computing fields before record writes, adding a custom checkout/ERP endpoint, or binding Go code to a `go.handler` workflow step — write an ordinary Go module using `github.com/hydrohq/hydrogo` (`v0.9.0+`)."),
-      p("No internal packages are imported and you never touch HydroGo's core tree: think of it like `xcaddy` for HydroGo."),
-      h2('1. Write a plugin module'),
+      'Attach synchronous validation hooks, authenticated HTTP routes, distributed cron jobs, and workflow handlers in Go without cloning or forking HydroGo.',
+      p("When YAML workflows are not enough — for example, blocking uninvited registrations with a `403`, computing fields before record writes, adding a custom checkout/ERP endpoint, or binding Go code to a `go.handler` workflow step — scaffold a Go plugin using `github.com/hydrohq/hydrogo` (`v0.12.0+`)."),
+      p("Just like `xcaddy`, you **never need a HydroGo git checkout or fork**: `hydro build` resolves `core:` from `hydro.build.yaml` via the Go module proxy automatically."),
+      h2('1. Scaffold a plugin & hydro.build.yaml'),
+      code('bash', `hydro plugin new erp-sync
+# Creates plugins/erp-sync/{go.mod,plugin.go,plugin_test.go}
+# Registers ./plugins/erp-sync in hydro.build.yaml`, 'terminal'),
+      code('yaml', `core: v0.12.0
+output: ./bin/hydro
+plugins:
+  - ./plugins/erp-sync
+  # Remote community or private Go modules work the same way:
+  # - github.com/your-org/hydro-invoice@v1.0.0`, 'hydro.build.yaml'),
+      h2('2. Implement hooks, routes, cron & workflow actions'),
       code('go', `package myplugin
 
 import (
@@ -112,7 +167,7 @@ import (
 )
 
 func init() {
-	hydrogo.Register(func(app *hydrogo.App) error {
+	hydrogo.Register(func(app *hydrogo.App) {
 		// 1. Synchronous hook: fail closed or return controlled 4xx errors
 		app.OnBeforeMemberRegister(func(_ context.Context, e *hydrogo.MemberRegisterEvent) error {
 			if e.Email == "" {
@@ -137,7 +192,7 @@ func init() {
 			_, _ = rt.TriggerWorkflow(r.Context(), "welcome-member", map[string]any{"email": m.Email})
 			hydrogo.WriteData(w, http.StatusOK, m, nil)
 		}); err != nil {
-			return err
+			panic(err)
 		}
 
 		// 4. Distributed cron job (runs once per minute across all nodes)
@@ -145,19 +200,25 @@ func init() {
 			rt.Logger().InfoContext(ctx, "running custom nightly job")
 			return nil
 		}); err != nil {
-			return err
+			panic(err)
 		}
 
 		// 5. Named handler invoked by YAML workflows (action: go.handler, handler: erp.sync)
-		return app.WorkflowAction("erp.sync", func(ctx context.Context, rt *hydrogo.Runtime, input map[string]any) (map[string]any, error) {
+		if err := app.WorkflowAction("erp.sync", func(ctx context.Context, rt *hydrogo.Runtime, input map[string]any) (map[string]any, error) {
 			return map[string]any{"synced": true, "member_id": input["member_id"]}, nil
-		})
+		}); err != nil {
+			panic(err)
+		}
 	})
-}`, 'plugin.go'),
-      h2('2. Compile a single binary with hydro build'),
-      p("Package your custom module alongside HydroGo core into one static binary with zero changes to `hydrohq/hydrogo`:"),
-      code('bash', `hydro build --with ./myplugin --output ./my-hydro
-./my-hydro serve --config config.yaml`),
+}`, 'plugins/erp-sync/plugin.go'),
+      h2('3. Compile & inspect your custom single binary'),
+      p("Run `hydro build` in your project directory (or `hydro dev` to auto-build and start the dev server). Cross-compile for Linux production servers directly with `--goos` / `--goarch`:"),
+      code('bash', `hydro build
+./bin/hydro version --json   # shows "edition": "custom" and "plugins": [...]
+./bin/hydro serve --config config.yaml
+
+# Cross-compile for a Linux VPS:
+hydro build --goos linux --goarch amd64 --output dist/hydro-linux-amd64`),
       tip("Check `examples/custom-backend` in the repository for a full working module with Go race tests."),
       h2('Public SDK API surface'),
       table(

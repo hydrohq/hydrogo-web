@@ -6,6 +6,15 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.12.0',
+    date: 'December 2026',
+    highlights: [
+      'Zero-checkout `hydro build` & `hydro.build.yaml`: build custom binaries in any project directory by downloading `github.com/hydrohq/hydrogo@<version>` via `go mod download`, with `--core`, `--manifest`, and cross-compilation (`--goos`, `--goarch`).',
+      'Custom edition safety & plugin metadata (`edition=custom`): custom binaries stamp `edition=custom` and compiled plugin paths (`hydro version --json`), while `hydro upgrade` blocks stock overwrites and points operators to `hydro.build.yaml` + `hydro build`.',
+      'Added `hydro plugin new <name>` scaffolding, `hydro plugin list`, and automatic `hydro dev` plugin builds when `hydro.build.yaml` is present (`--no-build` to opt out).',
+    ],
+  },
+  {
     version: 'v0.11.0',
     date: 'December 2026',
     highlights: [
