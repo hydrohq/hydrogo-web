@@ -26,9 +26,18 @@ trigger:
 steps:
   - id: welcome_mail
     action: mail.send
+    when: "event.total_cents >= 50000 && !(event.tags contains 'suppress_email')"
     to: "{{ event.email }}"
     subject: "Welcome aboard"
     text: "Your account is ready."
+
+  - id: fallback_note
+    action: record.create
+    when: "steps.welcome_mail.skipped == true"
+    collection: onboarding_logs
+    data:
+      email: "{{ event.email }}"
+      status: "skipped_mail"
 
   - id: wait_one_day
     action: delay
@@ -56,6 +65,13 @@ steps:
     handler: erp.sync
     input:
       member_id: "{{ event.id }}"`, 'workflows/welcome-member.yaml'),
+      h2('Conditional steps (`when:`)'),
+      p("Guard any step with a safe, bounded `when:` expression (`v0.11.0+`) evaluated against `event.*`, `steps.*`, and `run.*`. Supported operators: `==`, `!=`, `>`, `>=`, `<`, `<=`, `&&`, `||`, `!`, `contains`, parentheses, and optional `{{ path }}` wrappers:"),
+      ul(
+        "**Fail-fast validation:** Malformed `when:` expressions fail immediately on startup or `hydro workflow validate`.",
+        "**Non-destructive skipping:** Unmet conditions record a durable `skipped` step execution (`steps.<id>.skipped == true`) with a `Skipped` / `Atlandı` badge in Admin Studio instead of failing the run.",
+        "**No code execution:** Non-Turing-complete parser bounded to 512 chars, 64 tokens, and nesting depth 16.",
+      ),
       h2('Triggers & built-in actions'),
       table(
         ['Trigger / Action', 'Kind', 'Details'],
@@ -72,7 +88,7 @@ steps:
       ),
       h2('CLI, MCP & Admin Studio Replay'),
       ul(
-        "**Admin Studio (`/admin/workflows`):** Inspect definitions, filter runs (`pending`, `running`, `waiting`, `completed`, `failed`), view step outputs/errors, trigger manual runs, and click **Replay** to resume a failed run from the exact step that failed without re-running earlier completed steps.",
+        "**Admin Studio (`/admin/workflows`):** Inspect definitions, filter runs (`pending`, `running`, `waiting`, `completed`, `failed`), view step outputs/errors (`skipped` steps show a dedicated badge), trigger manual runs, and click **Replay** to resume a failed run from the exact step that failed without re-running earlier completed steps.",
         "**CLI validation & inspection:** Run `hydro workflow validate`, `hydro workflow list`, and `hydro workflow runs --status failed --json`.",
         "**MCP tools:** When `workflows` is active, AI coding agents see `workflow_list` and `workflow_runs` over stdio and HTTP MCP.",
         "**PostgreSQL RLS:** `workflow_runs` and `workflow_steps` enforce `hydrogo_tenant_isolation` row-level security identically to core collections.",
@@ -116,7 +132,9 @@ func init() {
 
 		// 3. Authenticated custom route (PublicAccess, RequireMember, or RequireStaff)
 		if err := app.Route("GET /api/v1/custom/member-me", hydrogo.RequireMember(), func(w http.ResponseWriter, r *http.Request) {
+			rt, _ := hydrogo.RuntimeFromContext(r.Context())
 			m, _ := hydrogo.MemberFromContext(r.Context())
+			_, _ = rt.TriggerWorkflow(r.Context(), "welcome-member", map[string]any{"email": m.Email})
 			hydrogo.WriteData(w, http.StatusOK, m, nil)
 		}); err != nil {
 			return err
@@ -150,6 +168,7 @@ func init() {
         ['`app.Route(pattern, access, handler, opts...)`', 'Mount routes with `PublicAccess()`, `RequireMember()`, `RequireStaff(perm)`, or `CSRFExempt()`.'],
         ['`app.Cron(name, spec, fn)`', 'Multi-node coordinated cron backed by atomic `ext_cron` DB slots.'],
         ['`app.WorkflowAction(name, fn)`', 'Expose Go functions with `*hydrogo.Runtime` (`DB()`, `Records()`, `Logger()`) to YAML workflows.'],
+        ['`rt.TriggerWorkflow(ctx, id, payload)`', 'Enqueue any YAML durable workflow run directly from hooks, custom routes, cron jobs, or `go.handler` steps (`v0.11.0+`).'],
         ['`hydrogo.HTTPError` (`BadRequest`, `Forbidden`, `Unprocessable`)', 'Safely surface `400..499` messages and field errors; plain `error` stays redacted as `400`/`500`.'],
       ),
     ),

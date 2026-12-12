@@ -6,6 +6,15 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.11.0',
+    date: 'December 2026',
+    highlights: [
+      'Conditional YAML workflow steps (`when:`): safe, bounded boolean evaluator supporting `==`, `!=`, `>`, `>=`, `<`, `<=`, `&&`, `||`, `!`, `contains`, parentheses, and `steps.<id>.skipped` chaining with zero DB migration required.',
+      'Admin Studio `/admin/workflows` step inspector renders a dedicated `Skipped` (`Atlandı`) badge for skipped steps alongside synced multi-locale translations.',
+      'Direct `rt.TriggerWorkflow(ctx, workflowID, payload)` on public `hydrogo.Runtime` so Go hooks, custom HTTP routes, cron jobs, and `go.handler` steps can enqueue durable workflows in one line.',
+    ],
+  },
+  {
     version: 'v0.10.0',
     date: 'December 2026',
     highlights: [
