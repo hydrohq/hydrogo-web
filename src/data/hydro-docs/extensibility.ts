@@ -233,5 +233,55 @@ hydro build --goos linux --goarch amd64 --output dist/hydro-linux-amd64`),
         ['`hydrogo.HTTPError` (`BadRequest`, `Forbidden`, `Unprocessable`)', 'Safely surface `400..499` messages and field errors; plain `error` stays redacted as `400`/`500`.'],
       ),
     ),
+
+    page(
+      'testing-plugins',
+      'Testing Go Plugins (hydrotest)',
+      'Fast, isolated, race-safe Go unit testing for HydroGo plugins using in-memory fakes with zero database or network setup.',
+      p("The `github.com/hydrohq/hydrogo/hydrotest` package (`v0.13.0+`) gives Go plugin authors an isolated `*hydrogo.App` and `*hydrogo.Runtime` backed by thread-safe in-memory fakes — with zero `internal/*` imports and zero test databases required."),
+      h2('1. Scaffolded automatically by hydro plugin new'),
+      p("Every plugin created with `hydro plugin new <name>` includes a runnable `plugin_test.go` wired to `hydrotest.New(t)`."),
+      code('go', `package erpsync
+
+import (
+	"net/http"
+	"testing"
+
+	"github.com/hydrohq/hydrogo/hydrotest"
+)
+
+func TestErpSyncPlugin(t *testing.T) {
+	h := hydrotest.New(t)
+	h.MustRegister(t, Register)
+
+	// 1. Verify RequireMember authentication enforcement and JSON route response
+	if res := h.DoRoute(t, http.MethodGet, "/api/v1/custom/erp-sync/ping", nil); res.Code != http.StatusUnauthorized {
+		t.Fatalf("unauthenticated status = %d, want 401", res.Code)
+	}
+	authed := h.DoRoute(t, http.MethodGet, "/api/v1/custom/erp-sync/ping", nil,
+		hydrotest.AsMember("mem_1", "ada@example.com"),
+		hydrotest.WithTenant("t_main"),
+	)
+	if authed.Code != http.StatusOK {
+		t.Fatalf("authenticated status = %d", authed.Code)
+	}
+
+	// 2. Assert side effects on in-memory Records, Workflows spy, and WorkflowAction handlers
+	out, err := h.RunWorkflowAction(t, "erp_sync.handle", map[string]any{"hello": "world"})
+	if err != nil || out["ok"] != true {
+		t.Fatalf("out=%v err=%v", out, err)
+	}
+}`, 'plugins/erp-sync/plugin_test.go'),
+      h2('2. Available test harness helpers'),
+      table(
+        ['Helper / Fake', 'Purpose'],
+        ['`hydrotest.New(t)`', 'Returns a `Harness` (`App`, `Runtime`, `Records`, `Workflows`, `Logs`) ready for `t.Parallel()`.'],
+        ['`h.Records` (`MemoryRecordStore`)', 'In-memory `hydrogo.RecordStore` with `Seed`, `All`, `Count`, and `AssertCount(t, col, want)`.'],
+        ['`h.Workflows` (`WorkflowSpy`)', 'Captures `rt.TriggerWorkflow(...)` payloads; supports `AssertTriggered(t, id)` and `FailNext(err)`.'],
+        ['`h.DoRoute(t, method, path, body, opts...)`', 'Invokes custom routes through `AsMember`, `AsStaff`, `WithTenant`, and `WithHeader`.'],
+        ['`h.TriggerBefore*` / `h.TriggerAfterOrderPaid`', 'Runs lifecycle hooks directly and returns mutated `*hydrogo.RecordEvent` / errors.'],
+        ['`h.RunWorkflowAction` / `h.RunCron`', 'Executes registered Go workflow steps and scheduled cron handlers against `h.Runtime`.'],
+      ),
+    ),
   ],
 };

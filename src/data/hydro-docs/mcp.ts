@@ -23,7 +23,14 @@ export const mcp: DocSection = {
       'setup',
       'Connecting AI Agents',
       "Step-by-step instructions to configure Google Antigravity, Cursor, Claude Desktop, and Claude Code with HydroGo MCP in under 30 seconds.",
-      h2('1. Generate MCP Config'),
+      h2('1. Admin Studio → AI Access (`/admin/ai-access`)'),
+      p("Platform admins can configure and audit AI agents directly inside Admin Studio under **AI Access** (`v0.13.0+`):"),
+      ul(
+        "**Live MCP endpoint & 1-click configs:** Copy the Streamable HTTP endpoint (`GET/POST /api/v1/mcp`) or switch between ready-to-paste tabs for **Antigravity**, **Cursor**, **Claude Code**, and **Claude Desktop**.",
+        "**Token management:** View active API keys and personal access tokens (prefix, scopes, last-used timestamp) and revoke any token immediately without touching the CLI.",
+        "**Filtered AI audit trail:** Inspect AI/MCP write mutations (`actor_type=ai_agent`, `content.create/update/delete`, `content_type.defined`) backed by HydroGo's SHA-256 hash chain.",
+      ),
+      h2('2. Generate MCP Config via CLI'),
       p("When running as a daemon (`hydro serve`), HydroGo exposes MCP over **Streamable HTTP (`2025-03-26`) & SSE** at `GET /api/v1/mcp` and `POST /api/v1/mcp`. Generate ready-to-paste `mcpServers` JSON snippets directly from your project root:"),
       code('bash', `# Local stdio config (picks up config.yaml automatically if present)
 hydro mcp config --config config.yaml

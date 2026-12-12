@@ -6,6 +6,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.13.0',
+    date: 'December 2026',
+    highlights: [
+      'Admin Studio **AI Access & MCP** screen (`/admin/ai-access`, #45): live Streamable HTTP MCP URL, 1-click copy tabs (`Antigravity`, `Cursor`, `Claude Code`, `Claude Desktop`), exposed MCP tools catalog, active API token management with instant revocation, and filterable AI write audit log.',
+      'Public `github.com/hydrohq/hydrogo/hydrotest` testing package (#43): isolated in-memory test harness (`hydrotest.New(t)`, `MemoryRecordStore`, `WorkflowSpy`, `DoRoute` with `AsMember`/`AsStaff`/`WithTenant`, hook triggers, `RunWorkflowAction`, and `RunCron`) used by `hydro plugin new`.',
+    ],
+  },
+  {
     version: 'v0.12.0',
     date: 'December 2026',
     highlights: [
