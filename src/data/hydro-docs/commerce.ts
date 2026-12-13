@@ -25,7 +25,7 @@ export const commerce: DocSection = {
         ['Component', 'Storage', 'Concurrency Guarantee'],
         ['Catalog (Products, Categories)', 'YAML + Content Engine', 'Cached edge reads, instant zero-build publish'],
         ['Cart & Line Items', 'SQL (`commerce_carts`, `items`)', 'Session or anonymous cart cookie with atomic updates'],
-        ['Inventory & Stock', 'SQL (`commerce_stock`)', 'Deterministic variant locking to reduce lock-order deadlocks (such as PostgreSQL `40P01`)'],
+        ['Inventory & Stock', 'SQL (`commerce_stock`, `commerce_stock_movements`)', 'Atomic delta updates (`available = available + delta`), immutable movement ledger, CAS physical count checks, and lock-order deadlock prevention (`v0.15.0+`)'],
         ['Orders & Payments', 'SQL (`commerce_orders`)', 'Atomic `ClaimCart` serialization with idempotent retry keys'],
       ),
       tip("HydroGo serializes concurrent multi-tab checkout attempts via atomic cart claims, preventing duplicate orders or inventory race conditions."),

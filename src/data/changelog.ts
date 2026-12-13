@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.15.0',
+    date: 'December 14, 2026',
+    highlights: [
+      '**Admin Studio App Shell, Themes & Workspaces (#72, #151, #158):** Added `admin_theme` presets (`default`, `soft-app`, `minimal-rail`), `app_mode` UI chrome hiding, hybrid `admin_app.workspaces[]` switcher across CMS/CRM/ERP surfaces, extension `ctx.ui` + `hydro dev` watch reload, live sidebar queues, and config-pinned indicators.',
+      '**Declarative ERP/CRM Primitives (#85–#92, #118):** Added master-detail `lines` with exact decimal rollups, saved filter tabs & drag-and-drop Kanban boards, Resource Calendar with atomic slot guards, immutable cancel/amend (`-v2`) workflows, parameterized record/bulk actions, backlink related lists & activity timeline, exact rational Aggregate API, server-enforced `read_permission`/`write_permission`, and mandatory optimistic locking.',
+      '**Print Templates, Dry-Run Import, Delta Stock & Search Synonyms (#75–#77, #93, #94, #111):** Added `html/template` `@media print` engine + Admin preview modal, zero-dependency CSV/XLSX dry-run import + templates, atomic delta stock ledger (`commerce_stock_movements`) + `StockView`, and `search_synonyms` across SQLite FTS5, PostgreSQL `tsvector`, MySQL `FULLTEXT`, and Meilisearch.',
+      '**Enterprise Security, Compliance, AI & Air-Gapped Operations (#78–#82, #98, #104–#112):** Added outbound egress firewall & Admin CIDR/GeoIP fence, AES-256-GCM field encryption + blind indexes, retention policies/legal holds/DSAR/PII masking, `residency` metadata + `hydro compliance report`, on-prem OpenAI-compatible AI adapters with token budget ledger, `App.RegisterMigration` + private attachments, release tracks (`stable`/`beta`/`alpha`), and internal `file://`/mirror signed updates (`update.manifest_url`).',
+    ],
+  },
+  {
     version: 'v0.14.1',
     date: 'December 12, 2026',
     highlights: [

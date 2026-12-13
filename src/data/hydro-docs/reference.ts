@@ -57,6 +57,8 @@ export const reference: DocSection = {
         ['`hydro db diff [runtime flags]`', 'Compare the database with the expected schema.'],
         ['`hydro db reindex [runtime flags]`', 'Rebuild database indexes.'],
         ['`hydro search reindex [--collection ID] [--json] [runtime flags]`', 'Rebuild declarative collection full-text search documents (`SQL` or `Meilisearch`, `v0.14.0+`).'],
+        ['`hydro pack list|apply|export`', 'Inspect, apply, or package reusable schema + workflow App Packs (`v0.15.0+`).'],
+        ['`hydro compliance report [--format json|html]`', 'Generate a live data residency, encryption, retention, and security posture compliance report (`v0.15.0+`).'],
       ),
       h2('Content and users'),
       table(

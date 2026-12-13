@@ -78,10 +78,12 @@ hydro upgrade rollback --yes   # restores .prev binary if needed`),
       h2('Safe opt-in auto-updates & health watchdog'),
       p("Unattended updates are **off by default** (`channel: off`) and can be enabled per-instance from **System → System Updates → Automatic Updates** (or locked via `HYDRO_AUTO_UPDATE=off|patch|minor`):"),
       ul(
-        "**Channels:** `off` (manual only), `patch` (`0.7.x → 0.7.y`, recommended for production), or `minor` (`0.7.x → 0.8.x`). Major version bumps (`0.x → 1.x`) and releases marked `auto_update: false` or blocked by `min_upgrade_from` are never auto-applied.",
+        "**Channels & Release Tracks:** `off` (manual only), `patch` (`0.x.y → 0.x.z`), or `minor`, paired with signed release tracks (`stable`, `beta`, `alpha`) via `update.track` (`v0.15.0+`). Releases marked `auto_update: false` or violating `min_upgrade_from` / `min_go_version` are blocked cleanly.",
         "**Maintenance window & jitter:** Applies only inside the configured local hour window (default `03:00–05:00`) with a random 0–15 minute startup jitter.",
-        "**Pre-update backup & 60s health watchdog:** Before restarting, HydroGo takes a consistent SQLite snapshot (`SnapshotSQLiteFile`), keeps a `.prev` binary copy, runs `hydro migrate`, and writes `pending_update.json`. On restart, a startup watchdog polls database & migration readiness every 3s for 60s (and checks listener bind errors). If readiness fails, HydroGo automatically rolls back to `.prev` and triggers a 6-hour failure backoff for that version.",
+        "**Pre-update backup & 60s health watchdog:** Before restarting, HydroGo takes a pre-migration database snapshot, keeps a `.prev` binary copy, verifies `schema_version` compatibility, and starts a 60s readiness watchdog that automatically rolls back on failure.",
       ),
+      h2('Air-gapped & internal update mirrors (`v0.15.0+`)'),
+      p("Disconnected networks and air-gapped enterprise environments can distribute signed updates from an internal HTTPS mirror or a local `file://` path using `update.manifest_url`, optional `update.public_key`, and `update.allow_private_host: true` (`--allow-internal-mirror` in CLI). Ed25519 signature, SHA-256 verification, and `.prev` rollback remain enforced end-to-end."),
       code('bash', `# Admin API endpoints
 GET  /api/v1/admin/system/updates         # check status & changelog (?refresh=1 bypasses 10m cache)
 POST /api/v1/admin/system/updates/apply   # verify, migrate, & trigger graceful re-exec

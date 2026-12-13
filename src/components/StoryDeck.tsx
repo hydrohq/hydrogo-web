@@ -16,14 +16,14 @@ interface StoryRow {
 const STORIES: StoryRow[] = [
   {
     num: '01',
-    eyebrow: 'SCHEMA ON ARRIVAL',
-    title: 'Every YAML schema builds your API and Studio automatically',
+    eyebrow: 'SCHEMA TO STUDIO',
+    title: 'One YAML schema compiles into CMS, CRM, and ERP surfaces',
     description:
-      'Declare collections, fields, validations, and relations once. HydroGo updates SQLite WAL, PostgreSQL forced RLS, or MySQL tables, mounts the Svelte 5 editor, and serves cached REST + live SSE streams.',
+      'Declare collections, master-detail line items, exact decimal rollups, permissions, and workflows once. HydroGo updates SQLite WAL, PostgreSQL forced RLS, or MySQL tables and mounts lists, Kanban boards, calendars, and print previews automatically.',
     bullets: [
-      'Zero recompiles when models or locales evolve',
-      'OpenAPI 3.1 contract + @hydrohq/client TypeScript SDK stay in sync',
-      'Built-in visual page builder & block collections ready on day one',
+      'Master-detail lines, exact rational rollups & immutable amend (-v2) workflows',
+      'Hybrid CMS/CRM/ERP workspace switcher, theme presets & zero-glue OpenAPI SDK',
+      'Server-enforced field permissions, search synonyms & dry-run CSV/XLSX imports',
     ],
     ctaLabel: 'See how schemas work',
     ctaHref: '/cms',
@@ -33,13 +33,13 @@ const STORIES: StoryRow[] = [
   {
     num: '02',
     eyebrow: 'ATOMIC COMMERCE',
-    title: 'Products, variant matrices, and stock holds in the same binary',
+    title: 'Products, variant matrices, and ledgered stock in one binary',
     description:
-      'No separate commerce plugin stack or second commerce service with its own admin. Manage SKUs, custom variant pricing overrides, promo codes, refunds, and concurrent stock reservations with 0% platform fees.',
+      'No separate commerce plugin stack or second service with its own admin. Manage SKUs, custom variant pricing overrides, atomic delta stock adjustments, movement ledgers, and concurrent stock reservations with 0% platform fees.',
     bullets: [
-      '15-minute atomic inventory locks prevent ad-burst overselling',
+      '15-minute atomic inventory locks + delta movement ledger & CAS stock counts',
       'Base-price fallback with explicit variant override indicators in Studio',
-      'Production-hardened across 500+ variant SKUs and real payment gateways',
+      'Exact decimal aggregates, print invoices & pluggable payment gateways',
     ],
     ctaLabel: 'Explore Commerce Core',
     ctaHref: '/commerce',
@@ -49,14 +49,14 @@ const STORIES: StoryRow[] = [
   },
   {
     num: '03',
-    eyebrow: 'SAFE SELF-UPDATES',
-    title: 'Signed updates verify themselves and roll back in 60s',
+    eyebrow: 'SOVEREIGN & AIR-GAPPED OPS',
+    title: 'Signed updates, field encryption, and compliance out of the box',
     description:
-      'No juggling 24 plugins at 3 a.m. HydroGo verifies Ed25519 release signatures and SHA-256 digests, runs migrations inside the new binary, and restores .prev automatically if readiness checks fail.',
+      'Run across strict enterprise networks or single-VPS setups. HydroGo verifies Ed25519 release signatures across stable/beta/alpha tracks or internal file:// mirrors, enforces outbound egress firewalls, and generates live compliance reports.',
     bullets: [
-      'Pre-update SQLite snapshot & migration safety gate before restart',
-      'Configurable maintenance windows (off / patch / minor)',
-      'Update indicator right inside the Admin Studio sidebar',
+      'AES-256-GCM encrypted fields, legal holds, DSAR bundles & CIDR/GeoIP fencing',
+      'Pre-update DB snapshots, split-brain schema guards & 60s .prev auto-rollback',
+      'On-premise OpenAI-compatible AI adapters with per-tenant budget ledger',
     ],
     ctaLabel: 'How self-updates work',
     ctaHref: '/updates',

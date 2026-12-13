@@ -19,6 +19,8 @@ export const security: DocSection = {
         ['`security.mfa_required_roles`', '`[admin]`', 'Force MFA for powerful roles. Enrol accounts first.'],
         ['`security.preview_signing_key`', '32+ random bytes', 'Signs draft preview links.'],
         ['`security.public_api_origins`', 'Your frontend origins', 'Allow cross-origin browser reads of published content only from these origins.'],
+        ['`security.egress`', '`allowlist` / trusted hosts', 'Outbound firewall policy blocking SSRF and unapproved webhook/AI destinations (`v0.15.0+`).'],
+        ['`security.admin_allowed_cidrs`', 'Corporate / VPN CIDRs', 'Restrict `/admin` and `/api/v1/admin/*` access by network range and optional GeoIP country (`v0.15.0+`).'],
         ['`database.dsn`', 'From environment', 'Keep credentials out of files you commit.'],
       ),
       code('bash', "# generate a 32-byte secret\nopenssl rand -hex 32     # 64 hex characters = 32 bytes\nopenssl rand -base64 32"),
@@ -62,6 +64,12 @@ export const security: DocSection = {
         "Never commit real values for DSNs, SMTP passwords, S3 keys or signing keys. Use `HYDRO_*` environment variables or your platform's secret store.",
         "Webhook secrets are never read from YAML; set `HYDRO_WEBHOOK_SECRET`.",
         "Personal tokens and API keys are shown once at creation and stored hashed.",
+      ),
+      h2('Enterprise privacy, encryption & compliance (v0.15.0+)'),
+      ul(
+        "**Field Encryption & Key Rotation:** Mark sensitive fields `encrypted: true` (AES-256-GCM) with optional `blind_index: true` for domain-separated exact filters and online key rotation.",
+        "**Retention, Legal Holds & DSAR:** Enforce per-collection `retention_days`, exempt individual records with `legal_hold_field`, export GDPR/KVKK DSAR bundles, and mask PII automatically when restoring non-production environments.",
+        "**Data Residency & Compliance Reports:** Configure `residency` (`region`, `country`, `classification`, `data_controller`, `dpo_contact`) and generate live audit-ready JSON/HTML posture reports via `GET /api/v1/admin/compliance` or `hydro compliance report`.",
       ),
     ),
 

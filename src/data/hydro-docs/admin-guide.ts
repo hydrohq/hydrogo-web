@@ -20,7 +20,7 @@ export const adminGuide: DocSection = {
       h2('Layout'),
       table(
         ['Area', 'What it does'],
-        ['Sidebar', 'Dashboard, Pages, News, Media Library, Members, your content types, Commerce (only when the `commerce` module is enabled; screens live under `/admin/commerce`), Settings, Users and Roles, Telemetry, Audit Log. Collapses to icons; on phones it opens as a drawer.'],
+        ['Sidebar', 'Dashboard, Pages, News, Media Library, Members, your content types, Commerce (when `commerce` is active under `/admin/commerce`), Settings, Users and Roles, Telemetry, Audit Log. Supports `admin_theme` presets (`default`, `soft-app`, `minimal-rail`), `app_mode`, hybrid `admin_app.workspaces[]` switchers, and live queue counters (`v0.15.0+`).'],
         ['Quick Create', 'A button at the top of the sidebar for the most common new things: page, article, media upload.'],
         ['Search', 'Global admin search across content (the search box in the header).'],
         ['Notifications', 'In-app notices such as content awaiting attention, plus real-time SSE toast alerts when commerce orders are paid (`staff:commerce`) or durable workflows fail (`staff:workflows`, `v0.14.1+`). Daily digests can be switched on per user.'],
@@ -101,6 +101,14 @@ export const adminGuide: DocSection = {
         "**Revisions** (when enabled) list saved versions; compare one with the current record and restore it.",
         "**Locale tabs** appear when the site has more than one locale and the type has `localized` fields. See [Content locales](doc:multi-language/content-locales).",
         "**Schema-driven product relation tabs:** Any `products` field with `kind: relation`, target `products`, and `many: true` automatically appears as a dedicated visual picker tab inside the Product Editor with search and category filtering.",
+      ),
+      h2('ERP, CRM & Commerce Studio views (v0.15.0+)'),
+      ul(
+        "**Saved Tabs, Kanban & Resource Calendar:** Content types declaring `views` automatically render filtered tab pills with live counts, drag-and-drop Kanban lanes, and resource scheduling calendars with conflict guards.",
+        "**Inline Master-Detail & Activity Timeline:** Child `lines` tables recalculate decimal totals live, alongside backlink `related_lists` tabs and permission-filtered revision/audit timelines.",
+        "**Document Print Preview & CSV/XLSX Dry-Run Import:** Preview `@media print` templates (`A4`, `A5`, `80mm`) or inspect row-level dry-run spreadsheet validation before committing imports.",
+        "**Atomic Delta Stock (`StockView`):** Adjust inventory in delta mode (`+N` / `-N` replenishment with audit reasons and `idempotency_key`) or reconcile physical counts safely with compare-and-swap checks.",
+        "**Config-Pinned Locks & Custom Extensions:** Fields overridden by `config.yaml` or `HYDRO_*` env vars show a locked indicator, while external plugins can register custom Svelte views and sidebar queues via `ctx.ui`.",
       ),
       h2('Content types management'),
       p("The **Content Types** area lists the definitions HydroGo loaded, with their fields and record counts. Definitions are authored as YAML in the project; see [Content types](doc:content-types/overview)."),
