@@ -4,6 +4,10 @@ allowBuilds:
   workerd: true
 overrides:
   ws: '>=8.23.0'
+  # GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff: parse() and stringify() stack
+  # overflow on deeply nested selectors. svgo pins css-what 7.x, 8.1.0 is the
+  # first safe release; every consumer in the tree is ESM.
+  css-what: '^8.1.0'
 minimumReleaseAgeExclude:
   - '@astrojs/runtime@0.1.2'
   - astro@7.4.13
