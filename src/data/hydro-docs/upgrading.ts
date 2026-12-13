@@ -87,6 +87,22 @@ GET  /api/v1/admin/system/updates         # check status & changelog (?refresh=1
 POST /api/v1/admin/system/updates/apply   # verify, migrate, & trigger graceful re-exec
 GET  /api/v1/admin/system/updates/policy  # read auto-update channel & maintenance window
 POST /api/v1/admin/system/updates/policy  # save channel (off | patch | minor) & hours (0-23)`),
+      h2('Release tracks (`stable`, `beta`, `alpha`)'),
+      p("The update channel says how far a version may jump; the **release track** says which release train this instance follows. They are separate settings, both defaulting to the safest option."),
+      table(
+        ['Track', 'Receives', 'Use for'],
+        ['`stable` (default)', 'Stable releases only', 'Production sites.'],
+        ['`beta`', 'Stable and beta pre-releases', 'Staging or a pilot deployment that wants early access.'],
+        ['`alpha`', 'Stable, beta and alpha pre-releases', 'Development and acceptance testing.'],
+      ),
+      ul(
+        "Set the track in **System → System Updates** or with `POST /api/v1/admin/system/updates/policy` (`release_track: stable | beta | alpha`).",
+        "An invalid track is rejected with a validation error; changing the track while `HYDRO_UPDATE_TRACK` is set returns `409 Conflict` because the environment variable locks it.",
+        "Pre-release tags such as `v0.15.0-rc.1` are published as GitHub pre-releases and never move the `latest` container tag.",
+        "A candidate release is filtered by the track before it is offered, so a `stable` instance never sees a beta manifest even when one is newer.",
+      ),
+      code('bash', `# Pin the track and update channel from the environment (locks both in the admin)
+HYDRO_UPDATE_TRACK=beta HYDRO_AUTO_UPDATE=patch hydro serve --config config.yaml`),
       h2('Upgrading custom `hydro build` binaries (`edition=custom`)'),
       p("When you compile Go plugins into your binary with `hydro build`, HydroGo stamps `edition=custom` and your plugin list into the executable. In-place stock auto-updates (`hydro upgrade apply`) are **blocked on purpose** so a stock release binary cannot overwrite your compiled Go plugins."),
       code('bash', `# 1. Bump the core version in hydro.build.yaml (e.g. core: v0.12.0) and update go.mod if needed
