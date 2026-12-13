@@ -78,10 +78,40 @@ export const commerce: DocSection = {
         ['`GET`', '`/api/v1/admin/commerce/orders`', 'Search, filter, and paginate through customer orders.'],
         ['`GET`', '`/api/v1/admin/commerce/orders/{id}`', 'Detailed order breakdown with line items and audit log.'],
         ['`GET`', '`/api/v1/admin/commerce/stock`', 'Overview of inventory levels across all catalog variants.'],
-        ['`POST`', '`/api/v1/admin/commerce/stock`', 'Adjust physical stock count or trigger inventory replenishment.'],
+        ['`POST`', '`/api/v1/admin/commerce/stock`', 'Set an absolute available count, with optional `expected_available` compare-and-set.'],
+        ['`POST`', '`/api/v1/admin/commerce/stock/adjust`', 'Apply an atomic relative stock delta (`restock`, `return`, `damage`, `correction`).'],
+        ['`GET`', '`/api/v1/admin/commerce/stock/{variantID}/movements`', 'Read the immutable stock movement ledger for one variant.'],
         ['`POST`', '`/api/v1/admin/commerce/discount-codes`', 'Create percentage or fixed-amount promotional voucher codes.'],
         ['`POST`', '`/api/v1/admin/commerce/orders/{id}/shipment`', 'Mark an order as dispatched and attach tracking details.'],
       ),
+      h2('Atomic stock corrections'),
+      p("Two admins (or an admin and the checkout worker) can change the same variant at once. Absolute counts overwrite each other, so HydroGo always applies the delta in a single conditional SQL update and records an immutable movement row in the same transaction:"),
+      code('bash', `# Relative correction: +12 restock, 3 damaged, or a negative correction
+curl -X POST https://cms.example.com/api/v1/admin/commerce/stock/adjust \\
+  -H "Authorization: Bearer $ADMIN_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "variant_id": "var_123",
+    "delta": -3,
+    "kind": "damage",
+    "note": "Crushed in transit",
+    "idempotency_key": "stock-adj-2026-12-13-001"
+  }'
+
+# Absolute physical count with compare-and-set
+curl -X POST https://cms.example.com/api/v1/admin/commerce/stock \\
+  -H "Authorization: Bearer $ADMIN_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"variant_id":"var_123","available":48,"expected_available":51}'`),
+      table(
+        ['Behaviour', 'Detail'],
+        ['Atomic delta', '`UPDATE commerce_stock SET available = available + delta WHERE variant_id = ? AND available + delta >= 0`; the row moves once, never read-then-write.'],
+        ['No negative stock', 'An adjustment that would drop available below zero changes nothing and returns `409` (`stock adjustment would reduce available inventory below zero`).'],
+        ['Immutable ledger', 'Every change writes `commerce_stock_movements` with `available_before`, `available_after`, `delta`, `kind`, note and actor. Reserved counts are untouched.'],
+        ['Compare-and-set', '`expected_available` on the absolute endpoint rejects a stale count with `409` (`code: stock_conflict`). The error details carry `current_available` and `current_reserved` as strings, so parse them before retrying.'],
+        ['Idempotent retries', 'Send `idempotency_key` (body or `Idempotency-Key` header). On `/stock/adjust` a replay returns the stored movement with `"duplicate": true`; on the absolute endpoint it leaves the count unchanged and returns the current stock. Reusing a key with a different delta or count returns a conflict.'],
+      ),
+      note("Use `POST /api/v1/admin/commerce/stock/adjust` for day-to-day corrections and the absolute endpoint only for a physical count. Both require `admin.commerce.write`."),
     ),
 
     page(

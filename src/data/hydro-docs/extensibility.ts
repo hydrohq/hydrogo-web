@@ -220,6 +220,33 @@ func init() {
 # Cross-compile for a Linux VPS:
 hydro build --goos linux --goarch amd64 --output dist/hydro-linux-amd64`),
       tip("Check `examples/custom-backend` in the repository for a full working module with Go race tests."),
+      h2('4. Plugin SQL migrations (`RegisterMigration`)'),
+      p("Most business data belongs in YAML collections, which need no migration. When a plugin needs its own relational tables (a double-entry ledger, stock reservations, strict foreign-key joins), register versioned SQL for all three dialects with `App.RegisterMigration`. `hydro migrate` applies the steps in order and records a checksum per step, so re-running is idempotent and editing an already-applied step fails closed."),
+      code('go', `func init() {
+	hydrogo.Register(func(app *hydrogo.App) {
+		if err := app.RegisterMigration("billing", []hydrogo.MigrationStep{
+			{
+				ID:       "0001_init",
+				SQLite:   "CREATE TABLE ext_billing_ledger (id TEXT PRIMARY KEY, amount INTEGER NOT NULL);",
+				Postgres: "CREATE TABLE ext_billing_ledger (id TEXT PRIMARY KEY, amount BIGINT NOT NULL); " +
+					"ALTER TABLE ext_billing_ledger ENABLE ROW LEVEL SECURITY; " +
+					"ALTER TABLE ext_billing_ledger FORCE ROW LEVEL SECURITY;",
+				MySQL:    "CREATE TABLE ext_billing_ledger (id VARCHAR(64) PRIMARY KEY, amount BIGINT NOT NULL);",
+			},
+		}); err != nil {
+			panic(err)
+		}
+	})
+}`, 'plugins/billing/migrations.go'),
+      ul(
+        "**Namespace** must match `^[a-z][a-z0-9_]{1,24}$` and is unique per app; a second registration of the same namespace is rejected.",
+        "**Table prefix:** every table a step creates must start with `ext_<namespace>_`, so plugin tables cannot collide with core tables.",
+        "**PostgreSQL:** each created table must `ENABLE` and `FORCE ROW LEVEL SECURITY`, matching core's fail-closed tenant policy.",
+        "**Step IDs** match `^[0-9]{4}_[a-z][a-z0-9_]{1,48}$` (for example `0001_init`), run in registration order, and may not repeat.",
+        "**All three dialects** (`SQLite`, `Postgres`, `MySQL`) are required for every step; validation fails on an empty one.",
+        "**Immutability:** an applied step is checksummed. Change it by adding a new step, never by editing the old SQL.",
+      ),
+      note("Register migrations in Go code that is compiled into the binary. If the plugin is missing, `hydro migrate` cannot see its steps, so deploy the custom binary first, then migrate."),
       h2('Public SDK API surface'),
       table(
         ['API', 'Purpose'],
@@ -229,6 +256,9 @@ hydro build --goos linux --goarch amd64 --output dist/hydro-linux-amd64`),
         ['`app.Route(pattern, access, handler, opts...)`', 'Mount routes with `PublicAccess()`, `RequireMember()`, `RequireStaff(perm)`, or `CSRFExempt()`.'],
         ['`app.Cron(name, spec, fn)`', 'Multi-node coordinated cron backed by atomic `ext_cron` DB slots.'],
         ['`app.WorkflowAction(name, fn)`', 'Expose Go functions with `*hydrogo.Runtime` (`DB()`, `Records()`, `Logger()`) to YAML workflows.'],
+        ['`app.RegisterMigration(namespace, steps)`', 'Add versioned plugin tables for SQLite, PostgreSQL and MySQL under the `ext_<namespace>_` prefix (applied by `hydro migrate`).'],
+        ['`app.RegisterAdminExtension(ext)`', 'Serve prebuilt admin ESM views, nav items and widgets from an embedded `fs.FS` under `/admin/ext/<id>/`.'],
+        ['`app.AdminSidebarProvider(name, fn)`', 'Feed live badge counts and KPI queue widgets to `GET /api/v1/admin/sidebar-data`.'],
         ['`rt.TriggerWorkflow(ctx, id, payload)`', 'Enqueue any YAML durable workflow run directly from hooks, custom routes, cron jobs, or `go.handler` steps (`v0.11.0+`).'],
         ['`rt.Publish(ctx, channel, payload)`', 'Broadcast JSON events to authorized SSE and RFC 6455 WebSocket subscribers (`public:*`, `member:<id>`, `staff:*`, `v0.14.0+`).'],
         ['`hydrogo.HTTPError` (`BadRequest`, `Forbidden`, `Unprocessable`)', 'Safely surface `400..499` messages and field errors; plain `error` stays redacted as `400`/`500`.'],

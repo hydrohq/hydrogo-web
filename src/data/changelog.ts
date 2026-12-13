@@ -6,6 +6,22 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.14.1',
+    date: 'December 12, 2026',
+    highlights: [
+      'TypeScript Client SDK (`@hydrohq/client@0.14.1`): `client.search(query)` for `/api/v1/search` (collections, locale, paging, draft visibility with a bearer token) and `client.realtime.subscribe(channels, cb, { transport: "sse" | "ws" })` with `Last-Event-ID` replay and automatic exponential-backoff reconnects.',
+      'Admin Studio live notifications: workflow engine failures publish structured `workflow.failed` events to `staff:workflows`, and the notification bell subscribes to `staff:commerce` (`order.paid`) and `staff:workflows` over SSE with a live indicator and clickable toasts.',
+    ],
+  },
+  {
+    version: 'v0.14.0',
+    date: 'December 12, 2026',
+    highlights: [
+      'Declarative full-text and pluggable collection search (#41): `search_weight` (1–10) on searchable fields, a three-dialect index migration (SQLite FTS5, PostgreSQL `tsvector` + GIN + forced RLS, MySQL `FULLTEXT`), pluggable `search.IndexDriver` (built-in SQL plus Meilisearch via `search.driver` / `HYDRO_SEARCH_*`), public `GET /api/v1/search`, and `hydro search reindex`.',
+      'Auth-aware realtime SSE and pure-Go WebSockets (#42): channel policies across `public:*`, `member:<id>`, `staff:*` and `content:<type>`, `GET /api/v1/realtime/events` with `Last-Event-ID` replay, RFC 6455 `/api/v1/realtime/ws` with Origin defense, automatic `order.paid` broadcasts, and `rt.Publish` plus `hydrotest.RealtimeSpy`.',
+    ],
+  },
+  {
     version: 'v0.13.0',
     date: 'December 2026',
     highlights: [

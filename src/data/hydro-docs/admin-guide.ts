@@ -108,6 +108,157 @@ export const adminGuide: DocSection = {
     ),
 
     page(
+      'admin-shell',
+      'Customizing the admin shell',
+      "Rebrand the admin with theme tokens, turn it into a focused operations app with role-scoped navigation, and add custom screens, widgets and live counters from Go.",
+      p("The admin at `/admin` is a Svelte 5 single-page app compiled into the `hydro` binary. Four composable layers let a vertical product (ERP, booking desk, case management) reuse it without forking core or shipping a second admin frontend. Theme and app-mode settings are `config.yaml` only and apply on restart. Custom screens, widgets, live counters and migrations are Go registrations compiled into your own binary, so they need a `hydro build` rebuild and a redeploy of the new binary."),
+      h2('1. Theme presets and tokens (`admin_theme`)'),
+      p("Pick a preset, override individual color tokens, lock the admin to light mode, and optionally serve your own stylesheet:"),
+      code('yaml', `admin_theme:
+  preset: "soft-app"          # default | soft-app | minimal-rail
+  sidebar_bg: "#f3f5f8"       # #rrggbb
+  page_bg: "#f9fafb"          # #rrggbb
+  card_bg: "#ffffff"          # #rrggbb
+  radius: "16px"              # px, rem or em
+  font_family: "Inter, system-ui, sans-serif"
+  force_light: true
+  custom_css: "theme/admin.css"`, 'config.yaml'),
+      table(
+        ['Preset', 'Look'],
+        ['`default`', 'High-contrast graphite surfaces with a `0.5rem` corner radius.'],
+        ['`soft-app`', 'Ice-grey sidebar, elevated white cards, roomier page padding and `16px` corners.'],
+        ['`minimal-rail`', 'Neutral hairline palette; the desktop sidebar starts as a compact icon rail until toggled open.'],
+      ),
+      ul(
+        "**Token overrides** are applied on top of the preset, so you can change only the sidebar background or the radius.",
+        "**`force_light: true`** locks dark mode before first paint (the theme switchers disappear from the header and user menu).",
+        "**`custom_css`** must be a `.css` file, at most 256 KiB. It is served at `GET /admin/custom.css` with `ETag` caching and `X-Content-Type-Options: nosniff`, and linked in the admin `<head>` automatically.",
+      ),
+      note("Invalid values fail configuration validation at startup: colors must be `#rrggbb`, `radius` a numeric `px`/`rem`/`em` length, and `custom_css` may not contain `..` segments or a non-`.css` extension."),
+      h2('2. App mode and role navigation (`admin_app`)'),
+      p("`app_mode` swaps the stock CMS sidebar (Pages, News, Media, generic collection lists, Quick Create) for your own navigation and landing route:"),
+      code('yaml', `admin_app:
+  app_mode: true
+  default_route: "/schedule"
+  hide_quick_create: true
+  show_system: false
+  sidebar_config:
+    show_collections: ["orders"]     # optional whitelist of content types
+    groups:
+      - id: ops
+        label: "Operations"
+        collapsible: true
+        items:
+          - id: schedule
+            label: "Schedule"
+            path: "/schedule"
+            icon: "calendar"
+            badge_key: "pending_visits"
+            permission: "admin.content.read"
+            roles: ["admin", "operator"]
+  roles:
+    admin:
+      show_system: true
+    operator:
+      default_route: "/desk"`, 'config.yaml'),
+      table(
+        ['Key', 'Effect'],
+        ['`app_mode`', 'Hides the stock CMS menus and starts the admin on `default_route`.'],
+        ['`default_route`', 'Landing path after sign-in, for example `/schedule`. Must be an in-admin path.'],
+        ['`hide_quick_create`', 'Hides the Quick Create button. Defaults to the value of `app_mode`.'],
+        ['`show_system`', 'Shows the System area. Defaults to off in app mode.'],
+        ['`sidebar_config.groups`', 'Custom groups and items, in order. Each item can carry `icon`, `badge_key`, `permission` and `roles`.'],
+        ['`sidebar_config.show_collections`', 'Optional whitelist of content-type collections to keep in the sidebar.'],
+        ['`roles`', 'Per-role overrides of `app_mode`, `default_route`, `hide_quick_create`, `show_system` and `sidebar_config`. A role override wins over the global setting.'],
+      ),
+      p("Built-in icons are monochrome SVGs: `calendar`, `grid`, `wallet`, `chart`, `users`, `inbox`, `briefcase`, `clock`, `check-circle`, `file-text`, `folder`, `settings`, `bell`, `layers`, `activity`, `tag`, `home`. An unknown name falls back to a neutral clock icon."),
+      warn("Navigation is a convenience, not a security boundary. Every admin API route still checks the signed-in user's role and permission, so hiding an item only hides the link."),
+      h2('3. Custom screens from Go (`RegisterAdminExtension`)'),
+      p("Ship prebuilt ES modules inside your custom binary and mount them under `/admin/ext/<id>/` without touching core. Register the extension from your plugin's `hydrogo.Register` function:"),
+      code('go', `//go:embed ui/dist
+var uiFS embed.FS
+
+func Register(app *hydrogo.App) {
+	sub, _ := fs.Sub(uiFS, "ui/dist")
+	_ = app.RegisterAdminExtension(hydrogo.AdminExtension{
+		ID:     "ops-ui",
+		Name:   "Operations",
+		Assets: sub,
+		Routes: []hydrogo.AdminRoute{
+			{Path: "/schedule", Title: "Schedule", Entry: "views/schedule.js"},
+		},
+		NavItems: []hydrogo.AdminNavItem{
+			{ID: "schedule", Group: "Operations", Label: "Schedule",
+				Path: "/schedule", Icon: "calendar", BadgeKey: "open_items"},
+		},
+		Widgets: []hydrogo.AdminWidget{
+			{ID: "goal-bar", Slot: "sidebar-bottom", Entry: "widgets/goal.js", Order: 1},
+		},
+	})
+}`, 'plugins/ops-ui/plugin.go'),
+      p("Each route or widget entry is imported dynamically from the same origin, so it must be a browser ES module exporting `mount(el, ctx)`:"),
+      code('ts', `export function mount(el, ctx) {
+  // ctx: { api, router.navigate(path), auth.hasPermission(p),
+  //        params, query, refreshSidebar() }
+  el.textContent = "Schedule";
+  return () => { /* optional cleanup on unmount */ };
+}`),
+      ul(
+        "`ID` must match `^[a-z0-9][a-z0-9_-]{0,47}$` and is unique per app.",
+        "`Assets` is required when you declare routes or widgets; it is the `fs.FS` served under `/admin/ext/<id>/`.",
+        "Widget slots are `sidebar-bottom` (default) and `header-right`.",
+        "`Permission` and `Roles` on routes, nav items and widgets filter what each staff member sees.",
+      ),
+      note("Prefer this SDK path for custom distributions compiled with `hydro build`. A commit-time alternative exists for bundled builds: drop an `admin/src/extensions/<name>/index.ts` module exporting an `AdminExtension` object, which Vite discovers via `import.meta.glob` and which supports `:param` routes such as `/clients/:id`."),
+      h2('4. Live sidebar counters and queues (`AdminSidebarProvider`)'),
+      p("Feed badge counts and KPI cards from Go. The admin calls `GET /api/v1/admin/sidebar-data` when at least one provider is registered:"),
+      code('go', `_ = app.AdminSidebarProvider("ops-queues", func(
+	ctx context.Context,
+	rt *hydrogo.Runtime,
+	staff hydrogo.StaffPrincipal,
+) (hydrogo.AdminSidebarData, error) {
+	goal := 78
+	return hydrogo.AdminSidebarData{
+		Badges: map[string]hydrogo.AdminBadge{
+			"open_items": {Count: 23, Tone: "info"},
+		},
+		Queues: []hydrogo.AdminQueueGroup{
+			{
+				ID:    "queues",
+				Title: "Action Queues",
+				Slot:  "header-right", // or sidebar-bottom
+				Permission: "admin.content.read",
+				Items: []hydrogo.AdminQueueItem{
+					{ID: "overdue", Label: "Unpaid Invoices", Count: 6, Href: "/billing", Tone: "warning"},
+					{ID: "target", Label: "Monthly Target", ValueText: "78%", Progress: &goal, Tone: "success"},
+				},
+			},
+		},
+	}, nil
+})`, 'plugins/ops-ui/sidebar.go'),
+      table(
+        ['Field', 'Meaning'],
+        ['`Badges[key].Count` / `.Text` / `.Tone`', 'Pill shown on a nav item whose `badge_key` matches the key. Tones: `neutral`, `info`, `warning`, `danger`, `success`.'],
+        ['`AdminQueueGroup.Slot`', '`sidebar-bottom` or `header-right`; anything else is treated as `sidebar-bottom`.'],
+        ['`AdminQueueItem.Count` / `.ValueText` / `.Progress`', 'Number, short text such as `78%`, and an optional 0-100 progress bar.'],
+        ['`AdminQueueGroup.Permission` / `.Roles`', 'Server-side filter: a group is dropped for staff who do not match.'],
+      ),
+      ul(
+        "Providers run with the requesting staff member's identity (`StaffPrincipal`) and the current tenant scope.",
+        "A provider that returns an error is logged and skipped; the rest of the sidebar still renders.",
+        "`Progress` is clamped to 0-100 and queue `Href` values are normalised to in-admin paths.",
+      ),
+      tip("With the `realtime` module enabled, publishing to `staff:sidebar` refreshes connected panels immediately: `rt.Publish(ctx, \"staff:sidebar\", map[string]any{\"reason\": \"invoice.updated\"})`."),
+      h2('5. Putting it together'),
+      ol(
+        "Set `admin_theme` and, for a focused workspace, `admin_app` with a default route and role overrides.",
+        "Register `App.RegisterAdminExtension` views and `App.AdminSidebarProvider` counters from your plugin, then rebuild with `hydro build`.",
+        "Restart `hydro serve` and sign in as each role to confirm the sidebar, landing route and counters match the configuration.",
+      ),
+      note("All four layers are additive and optional. An untouched `config.yaml` and a core binary keep the stock admin, so existing projects upgrade without changes."),
+    ),
+
+    page(
       'people',
       'Members, users and roles',
       "Manage site visitors (members) and the staff who use the admin, including invitations, roles and per-user permissions.",
