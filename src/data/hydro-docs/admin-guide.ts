@@ -111,7 +111,7 @@ export const adminGuide: DocSection = {
       'admin-shell',
       'Customizing the admin shell',
       "Rebrand the admin with theme tokens, turn it into a focused operations app with role-scoped navigation, and add custom screens, widgets and live counters from Go.",
-      p("The admin at `/admin` is a Svelte 5 single-page app compiled into the `hydro` binary. Four composable layers let a vertical product (ERP, booking desk, case management) reuse it without forking core or shipping a second admin frontend. Everything below is configuration or a Go registration, so there is no extra build or deploy step."),
+      p("The admin at `/admin` is a Svelte 5 single-page app compiled into the `hydro` binary. Four composable layers let a vertical product (ERP, booking desk, case management) reuse it without forking core or shipping a second admin frontend. Theme and app-mode settings are `config.yaml` only and apply on restart; custom screens and live sidebar counters are Go registrations, so they ship in a `hydro build` binary like any other plugin."),
       h2('1. Theme presets and tokens (`admin_theme`)'),
       p("Pick a preset, override individual color tokens, lock the admin to light mode, and optionally serve your own stylesheet:"),
       code('yaml', `admin_theme:
