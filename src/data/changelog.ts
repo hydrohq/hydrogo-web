@@ -6,6 +6,17 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.16.0',
+    date: 'December 14, 2026',
+    highlights: [
+      '**Human-in-the-Loop Workflow Approval Inbox (#174):** Added `action: approval` steps inside `internal/workflows`, 3-dialect RLS `workflow_approvals` migrations, approve/reject endpoints with `Idempotency-Key` protection, SSE/WebSocket updates, and `/admin/approvals` Approval Inbox.',
+      '**Declarative YAML Dashboards & SVG Charts (#175):** Added `views.dashboard` / `admin_app.dashboards` powered by the exact-decimal Aggregate API, rendering KPI summary cards plus bar, line, and donut charts with `admin_theme` support and field/role permission filtering.',
+      '**Opt-In Double-Entry Ledger & Cash Reconciliation (#176):** Added the opt-in ledger module (`ledger_accounts`, `ledger_journals`, `ledger_lines`) with exact balances, immutable `ReverseJournal` compensating entries, statements, and daily cash close reconciliation.',
+      '**Mobile-First Auth & Push Device Registry (#177):** Added short-lived JWT + rotating reuse-detected refresh tokens (`/api/v1/auth/mobile/*`), CSRF-free Bearer authentication, unified `push_devices` registration (FCM, APNs, and Web Push with `privacy_mode`), and active-device revocation.',
+      '**Admin Studio Polish & v0.16.0 Live Sandbox (#178–#182):** Fixed fresh collection mounting (`LazyView`), bilingual labels, Dark Mode preset specificity, schema-gated Store/Settings navigation, `SearchCommandModal` route guards, zero `svelte-check` warnings, and upgraded the client-side `/demo/` sandbox.',
+    ],
+  },
+  {
     version: 'v0.15.1',
     date: 'December 14, 2026',
     highlights: [

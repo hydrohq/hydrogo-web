@@ -17,7 +17,7 @@ type WorkspaceTab = 'studio' | 'film';
 const QUICK_INSTALL_CMD =
   'curl -fsSL https://hydrogo.dev/install.sh | sh && export PATH="$HOME/.local/bin:$PATH" && hydro new mysite && cd mysite && hydro serve';
 
-export default function HeroShowcase({ initialVersion = 'v0.15.1' }: { initialVersion?: string }) {
+export default function HeroShowcase({ initialVersion = 'v0.16.0' }: { initialVersion?: string }) {
   const [version, setVersion] = useState(initialVersion);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('studio');
   const [copied, setCopied] = useState(false);

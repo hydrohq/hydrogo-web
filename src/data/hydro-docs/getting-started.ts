@@ -25,7 +25,7 @@ export const gettingStarted: DocSection = {
       h2('Linux and macOS'),
       code('bash', "curl -fsSL https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh | sh"),
       p("Pin a specific version with the `HYDRO_VERSION` environment variable:"),
-      code('bash', "HYDRO_VERSION=v0.15.1 sh install.sh"),
+      code('bash', "HYDRO_VERSION=v0.16.0 sh install.sh"),
       h2('Docker'),
       code('bash', 'docker run -p 8080:8080 -e HYDRO_HTTP_ADDRESS=0.0.0.0:8080 -v "$PWD/config.yaml:/app/config.yaml:ro" -v hydro-data:/app/data ghcr.io/hydrohq/hydrogo:latest'),
       p("Mount your own `config.yaml` at `/app/config.yaml` and keep the data directory on a volume. A complete Compose file with Caddy is described in [Docker deployment](doc:deployment/docker). To run without managing a server, see [Managed platforms](doc:deployment/managed-platforms)."),
