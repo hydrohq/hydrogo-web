@@ -17,7 +17,7 @@ interface EndpointSpec {
   defaultResponse: unknown;
 }
 
-const DEMO_STORAGE_KEY = 'hydrogo_admin_demo_v4';
+const DEMO_STORAGE_KEY = 'hydrogo_admin_demo_v5';
 
 interface DemoNewsItem {
   id?: string;
