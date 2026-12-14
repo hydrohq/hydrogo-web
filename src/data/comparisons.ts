@@ -20,78 +20,214 @@ export interface ComparisonEntry {
 
 export const comparisons: ComparisonEntry[] = [
   {
-    slug: 'wordpress-woocommerce',
-    competitor: 'WordPress + WooCommerce',
-    shortName: 'WordPress + Woo',
-    category: 'Monolith & Plugin Stack',
-    headline: 'HydroGo vs. WordPress + WooCommerce',
+    slug: 'frappe-erpnext',
+    competitor: 'Frappe / ERPNext',
+    shortName: 'Frappe / ERPNext',
+    category: 'Open-Source ERP & App Framework',
+    headline: 'HydroGo vs. Frappe / ERPNext',
     summary:
-      'Compare a PHP + MySQL plugin stack (WooCommerce, ACF, Yoast, caching, 2FA, backups) against one CGO-free Go binary with CMS, commerce, Studio, and updates built in.',
+      'Compare a multi-process Python + MariaDB + Redis + Bench/Supervisor ERP framework against a single ~105 MB Go binary with declarative YAML ERP/CRM primitives, exact decimal rollups, and forced PostgreSQL RLS.',
     verdict:
-      'WordPress + WooCommerce wins on sheer third-party theme and plugin breadth. HydroGo fits when you want a headless frontend, fewer separately updated parts, and signed updates with automatic rollback in a single binary.',
+      'Frappe / ERPNext wins when you need turnkey general accounting, manufacturing BOMs, payroll, or HR screens out of the box. HydroGo wins when agencies or teams want to ship custom CRM, ERP, CMS, and commerce portals on a tiny Go + Svelte 5 footprint with clean Go SDK extensibility and zero Bench/Python dependency drift.',
     rows: [
       {
-        area: 'Runtime & Deployment',
-        competitor: 'PHP-FPM + nginx/Apache + MariaDB/MySQL + Redis + cron',
-        hydrogo: 'One static Go binary; zero-config SQLite WAL, Postgres RLS, or MySQL',
+        area: 'Runtime & Ops Footprint',
+        competitor: 'Python workers + Gunicorn + Node/Socket.IO + Redis (cache/queue) + MariaDB + Bench CLI + Supervisor',
+        hydrogo: 'One CGO-free Go binary (~105 MB idle RAM with Studio); SQLite WAL, Postgres RLS, or MySQL',
       },
       {
-        area: 'Content Modeling',
-        competitor: 'Requires ACF / Pods plugins + PHP registration hooks',
-        hydrogo: 'Native YAML schemas & Admin Studio; live table/route generation',
+        area: 'Schema & ERP Modeling',
+        competitor: 'DocTypes stored in JSON + MariaDB tables + Python controller hooks + client JS scripts',
+        hydrogo: 'Git-reviewable content-types/*.yaml with master-detail lines, exact decimal rollups & immutable amend',
       },
       {
-        area: 'E-Commerce Core',
-        competitor: 'WooCommerce plugin: coupons, refunds and REST API in core; many advanced features as extensions',
-        hydrogo: 'Variants, atomic stock holds, coupons, returns & idempotent checkout in core',
+        area: 'Views & Workflows',
+        competitor: 'List, Kanban, Calendar, Print Formats & Python/Server Scripts on the Frappe Desk UI',
+        hydrogo: 'Saved tabs, drag Kanban, Resource Calendar with atomic slot locks, @media print & durable YAML workflows',
       },
       {
-        area: 'Frontend Architecture',
-        competitor: 'PHP theme coupling by default (headless adds extra REST plugins)',
-        hydrogo: 'Clean REST, OpenAPI 3.1, SSE streams & @hydrohq/client TypeScript SDK',
+        area: 'Financial & Decimal Safety',
+        competitor: 'Float / Currency fields with Python/MariaDB precision settings',
+        hydrogo: 'Server-enforced fixed-point decimal arithmetic (*big.Rat aggregates, zero float64 drift)',
       },
       {
-        area: 'Admin Security',
-        competitor: 'Login at a well-known URL; 2FA and login rate limiting usually added with plugins',
-        hydrogo: 'Argon2id, RBAC + RLS, SHA-256 tamper-evident audit chain, CSRF & rate limits',
+        area: 'Multi-Tenancy & Isolation',
+        competitor: 'Site-per-database bench model or app-level permission checks',
+        hydrogo: 'Native tenant scopes enforced at SQL level via PostgreSQL FORCE ROW LEVEL SECURITY',
       },
       {
-        area: 'Updates & Rollback',
-        competitor: 'Core, theme and each plugin update separately; rollback depends on host backups or plugins',
-        hydrogo: 'Single Ed25519-signed binary release with automatic 60s health rollback',
+        area: 'Custom Code & Upgrades',
+        competitor: 'Custom Frappe apps must track major Frappe/ERPNext Python migrations cleanly via bench migrate',
+        hydrogo: 'github.com/hydrohq/hydrogo Go SDK (hooks, routes, App.RegisterMigration) + Ed25519 binary updates & 60s .prev rollback',
       },
       {
-        area: 'AI / MCP Readiness',
-        competitor: 'Third-party AI adapter plugins',
-        hydrogo: 'Built-in stdio & Streamable HTTP MCP server with OAuth 2.1 consent',
+        area: 'Headless Storefront & Commerce',
+        competitor: 'Separate webshop app alongside Desk; Jinja SSR or third-party headless bindings',
+        hydrogo: 'Built-in catalog, variants, atomic delta stock ledger, idempotent checkout & @hydrohq/client TypeScript SDK',
       },
     ],
     whenCompetitorWins: [
-      'Your team relies on thousands of off-the-shelf visual themes (Elementor, Divi) and non-developer site assembly without touching SvelteKit or React.',
-      'You need niche WooCommerce marketplace extensions (bookings, multi-vendor) ready today with zero custom integration.',
-      'Your agency editors already know wp-admin inside out and build theme-driven brochure sites.',
+      'You want complete double-entry accounting, multi-warehouse manufacturing MRP, and localized payroll modules ready out of the box.',
+      'Your engineering team specializes in Python and already operates Frappe Bench infrastructure.',
     ],
     whenHydroGoWins: [
-      'You build modern SvelteKit, Next.js, or Astro storefronts and want a fast, predictable Go backend with zero PHP overhead.',
-      'You want core, commerce, admin and security to ship as one signed release instead of many separately updated plugins.',
-      'You want Postgres Row-Level Security, atomic inventory reservations, signed auto-updates, and live MCP control in one binary.',
+      'You want to unify public websites, headless commerce, CRM pipelines, and custom ERP operations in one fast Go binary.',
+      'You care about low VPS memory usage (~105 MB vs. several GBs), Postgres RLS tenant isolation, and signed zero-downtime upgrades.',
+      'You build bespoke modern frontends (SvelteKit, Next.js, Astro) or want native MCP AI agent workflows without Bench complexity.',
     ],
     migrationSteps: [
       {
-        title: 'Declare your content & product schemas',
+        title: 'Translate DocTypes into declarative YAML',
         detail:
-          'Map custom post types and ACF fields directly into content-types/*.yaml or create them in Admin Studio.',
-        command: 'hydro serve --dev',
+          'Model parent/child tables with kind: lines, exact decimal rollups, read_permission/write_permission, and amend state machines in content-types/*.yaml.',
+        command: 'hydro new ops --preset erp-lite',
       },
       {
-        title: 'Import catalog and content via REST or CSV',
+        title: 'Import records cleanly with Dry-Run CSV/XLSX',
         detail:
-          'Use Admin Studio CSV import or the typed @hydrohq/client SDK to seed products, variants, categories, and redirects.',
+          'Export DocType rows to XLSX or CSV and validate every row via /_import/dry-run before committing idempotently.',
       },
       {
-        title: 'Cut over behind Caddy / Cloudflare',
+        title: 'Attach specialized Go business logic',
         detail:
-          'Preserve existing slugs and register 301/302 redirect rules under Site Settings so SEO equity stays intact.',
+          'Keep core clean by adding external ERP hooks, custom routes, or App.RegisterMigration SQL tables via a Go plugin compiled with hydro build.',
+        command: 'hydro build',
+      },
+    ],
+  },
+  {
+    slug: 'odoo-community',
+    competitor: 'Odoo Community',
+    shortName: 'Odoo Community',
+    category: 'Legacy ERP / CRM Monolith',
+    headline: 'HydroGo vs. Odoo Community',
+    summary:
+      'Compare a heavy Python + OWL/XML legacy ERP monolith (and its Enterprise license boundary) against a lean single-binary engine built for open-core CRM, ERP, CMS, and headless commerce.',
+    verdict:
+      'Odoo Community wins if your company wants Odoo’s vast accounting, POS, or manufacturing ecosystem (often upgrading into paid Odoo Enterprise). HydroGo fits when you want full ownership of your stack, modern headless APIs, no per-user licensing trap, and deployments that fit on a single VPS without Python dependency jungles.',
+    rows: [
+      {
+        area: 'Licensing & Feature Gates',
+        competitor: 'LGPL Community strips key ERP/accounting/studio UI behind paid Odoo Enterprise per-user tiers',
+        hydrogo: 'Full declarative Studio, CRM/ERP primitives, commerce & compliance tooling in one open core (PolyForm Shield)',
+      },
+      {
+        area: 'Architecture & Stack',
+        competitor: 'Large Python ORM + XML views + OWL JS frontend + PostgreSQL + cron worker processes',
+        hydrogo: 'One compiled Go binary with embedded Svelte 5 Studio; zero Python or Node runtime in production',
+      },
+      {
+        area: 'Customization Model',
+        competitor: 'Python model inheritance + XML XPath overrides that frequently break across major Odoo releases',
+        hydrogo: 'Stable YAML schemas + Go SDK hooks/migrations + sandboxed Svelte extension slots with strict CSP/SRI',
+      },
+      {
+        area: 'Upgrades & Migrations',
+        competitor: 'Major Odoo upgrades require complex OpenUpgrade scripts or paid Odoo migration services',
+        hydrogo: 'Forward-only SQL expand/contract migrations, pre-update snapshots, and 60s .prev binary rollback',
+      },
+      {
+        area: 'Security & Air-Gapped Ops',
+        competitor: 'Python codebase; air-gapped mirrors and egress policies require custom infrastructure wrappers',
+        hydrogo: 'Outbound egress firewall, Admin CIDR/GeoIP fence, AES-256-GCM field encryption & file:// update mirrors built in',
+      },
+      {
+        area: 'Headless API & SDKs',
+        competitor: 'XML-RPC / JSON-RPC conventions centered around Odoo models',
+        hydrogo: 'OpenAPI 3.1 JSON REST, SSE/WebSocket realtime, MCP server & generated zero-dependency TypeScript SDK',
+      },
+    ],
+    whenCompetitorWins: [
+      'You want an off-the-shelf vertical App Store ERP (POS, MRP, fleet, multi-country fiscal localization) out of the box.',
+      'Your organization already employs Odoo functional consultants and is budget-committed to Odoo Enterprise.',
+    ],
+    whenHydroGoWins: [
+      'You are building tailored SaaS/CRM/ERP products or client portals and refuse per-seat licensing or XML XPath upgrade pain.',
+      'You need tiny server bills, PostgreSQL RLS, air-gapped deployability, and modern headless commerce + CMS under one roof.',
+    ],
+    migrationSteps: [
+      {
+        title: 'Extract custom models into content-types/*.yaml',
+        detail:
+          'Define deals, quotes, work orders, and schedules cleanly with Kanban, Resource Calendar, and master-detail lines.',
+      },
+      {
+        title: 'Move custom automation into YAML Workflows or Go plugins',
+        detail:
+          'Replace brittle ir.actions/automated actions with crash-recoverable YAML durable workflows or Go Runtime.TriggerWorkflow hooks.',
+      },
+      {
+        title: 'Serve modern web portals over REST + SSE',
+        detail:
+          'Connect Next.js, SvelteKit, or Astro frontends directly using @hydrohq/client instead of QWeb templates.',
+      },
+    ],
+  },
+  {
+    slug: 'directus',
+    competitor: 'Directus',
+    shortName: 'Directus',
+    category: 'Headless Data Platform & Internal Apps',
+    headline: 'HydroGo vs. Directus',
+    summary:
+      'Compare a Node.js database-mirroring data platform (BSL license above revenue caps) against a compiled Go backend bundling CMS, CRM/ERP workflows, commerce stock ledgers, and compliance in ~105 MB RAM.',
+    verdict:
+      'Directus shines when you must drop an instant admin and API onto an existing, complex legacy SQL schema with dozens of pre-existing tables. HydroGo fits when you are building a greenfield CMS, CRM, ERP, or store and want zero Node.js server attack surface, native commerce/delta stock, stronger SQL tenant RLS, and predictable deployment.',
+    rows: [
+      {
+        area: 'Server Runtime & Security',
+        competitor: 'Node.js runtime executing JS/TS server + Flow VM + extensions in memory',
+        hydrogo: 'Zero server-side JS/Node runtime; compiled Go binary + strict-escaped Svelte 5 client SPA',
+      },
+      {
+        area: 'Schema Ownership',
+        competitor: 'Introspects existing external SQL tables dynamically at runtime',
+        hydrogo: 'Git-tracked YAML schemas generating versioned tables, exact decimals, and OpenAPI contracts cleanly',
+      },
+      {
+        area: 'Commerce & Stock Ledger',
+        competitor: 'No built-in e-commerce engine, stock reservations, or checkout state machine',
+        hydrogo: 'Native catalog, variants, atomic delta stock ledger (+N/-N + CAS counts), carts, coupons & checkout',
+      },
+      {
+        area: 'Durable Workflows & Crons',
+        competitor: 'Directus Flows triggered inside the Node process lifecycle',
+        hydrogo: 'SQL-persisted crash-recoverable YAML workflows with lease claiming, delays, retries & failed-step replay',
+      },
+      {
+        area: 'Compliance & Field Privacy',
+        competitor: 'Enterprise SSO/audit retention features gated under BSL/commercial plans',
+        hydrogo: 'AES-256-GCM encrypted fields, HMAC blind index, legal holds, DSAR exports & live compliance reports built in',
+      },
+      {
+        area: 'Memory Footprint',
+        competitor: 'Typically 250–600+ MB Node.js baseline plus Redis under load',
+        hydrogo: 'Single ~105 MB idle binary including Admin Studio and background job runners',
+      },
+    ],
+    whenCompetitorWins: [
+      'You already run a pre-existing production SQL database whose schema you cannot change and need instant introspection over those exact tables.',
+      'Your team wants Node.js/Vue extension authoring natively in JavaScript.',
+    ],
+    whenHydroGoWins: [
+      'You want an all-in-one Go engine for CMS, CRM, ERP, and headless commerce with one deploy artifact.',
+      'Security teams require zero Node.js server runtime, outbound egress firewalls, air-gapped mirrors, and forced Postgres RLS.',
+    ],
+    migrationSteps: [
+      {
+        title: 'Export Directus collections into content-types/*.yaml',
+        detail:
+          'Map collections, relations, read/write field permissions, and Kanban/Calendar views into clean YAML definitions.',
+      },
+      {
+        title: 'Convert Flows into workflows/*.yaml',
+        detail:
+          'Turn Directus webhook/record triggers into SQL-backed durable workflows validated by hydro workflow validate.',
+      },
+      {
+        title: 'Switch TypeScript clients cleanly',
+        detail:
+          'Replace @directus/sdk calls with generated zero-dependency types from hydro sdk generate or @hydrohq/client.',
       },
     ],
   },
@@ -348,6 +484,82 @@ export const comparisons: ComparisonEntry[] = [
         title: 'Embed or extend cleanly',
         detail:
           'Connect custom services over REST, webhooks, or side-service binaries as documented in our SDK guides.',
+      },
+    ],
+  },
+  {
+    slug: 'wordpress-woocommerce',
+    competitor: 'WordPress + WooCommerce',
+    shortName: 'WordPress + Woo',
+    category: 'Legacy Monolith & Plugin Stack',
+    headline: 'HydroGo vs. WordPress + WooCommerce',
+    summary:
+      'Compare a legacy PHP + MySQL plugin stack (WooCommerce, ACF, Yoast, caching, 2FA, backups) against one CGO-free Go binary with CMS, commerce, Studio, and updates built in.',
+    verdict:
+      'WordPress + WooCommerce wins on sheer third-party theme and plugin breadth. HydroGo fits when you want a modern headless or operational app backend, fewer separately updated parts, and signed updates with automatic rollback in a single binary.',
+    rows: [
+      {
+        area: 'Runtime & Deployment',
+        competitor: 'PHP-FPM + nginx/Apache + MariaDB/MySQL + Redis + cron',
+        hydrogo: 'One static Go binary; zero-config SQLite WAL, Postgres RLS, or MySQL',
+      },
+      {
+        area: 'Content Modeling',
+        competitor: 'Requires ACF / Pods plugins + PHP registration hooks',
+        hydrogo: 'Native YAML schemas & Admin Studio; live table/route generation',
+      },
+      {
+        area: 'E-Commerce Core',
+        competitor: 'WooCommerce plugin: coupons, refunds and REST API in core; many advanced features as extensions',
+        hydrogo: 'Variants, atomic stock holds, coupons, returns & idempotent checkout in core',
+      },
+      {
+        area: 'Frontend Architecture',
+        competitor: 'PHP theme coupling by default (headless adds extra REST plugins)',
+        hydrogo: 'Clean REST, OpenAPI 3.1, SSE streams & @hydrohq/client TypeScript SDK',
+      },
+      {
+        area: 'Admin Security',
+        competitor: 'Login at a well-known URL; 2FA and login rate limiting usually added with plugins',
+        hydrogo: 'Argon2id, RBAC + RLS, SHA-256 tamper-evident audit chain, CSRF & rate limits',
+      },
+      {
+        area: 'Updates & Rollback',
+        competitor: 'Core, theme and each plugin update separately; rollback depends on host backups or plugins',
+        hydrogo: 'Single Ed25519-signed binary release with automatic 60s health rollback',
+      },
+      {
+        area: 'AI / MCP Readiness',
+        competitor: 'Third-party AI adapter plugins',
+        hydrogo: 'Built-in stdio & Streamable HTTP MCP server with OAuth 2.1 consent',
+      },
+    ],
+    whenCompetitorWins: [
+      'Your team relies on thousands of off-the-shelf visual themes (Elementor, Divi) and non-developer site assembly without touching SvelteKit or React.',
+      'You need niche WooCommerce marketplace extensions (bookings, multi-vendor) ready today with zero custom integration.',
+      'Your agency editors already know wp-admin inside out and build theme-driven brochure sites.',
+    ],
+    whenHydroGoWins: [
+      'You build modern SvelteKit, Next.js, or Astro storefronts and want a fast, predictable Go backend with zero PHP overhead.',
+      'You want core, commerce, admin and security to ship as one signed release instead of many separately updated plugins.',
+      'You want Postgres Row-Level Security, atomic inventory reservations, signed auto-updates, and live MCP control in one binary.',
+    ],
+    migrationSteps: [
+      {
+        title: 'Declare your content & product schemas',
+        detail:
+          'Map custom post types and ACF fields directly into content-types/*.yaml or create them in Admin Studio.',
+        command: 'hydro serve --dev',
+      },
+      {
+        title: 'Import catalog and content via REST or CSV',
+        detail:
+          'Use Admin Studio CSV import or the typed @hydrohq/client SDK to seed products, variants, categories, and redirects.',
+      },
+      {
+        title: 'Cut over behind Caddy / Cloudflare',
+        detail:
+          'Preserve existing slugs and register 301/302 redirect rules under Site Settings so SEO equity stays intact.',
       },
     ],
   },

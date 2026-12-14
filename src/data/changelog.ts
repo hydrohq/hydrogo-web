@@ -6,6 +6,15 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.15.1',
+    date: 'December 14, 2026',
+    highlights: [
+      '**Zero-Checkout `hydro build` Fix (`cmd/hydro/build_cmd.go`):** Stage a clean writable build workspace when `core` lives inside `GOMODCACHE`, fixing Go `-overlay` errors on external plugin builds.',
+      '**Actionable `hydro doctor` Remediation (`cmd/hydro/ops_cmd.go`):** Explain cleanly to run `hydro serve` or `hydro migrate` when inspecting an empty uninitialized database.',
+      '**Zero-Script `@hydrohq/client@0.15.1`:** Moved `tsc` compilation explicitly to release packaging so `npm`/`pnpm` install without lifecycle-script warnings.',
+    ],
+  },
+  {
     version: 'v0.15.0',
     date: 'December 14, 2026',
     highlights: [

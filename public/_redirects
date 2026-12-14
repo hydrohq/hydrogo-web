@@ -1,3 +1,5 @@
+/install.sh https://github.com/hydrohq/hydrogo/releases/latest/download/install.sh 302
+/install.ps1 https://github.com/hydrohq/hydrogo/releases/latest/download/install.ps1 302
 /docs/frontends/sveltekit-starter /docs/frontends/ssr-frontends 301
 /blog/running-533-sku-store-single-go-binary /blog/running-production-commerce-single-go-binary 301
 /demo/* /demo/index.html 200

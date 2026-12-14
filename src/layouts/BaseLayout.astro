@@ -92,7 +92,7 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
       Skip to main content
     </a>
 
-    <header class="sticky top-0 z-50 border-b border-pb-alt1/90 bg-white/90 backdrop-blur-md dark:border-pb-dark-border dark:bg-pb-dark-bg/90">
+    <header class="sticky top-0 z-50 border-b border-pb-alt1/90 bg-white/95 backdrop-blur-sm [transform:translate3d(0,0,0)] [backface-visibility:hidden] dark:border-pb-dark-border dark:bg-pb-dark-bg/95">
       <div class="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href="/" class="flex items-center gap-2.5 shrink-0">
           <img src="/images/hydrogo-icon.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" />
@@ -228,8 +228,18 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
                     </div>
                     <ul class="mt-3 space-y-2 text-[13px]">
                       <li>
-                        <a href="/compare/wordpress-woocommerce" class="block py-0.5 font-medium text-pb-text hover:text-pb-goblue dark:text-zinc-200 dark:hover:text-pb-cyan">
-                          vs. WordPress + Woo
+                        <a href="/compare/frappe-erpnext" class="block py-0.5 font-medium text-pb-text hover:text-pb-goblue dark:text-zinc-200 dark:hover:text-pb-cyan">
+                          vs. Frappe / ERPNext
+                        </a>
+                      </li>
+                      <li>
+                        <a href="/compare/odoo-community" class="block py-0.5 font-medium text-pb-text hover:text-pb-goblue dark:text-zinc-200 dark:hover:text-pb-cyan">
+                          vs. Odoo Community
+                        </a>
+                      </li>
+                      <li>
+                        <a href="/compare/directus" class="block py-0.5 font-medium text-pb-text hover:text-pb-goblue dark:text-zinc-200 dark:hover:text-pb-cyan">
+                          vs. Directus
                         </a>
                       </li>
                       <li>
@@ -240,11 +250,6 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
                       <li>
                         <a href="/compare/pocketbase" class="block py-0.5 font-medium text-pb-text hover:text-pb-goblue dark:text-zinc-200 dark:hover:text-pb-cyan">
                           vs. PocketBase
-                        </a>
-                      </li>
-                      <li>
-                        <a href="/compare/payload" class="block py-0.5 font-medium text-pb-text hover:text-pb-goblue dark:text-zinc-200 dark:hover:text-pb-cyan">
-                          vs. Payload CMS
                         </a>
                       </li>
                       <li class="pt-1">
@@ -618,11 +623,12 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
               Compare
             </div>
             <ul class="mt-3 space-y-2 text-[13px]">
-              <li><a href="/compare/wordpress-woocommerce" class="hover:text-pb-text dark:hover:text-white">vs. WordPress + Woo</a></li>
+              <li><a href="/compare/frappe-erpnext" class="hover:text-pb-text dark:hover:text-white">vs. Frappe / ERPNext</a></li>
+              <li><a href="/compare/odoo-community" class="hover:text-pb-text dark:hover:text-white">vs. Odoo Community</a></li>
+              <li><a href="/compare/directus" class="hover:text-pb-text dark:hover:text-white">vs. Directus</a></li>
               <li><a href="/compare/strapi-medusa" class="hover:text-pb-text dark:hover:text-white">vs. Strapi + Medusa</a></li>
               <li><a href="/compare/pocketbase" class="hover:text-pb-text dark:hover:text-white">vs. PocketBase</a></li>
               <li><a href="/compare/payload" class="hover:text-pb-text dark:hover:text-white">vs. Payload CMS</a></li>
-              <li><a href="/compare/go-frameworks" class="hover:text-pb-text dark:hover:text-white">vs. Go frameworks</a></li>
             </ul>
           </div>
 

@@ -1,0 +1,145 @@
+---
+interface RoadmapItem {
+  badge: 'Coming Soon' | 'In Development' | 'Planned';
+  badgeTone: 'cyan' | 'emerald' | 'neutral';
+  area: string;
+  title: string;
+  description: string;
+  highlights: string[];
+}
+
+const ROADMAP_ITEMS: RoadmapItem[] = [
+  {
+    badge: 'Coming Soon',
+    badgeTone: 'cyan',
+    area: 'Workflows',
+    title: 'Visual Workflow & Automation Studio',
+    description:
+      'Visual node, branch, delay, and approval designer built directly on top of HydroGo durable YAML workflows.',
+    highlights: ['Multi-step branch conditions', 'Human-in-the-loop approvals & live run trace'],
+  },
+  {
+    badge: 'In Development',
+    badgeTone: 'emerald',
+    area: 'Identity & SSO',
+    title: 'Enterprise Staff SSO (OIDC & SAML 2.0)',
+    description:
+      'First-class Entra ID, Okta, and Keycloak authentication with automatic IdP group-to-role sync and prompt session revocation.',
+    highlights: ['JIT role provisioning', 'Instant session termination on IdP offboarding'],
+  },
+  {
+    badge: 'In Development',
+    badgeTone: 'emerald',
+    area: 'B2B & CRM',
+    title: 'Multi-Organization Portals (org_id)',
+    description:
+      'Scope external customers, dealers, and partner companies under one portal domain using @member.org_id row-level rules.',
+    highlights: ['Org-isolated orders, tickets & quotes', 'Org switcher & delegated company roles'],
+  },
+  {
+    badge: 'In Development',
+    badgeTone: 'emerald',
+    area: 'Verticals',
+    title: 'Installable Sector App Packs',
+    description:
+      'Compose vertical schemas, Kanban/calendar views, print templates, and workflow recipes via hydro pack without polluting core.',
+    highlights: ['CRM, Clinic/Field Ops & Inventory packs', 'Versioned upgrades alongside core binary'],
+  },
+  {
+    badge: 'Planned',
+    badgeTone: 'neutral',
+    area: 'Federation',
+    title: 'ERP Data Federation & BI Outbox',
+    description:
+      'Bridge external accounting and warehouse systems with idempotent external_refs sync and PII-masked BI event streams.',
+    highlights: ['Conflict-free external ID mapping', 'Tenant-scoped external collection adapters'],
+  },
+  {
+    badge: 'Planned',
+    badgeTone: 'neutral',
+    area: 'Scale',
+    title: 'Region Cells & JSON-to-SQL Promotion',
+    description:
+      'Route regulated tenants to regional storage cells and promote high-volume JSON collections into dedicated SQL tables losslessly.',
+    highlights: ['Zero-downtime table backfill', 'Identical forced-RLS tenant guarantees'],
+  },
+];
+
+function badgeClasses(tone: RoadmapItem['badgeTone']): string {
+  switch (tone) {
+    case 'cyan':
+      return 'border-[#0284c7]/30 bg-[#0284c7]/10 text-[#0284c7] dark:border-[#38bdf8]/30 dark:bg-[#38bdf8]/10 dark:text-[#38bdf8]';
+    case 'emerald':
+      return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300';
+    default:
+      return 'border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] dark:border-[#26262A] dark:bg-[#18181B] dark:text-[#A1A1AA]';
+  }
+}
+---
+
+<section
+  id="roadmap"
+  data-sc-act="flow"
+  class="border-b border-[#E4E4E7] bg-white py-20 lg:py-24 dark:border-[#26262A] dark:bg-[#09090B]"
+  aria-labelledby="roadmap-title"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <div class="ink-pill">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+          <span>On the Roadmap · Coming Next</span>
+        </div>
+        <h2
+          id="roadmap-title"
+          class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.035em] text-[#18181B] sm:text-[2.35rem] sm:leading-[1.1] dark:text-white"
+        >
+          Built for ERP, CRM, and custom workflows — what’s shipping next.
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#52525B] sm:text-[15px] dark:text-[#A1A1AA]">
+          HydroGo v0.15 ships master-detail lines, Kanban, calendars, exact decimal rollups, and durable YAML workflows today. Next releases deepen enterprise identity, visual workflow authoring, and multi-org B2B portals.
+        </p>
+      </div>
+      <a
+        href="https://github.com/hydrohq/hydrogo/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[#0284c7] hover:underline dark:text-[#38bdf8]"
+      >
+        <span>Track progress on GitHub</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <ul class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" data-sc-in data-sc-stagger="50">
+      {ROADMAP_ITEMS.map((item) => (
+        <li class="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA]/70 p-6 transition-colors duration-200 hover:border-[#D4D4D8] hover:bg-white dark:border-[#26262A] dark:bg-[#111113] dark:hover:border-[#3F3F46]">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#52525B] dark:text-[#A1A1AA]">
+                {item.area}
+              </span>
+              <span class={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${badgeClasses(item.badgeTone)}`}>
+                {item.badge}
+              </span>
+            </div>
+            <h3 class="mt-3 text-base font-semibold tracking-[-0.02em] text-[#18181B] dark:text-white">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+              {item.description}
+            </p>
+          </div>
+          <ul class="mt-5 space-y-1.5 border-t border-[#E4E4E7] pt-4 text-xs text-[#52525B] dark:border-[#26262A] dark:text-[#A1A1AA]">
+            {item.highlights.map((hl) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 font-mono text-[#0284c7] dark:text-[#38bdf8]" aria-hidden="true">·</span>
+                <span>{hl}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

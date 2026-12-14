@@ -19,10 +19,10 @@ const cases = [
     </h2>
     <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-sc-in data-sc-stagger="60">
       {cases.map((item) => (
-        <li data-sc-tilt="3" class="flex flex-col rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA]/80 p-6 transition-all duration-200 hover:border-[#D4D4D8] hover:bg-white hover:shadow-[0_14px_32px_-20px_rgba(24,24,27,0.14)] dark:border-[#26262A] dark:bg-[#111113] dark:hover:border-[#3F3F46]">
+        <li class="flex flex-col rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA]/80 p-6 transition-all duration-200 hover:border-[#D4D4D8] hover:bg-white hover:shadow-[0_14px_32px_-20px_rgba(24,24,27,0.14)] dark:border-[#26262A] dark:bg-[#111113] dark:hover:border-[#3F3F46]">
           <h3 class="text-base font-semibold text-[#18181B] dark:text-white">{item.title}</h3>
           <p class="mt-2 flex-1 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">{item.body}</p>
-          <code class="mt-5 block overflow-x-auto whitespace-nowrap rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 font-mono text-[12px] text-[#18181B] dark:border-[#26262A] dark:bg-[#09090B] dark:text-zinc-200">
+          <code class="mt-5 block overflow-x-auto whitespace-nowrap rounded-lg border border-[#E4E4E7] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[#18181B] dark:border-[#26262A] dark:bg-[#09090B] dark:text-zinc-200">
             <span class="mr-1.5 select-none text-[#0284c7] dark:text-[#38bdf8]">$</span>hydro new app --preset {item.preset}
           </code>
         </li>

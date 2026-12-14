@@ -304,7 +304,7 @@
     var drifts = [];
     var playheads = [];
     var scrollEls = [];
-    var vh = innerHeight, vw = innerWidth;
+    var vh = innerHeight, vw = innerWidth, docMaxScroll = 1;
     var y = 0, needsLayout = true;
     var progressBar = root.querySelector('[data-sc-progress]');
     var docEl = document.documentElement;
@@ -595,6 +595,7 @@
         a.top = r.top + scrollY;
         a.height = r.height;
       });
+      docMaxScroll = Math.max((docEl.scrollHeight || document.body.scrollHeight || 0) - vh, 1);
       if (acts.length) {
         acts.forEach(function (a) {
           if (a.seq && a.seq.el) {
@@ -849,10 +850,12 @@
       if (scDead) return;
       y = scrollY || pageYOffset;
       var driftA = null, driftB = null, driftT = 0;
-      var maxY = Math.max((document.documentElement.scrollHeight || 0) - vh, 1);
+      var maxY = docMaxScroll;
 
       for (var i = 0; i < acts.length; i++) {
         var a = acts[i];
+        var hasEffects = !!(a.pinned || a.cues.length || a.parallax.length || a.reveals.length || a.counts.length || a.rail || a.video || a.seq);
+        if (!hasEffects && !drifts.length) continue;
         var raw;
         if (a.pinned) {
           var travel = Math.max(a.height - vh, 1);
@@ -883,7 +886,13 @@
           a.vp = a.dwell ? dwell(vraw, a.dwell) : vraw;
         }
         a.live = (y > a.top - vh * 1.25) && (y < a.top + a.height + vh * 1.25);
-        a.el.style.setProperty('--sc-p', a.p.toFixed(4));
+        if (hasEffects) {
+          var pStr = a.p.toFixed(4);
+          if (pStr !== a.lastP) {
+            a.el.style.setProperty('--sc-p', pStr);
+            a.lastP = pStr;
+          }
+        }
 
         // Fetch earlier than we drive. A 1080p clip is megabytes, and a reader
         // who scrolls briskly will otherwise arrive at a stage that is still
@@ -1013,8 +1022,7 @@
       }
 
       if (progressBar) {
-        var max = Math.max(document.body.scrollHeight - vh, 1);
-        progressBar.style.transform = 'scaleX(' + clamp01(y / max).toFixed(4) + ')';
+        progressBar.style.transform = 'scaleX(' + clamp01(y / docMaxScroll).toFixed(4) + ')';
       }
     }
 
@@ -1138,6 +1146,28 @@
       });
       if (!tilts.length && !magnets.length && !spots.length) return;
 
+      function pointerTick() {
+        scPointerFrame = 0;
+        if (scDead) return;
+        var active = false;
+        for (var i = 0; i < tilts.length; i++) {
+          var T = tilts[i];
+          T.x += (T.tx - T.x) * 0.09; T.y += (T.ty - T.y) * 0.09;
+          if (Math.abs(T.x) > 0.005 || Math.abs(T.y) > 0.005 || Math.abs(T.tx) > 0.005 || Math.abs(T.ty) > 0.005) {
+            T.el.style.transform = 'perspective(1100px) rotateX(' + T.x.toFixed(3) + 'deg) rotateY(' + T.y.toFixed(3) + 'deg)';
+            active = true;
+          }
+        }
+        for (var m = 0; m < magnets.length; m++) {
+          var M = magnets[m];
+          M.x += (M.tx - M.x) * 0.12; M.y += (M.ty - M.y) * 0.12;
+          if (Math.abs(M.x) > 0.02 || Math.abs(M.y) > 0.02 || Math.abs(M.tx) > 0.02 || Math.abs(M.ty) > 0.02) {
+            M.el.style.transform = 'translate3d(' + M.x.toFixed(2) + 'px,' + M.y.toFixed(2) + 'px,0)';
+            active = true;
+          }
+        }
+        if (active) scPointerFrame = requestAnimationFrame(pointerTick);
+      }
       on('pointermove', function (e) {
         if (e.pointerType !== 'mouse') return;
         for (var i = 0; i < tilts.length; i++) {
@@ -1162,27 +1192,10 @@
           spots[s].style.setProperty('--sc-mx', clamp01((e.clientX - sr.left) / sr.width).toFixed(3));
           spots[s].style.setProperty('--sc-my', clamp01((e.clientY - sr.top) / sr.height).toFixed(3));
         }
+        if ((tilts.length || magnets.length) && !scPointerFrame) {
+          scPointerFrame = requestAnimationFrame(pointerTick);
+        }
       }, { passive: true });
-
-      (function pointerTick() {
-        if (scDead) return;
-        // Interpolate toward the target rather than tracking the pointer
-        // directly. Direct tracking reads as artificial because it carries no
-        // momentum; the lerp gives it weight.
-        for (var i = 0; i < tilts.length; i++) {
-          var T = tilts[i];
-          T.x += (T.tx - T.x) * 0.09; T.y += (T.ty - T.y) * 0.09;
-          if (Math.abs(T.x) > 0.001 || Math.abs(T.y) > 0.001) {
-            T.el.style.transform = 'perspective(1100px) rotateX(' + T.x.toFixed(3) + 'deg) rotateY(' + T.y.toFixed(3) + 'deg)';
-          }
-        }
-        for (var m = 0; m < magnets.length; m++) {
-          var M = magnets[m];
-          M.x += (M.tx - M.x) * 0.12; M.y += (M.ty - M.y) * 0.12;
-          M.el.style.transform = 'translate3d(' + M.x.toFixed(2) + 'px,' + M.y.toFixed(2) + 'px,0)';
-        }
-        scPointerFrame = requestAnimationFrame(pointerTick);
-      })();
     }
 
     // ---- wiring -----------------------------------------------------------
@@ -1232,7 +1245,9 @@
 
     layout();
     initPointer();
-    scTickFrame = requestAnimationFrame(tick);
+    if (playheads.length) {
+      scTickFrame = requestAnimationFrame(tick);
+    }
     document.documentElement.classList.add('sc-ready');
 
     var api = { layout: layout, read: read, acts: acts, worlds: worlds, clips: playheads, lerp: LERP };

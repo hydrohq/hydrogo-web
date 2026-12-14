@@ -33,3 +33,10 @@ body {
   line-height: 1.5;
   letter-spacing: normal;
 }
+
+/* Keep scroll progress bar tucked cleanly at the sticky header bottom hairline */
+[data-sc-progress] {
+  top: 4rem;
+  z-index: 49;
+  pointer-events: none;
+}

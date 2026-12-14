@@ -15,9 +15,9 @@ import {
 type WorkspaceTab = 'studio' | 'film';
 
 const QUICK_INSTALL_CMD =
-  'curl -fsSL https://hydrogo.dev/install.sh | sh && hydro new mysite && cd mysite && hydro serve';
+  'curl -fsSL https://hydrogo.dev/install.sh | sh && export PATH="$HOME/.local/bin:$PATH" && hydro new mysite && cd mysite && hydro serve';
 
-export default function HeroShowcase({ initialVersion = 'v0.15.0' }: { initialVersion?: string }) {
+export default function HeroShowcase({ initialVersion = 'v0.15.1' }: { initialVersion?: string }) {
   const [version, setVersion] = useState(initialVersion);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('studio');
   const [copied, setCopied] = useState(false);
@@ -164,7 +164,7 @@ export default function HeroShowcase({ initialVersion = 'v0.15.0' }: { initialVe
         </div>
 
         {/* Quiet 1-line install pill + GitHub / Sandbox links */}
-        <div className="mx-auto mt-5 flex max-w-xl items-center justify-between gap-2 rounded-full border border-[#E4E4E7]/90 bg-white/85 px-4 py-1.5 text-left shadow-sm backdrop-blur-sm dark:border-[#26262A] dark:bg-[#111113]/90">
+        <div className="mx-auto mt-5 flex max-w-xl items-center justify-between gap-2 rounded-full border border-[#E4E4E7]/90 bg-white/95 px-4 py-1.5 text-left shadow-sm dark:border-[#26262A] dark:bg-[#111113]/95">
           <code className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-[#18181B] dark:text-zinc-200">
             <span className="mr-1.5 select-none text-[#0284c7] dark:text-[#38bdf8]">$</span>
             {QUICK_INSTALL_CMD}
@@ -188,10 +188,10 @@ export default function HeroShowcase({ initialVersion = 'v0.15.0' }: { initialVe
           </button>
         </div>
 
-        {/* Frosted-Glass Framed Product Window overlapping the horizon */}
+        {/* Framed Product Window overlapping the horizon (no heavy backdrop blur over scroll plane) */}
         <div
           id="workspace"
-          className="mx-auto mt-10 max-w-5xl rounded-t-[20px] border border-b-0 border-white/85 bg-white/60 p-2 pb-0 shadow-[0_24px_70px_-18px_rgba(12,24,48,0.22)] backdrop-blur-md sm:mt-12 sm:rounded-t-[26px] sm:p-3 sm:pb-0 dark:border-white/15 dark:bg-white/10"
+          className="mx-auto mt-10 max-w-5xl rounded-t-[20px] border border-b-0 border-white/85 bg-white/85 p-2 pb-0 shadow-[0_24px_70px_-18px_rgba(12,24,48,0.22)] sm:mt-12 sm:rounded-t-[26px] sm:p-3 sm:pb-0 dark:border-white/15 dark:bg-white/10"
         >
           <div className="overflow-hidden rounded-t-[14px] border border-b-0 border-black/10 bg-white text-left sm:rounded-t-[18px] dark:border-white/10 dark:bg-[#111113]">
             {/* Clean Workspace Top Chrome */}

@@ -7,9 +7,11 @@ import InstallTabs from '../components/InstallTabs.astro';
 import RunnableApiExplorer from '../components/RunnableApiExplorer';
 import AgentWorkflowSection from '../components/AgentWorkflowSection';
 import EnterpriseContact from '../components/EnterpriseContact';
+import RoadmapSection from '../components/RoadmapSection.astro';
 import UseCases from '../components/UseCases.astro';
 import '../styles/scrollcraft.css';
 import '../styles/home-scrollcraft.css';
+import { comparisons } from '../data/comparisons';
 import { getBuildLatestVersion } from '../lib/releases';
 
 const latestVersion = await getBuildLatestVersion();
@@ -61,7 +63,7 @@ const latestVersion = await getBuildLatestVersion();
           href="/compare"
           class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[#0284c7] hover:underline dark:text-[#38bdf8]"
         >
-          <span>See all 5 honest comparisons</span>
+          <span>See all {comparisons.length} honest comparisons</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -86,12 +88,12 @@ const latestVersion = await getBuildLatestVersion();
               </td>
             </tr>
             <tr>
-              <td class="px-6 py-4 font-medium text-[#18181B] dark:text-white">CMS + E-Commerce</td>
+              <td class="px-6 py-4 font-medium text-[#18181B] dark:text-white">CMS, CRM, ERP &amp; Commerce</td>
               <td class="px-6 py-4 text-[#52525B] dark:text-[#A1A1AA]">
-                <span class="font-mono text-xs mr-1.5 opacity-70">✕</span> Run a separate CMS and commerce stack, or a long list of WordPress plugins
+                <span class="font-mono text-xs mr-1.5 opacity-70">✕</span> Stitch together a legacy ERP monolith, headless CMS, and separate commerce stack
               </td>
               <td class="px-6 py-4 text-[#18181B] dark:text-zinc-200">
-                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Unified Admin Studio: content, SKUs, variant pricing &amp; stock holds together
+                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Unified Admin Studio: CMS, CRM/ERP lines, atomic delta stock &amp; commerce together
               </td>
             </tr>
             <tr class="bg-[#FAFAFA]/60 dark:bg-white/[0.02]">
@@ -202,7 +204,10 @@ const latestVersion = await getBuildLatestVersion();
     </div>
   </section>
 
-  {/* 6. Open Core vs Enterprise Add-Ons + Minimal 3-Field Contact */}
+  {/* 6. Roadmap / Coming Soon for ERP, CRM & Custom Workflows */}
+  <RoadmapSection />
+
+  {/* 7. Open Core vs Enterprise Add-Ons + Minimal 3-Field Contact */}
   <EnterpriseContact client:visible />
 
   {/* 7. Closing Install Band */}
