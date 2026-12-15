@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.17.0',
+    date: 'December 15, 2026',
+    highlights: [
+      '**Visual DAG Workflow Backend & Draft/Publish Lifecycle (#189):** Added `workflow_definitions` 3-dialect RLS migrations, graph cycle/branch validation (`if_else` and `filter` steps), draft-safe `StartDraftRun` test execution, and Admin CRUD / Publish / Toggle / Version Restore HTTP endpoints.',
+      '**Visual DAG Workflow Studio (#190):** Added the interactive `/admin/workflows/:id` node-and-branch canvas with SVG connectors, Inspector, live validation badges (`N to fix`), Draft/Publish versioning (`v1`, `v2`, Restore), YAML export, and 3-pane Test-Run trace viewer.',
+      '**Collection KPI Strip & Exact-Decimal Calculate Footer (#191):** Added a live Aggregate API KPI summary strip above collection tables (`Total records`, exact sum/avg, leading filterable group) and a persistent `Calculate` table footer (`Count`, `Sum`, `Average`, `Min`, `Max`) powered by server-side `*big.Rat` math.',
+      '**Record State Stepper, One-Click Workflow Trigger & `⌘K` Filter Chips (#192):** Added clickable state-machine progression (`FormStateStepper`), record-level `Run workflow` action (`RecordWorkflowMenu`), `‹ i of N ›` Prev/Next record stepper, category filter chips in Command Search, and disabled-module search guards.',
+    ],
+  },
+  {
     version: 'v0.16.0',
     date: 'December 14, 2026',
     highlights: [
