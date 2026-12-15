@@ -120,15 +120,26 @@ export const introduction: DocSection = {
 
     page(
       'whats-new',
-      'What shipped in v0.15 and v0.16',
-      "The operational primitives and modules added in the two releases behind the current binary, with the modules to enable and the endpoints to call.",
-      p("HydroGo 0.16 keeps the single binary and adds an operations layer: approvals, dashboards, a ledger and mobile clients. Everything below is already in the current release, and every SQL change is an expand-and-contract migration, so `hydro migrate` upgrades older installs in place."),
+      'What shipped in v0.15–v0.18',
+      'Operational ERP-lite primitives, Editable Dashboard Studio, Compound Filtering, Visual Workflow Studio, Approvals, and opt-in Ledger.',
+      p("HydroGo v0.18 keeps the single binary and expands the declarative ERP-lite operations layer: Editable Dashboard Studio, Compound Filter Builder & Saved Views, Visual Workflow Studio, Approvals, opt-in Ledger primitives, and mobile client foundations. Every SQL addition is an expand-and-contract migration, so `hydro migrate` upgrades older installs in place."),
+      h2('v0.18.0 & v0.18.1: Editable Dashboard Studio, Saved Views & Onboarding'),
+      ul(
+        '**Compound Filter Builder, Saved Views & Column Picker (`#202`, `#211`):** Multi-rule filtering (including `contains`), 3-dialect RLS `admin_saved_views` persistence, column visibility presets, and an `All Workspaces` header switcher.',
+        '**Editable Dashboard Studio (`#202`, `#211`):** Drag-and-drop card layout, Add Card drawer, multi-series line/donut/funnel/column/KPI widgets, tabs, and permission-aware data fetches.',
+        '**QA Hardening & Clearer Boundaries (`#203`–`#210`, `v0.18.1`):** Action `when` condition gating on forms, record-targeted audit timelines for revisionless collections, active-module OpenAPI route filtering, `--config` support on `hydro workflow list/validate`, explicit opt-in module comments in `config.example.yaml`, and unambiguous **ERP-lite primitive** positioning.',
+      ),
+      h2('v0.17.0: Visual Workflow Studio & Collection Polish'),
+      ul(
+        '**Visual DAG Workflow Studio (`#189`, `#190`):** Interactive node-and-branch canvas (`/admin/workflows/:id`) with `if_else` / `filter` branching, Draft/Publish history, and 3-pane test traces. Declarative YAML files in `workflows/` remain the single source of truth.',
+        '**Collection KPI Strip, Calculate Footer & Stepper (`#191`, `#192`):** Exact-rational `*big.Rat` aggregate strip + persistent footer calculations (`Count`, `Sum`, `Avg`, `Min`, `Max`), clickable `FormStateStepper`, and one-click `Run workflow` actions.',
+      ),
       h2('v0.16.0: operations, mobile and finance'),
       table(
         ['Feature', 'Module', 'What you get'],
         ['Approval inbox', '`workflows`', 'A workflow step with `action: approval` pauses the run until an approver decides. Approve and reject from `/admin/approvals` or the API.'],
         ['Declarative dashboards', 'core', 'YAML dashboards in `dashboards_dir` (or `admin_app.dashboards`) render KPI cards plus bar, line and donut charts on top of the exact-decimal Aggregate API, filtered by field and role permissions.'],
-        ['Double-entry ledger', '`ledger`', '`ledger_accounts`, `ledger_journals` and `ledger_lines` with exact balances, immutable reversal entries, statements and daily cash reconciliation.'],
+        ['Double-entry ledger', '`ledger`', '`ledger_accounts`, `ledger_journals` and `ledger_lines` with exact balances, immutable reversal entries, statements and daily cash reconciliation (primitive only; tax, e-invoice and bank sync live in external modules).'],
         ['Mobile auth', '`auth`', 'Short-lived JWT access tokens plus rotating, reuse-detected refresh tokens for native apps.'],
         ['Push devices', '`push`', 'One registry for FCM, APNs and Web Push tokens, including a `privacy_mode` toggle and admin revocation of active devices.'],
       ),
@@ -156,7 +167,7 @@ GET  /api/v1/push/devices
 DELETE /api/v1/push/devices/{id}
 POST /api/v1/admin/push/broadcast`),
       note("Mobile clients send the access token as `Authorization: Bearer ...` and never need a CSRF header. Refresh tokens rotate on every use, and a replayed token revokes the whole device family."),
-      h2('v0.15.0: the declarative ERP/CRM layer'),
+      h2('v0.15.0: the declarative ERP-lite / CRM layer'),
       ul(
         "**Master-detail `lines`** with server-computed row totals and parent `rollup` fields in exact fixed-point arithmetic.",
         "**Saved tabs, Kanban and calendar views** (`views.tabs`, `views.kanban`, `views.calendar`) with live badge counts and double-booking protection.",

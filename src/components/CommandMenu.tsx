@@ -17,7 +17,7 @@ const ITEMS: CommandItem[] = [
   { group: 'Product', label: 'AI Agents & Native MCP Server', hint: '/mcp', href: '/mcp' },
   { group: 'Product', label: 'Security Model & Forced Postgres RLS', hint: '/security', href: '/security' },
   { group: 'Product', label: 'Ed25519 Signed Auto-Updates & Rollback', hint: '/updates', href: '/updates' },
-  { group: 'Product', label: 'Integrations & Add-Ons (Stripe, Paddle, SAML, Shippo)', hint: '/integrations', href: '/integrations' },
+  { group: 'Product', label: 'Integrations & Add-Ons (Stripe, Paddle, OIDC, PayTR)', hint: '/integrations', href: '/integrations' },
   { group: 'Compare', label: 'HydroGo vs. Frappe / ERPNext', hint: '/compare/frappe-erpnext', href: '/compare/frappe-erpnext' },
   { group: 'Compare', label: 'HydroGo vs. Odoo Community', hint: '/compare/odoo-community', href: '/compare/odoo-community' },
   { group: 'Compare', label: 'HydroGo vs. Directus', hint: '/compare/directus', href: '/compare/directus' },

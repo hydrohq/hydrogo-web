@@ -6,6 +6,22 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.18.1',
+    date: 'December 16, 2026',
+    highlights: [
+      '**ERP-Lite Positioning & Opt-In Clarity:** Clarified core ERP-lite operational primitives (double-entry ledger primitive vs. external tax/e-invoice modules), YAML `workflows/` as the single workflow source of truth, and Early Access status for enterprise add-on roadmap connectors.',
+      '**Zero-Config Onboarding Docs & `config.example.yaml`:** Documented opt-in module toggles (`workflows`, `ledger`, `push`, `commerce`) cleanly in `config.example.yaml` and replaced stale credential references in `docs/DOCS.md` with first-run setup + Live Admin Sandbox links.',
+    ],
+  },
+  {
+    version: 'v0.18.0',
+    date: 'December 15, 2026',
+    highlights: [
+      '**Compound Filter Builder, Saved Views & Column Picker (`#202`, `#211`):** Added 3-dialect RLS `admin_saved_views` persistence, `contains` filtering, team-shared Saved Views, Column Visibility Picker, `All Workspaces` header switcher, and interactive 13-locale **Editable Dashboard Studio** (sparkline KPIs, multi-series charts, drag-and-drop Edit Cards mode, Add Card drawer, and tabs).',
+      '**Runtime QA Hardening & Starter Presets (`#203`–`#210`):** Enforced action `when` conditions on record forms, emitted record-targeted audit events for revisionless activity timelines, added `--config` to `hydro workflow list/validate`, omitted disabled-module routes from `/api/v1/openapi.json`, exposed every scaffold preset safely, and shipped starter dashboards/workflows across presets.',
+    ],
+  },
+  {
     version: 'v0.17.0',
     date: 'December 15, 2026',
     highlights: [
