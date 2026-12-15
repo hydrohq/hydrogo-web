@@ -117,11 +117,13 @@ cd hydrogo && go build -tags hydrostripe,hydropaddle,hydromeilisearch -o bin/hyd
       code('yaml', `webhooks:
   - id: "n8n-crm-sync"
     url: "https://n8n.example.com/webhook/hydro-events"
-    secret: "\${HYDRO_N8N_WEBHOOK_SECRET}"
     topics:
-      - "content.*.published"
-      - "commerce.order.paid"
-      - "forms.submission.created"`, 'config.yaml'),
+      - "content.created"
+      - "content.updated"
+      - "content.deleted"
+      - "order.created"
+      - "order.paid"`, 'config.yaml'),
+      p("The signing secret is never written in YAML: set `HYDRO_WEBHOOK_SECRET` in the process environment (systemd `EnvironmentFile`, Docker secret, or your PaaS). It is applied to the first configured webhook, and the receiver verifies `X-Hydro-Signature` (also sent as `X-Hydro-Signature-256`): `sha256=HMAC_SHA256(secret, X-Hydro-Timestamp + \".\" + body)`."),
       h2('Inbound Actions (n8n / Zapier / Make → HydroGo)'),
       p('Issue a scoped Service Account API token (`hydro service-account create`) and point any HTTP node at `/api/v1/openapi.json` or `/api/v1/content/{collection}`.'),
     ),

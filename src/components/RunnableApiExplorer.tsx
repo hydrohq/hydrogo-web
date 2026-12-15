@@ -173,35 +173,40 @@ const { data } = await client
     method: 'POST',
     path: '/api/v1/commerce/checkout',
     label: 'Idempotent commerce checkout',
-    summary: 'Atomic 15-minute stock reservation, server-side totals, and transactional outbox event.',
+    summary: 'Atomic 15-minute stock reservation, server-side totals, and transactional outbox event. The cart comes from the member session or cart cookie; idempotency_key is a required JSON field.',
     curl: `curl -sS -X POST "https://cms.example.com/api/v1/commerce/checkout" \\
   -H "Content-Type: application/json" \\
-  -H "Idempotency-Key: chk_9f3c21a0" \\
-  -d '{"cart_id":"crt_01j90a","email":"buyer@example.com","currency":"USD"}'`,
+  -d '{"idempotency_key":"chk_9f3c21a0","guest_name":"Ahmet Yilmaz","guest_email":"buyer@example.com","guest_city":"Istanbul","guest_country":"TR","payment_method":"card"}'`,
     clientCode: `const res = await fetch("https://cms.example.com/api/v1/commerce/checkout", {
   method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    "Idempotency-Key": "chk_9f3c21a0",
-  },
+  headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
-    cart_id: "crt_01j90a",
-    email: "buyer@example.com",
-    currency: "USD",
+    idempotency_key: "chk_9f3c21a0",
+    guest_name: "Ahmet Yilmaz",
+    guest_email: "buyer@example.com",
+    guest_city: "Istanbul",
+    guest_country: "TR",
+    payment_method: "card",
   }),
 });
 const { data } = await res.json();`,
     defaultResponse: {
       data: {
-        order_id: 'ord_01j92m8b',
+        id: 'ord_01j92m8b',
         order_number: 'ORD-2026-0148',
-        status: 'pending_payment',
+        guest_email: 'buyer@example.com',
         currency: 'USD',
         subtotal_cents: 26390,
+        discount_cents: 0,
+        tax_cents: 0,
         shipping_cents: 0,
         total_cents: 26390,
-        reservation_expires_at: '2026-12-01T20:35:00Z',
-        outbox_event: 'commerce.order.created',
+        payment_method: 'card',
+        payment_status: 'pending',
+        fulfillment_status: 'unfulfilled',
+        created_at: '2026-12-01T20:20:00Z',
+        updated_at: '2026-12-01T20:20:00Z',
+        payment: { token: 'cs_test_...', redirect_url: 'https://checkout.stripe.com/c/pay/cs_test_...', method: 'card' },
       },
     },
   },
@@ -214,7 +219,7 @@ const { data } = await res.json();`,
     curl: `curl -sS -X POST "https://cms.example.com/api/v1/mcp" \\
   -H "Authorization: Bearer hyd_tok_..." \\
   -H "Content-Type: application/json" \\
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"schema_get","arguments":{"collection":"articles"}}}'`,
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_content_types","arguments":{}}}'`,
     clientCode: `const mcp = await fetch("https://cms.example.com/api/v1/mcp", {
   method: "POST",
   headers: {
@@ -225,7 +230,7 @@ const { data } = await res.json();`,
     jsonrpc: "2.0",
     id: 1,
     method: "tools/call",
-    params: { name: "schema_get", arguments: { collection: "articles" } },
+    params: { name: "list_content_types", arguments: {} },
   }),
 });`,
     defaultResponse: {
@@ -235,13 +240,19 @@ const { data } = await res.json();`,
         content: [
           {
             type: 'text',
-            text: JSON.stringify({
-              id: 'articles',
-              public: true,
-              realtime: true,
-              access_rules: { list: 'public', read: 'public', create: 'member', update: 'author_id == @auth.id' },
-              fields: ['title', 'slug', 'category', 'body', 'author'],
-            }),
+            text: JSON.stringify([
+              {
+                id: 'articles',
+                label: 'Article',
+                group: 'Editorial',
+                public: true,
+                realtime: false,
+                fields: [
+                  { id: 'title', label: 'Title', kind: 'text', required: true, searchable: true },
+                  { id: 'body', label: 'Body', kind: 'richtext', localized: true },
+                ],
+              },
+            ]),
           },
         ],
       },

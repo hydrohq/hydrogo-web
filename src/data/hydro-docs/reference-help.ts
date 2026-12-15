@@ -98,9 +98,9 @@ export const referenceHelp: DocPage[] = [
     p("HydroGo is software you run yourself on a VPS, container, or shared server. For organizations wanting turnkey managed infrastructure with zero DevOps, Hydro Cloud will provide an official multi-tenant cloud overlay. It is not available yet and is coming soon."),
     h2('Admin'),
     h3('Which languages does the admin support?'),
-    p("English and Turkish today. Each user picks theirs in My Account, and an administrator sets the project default in Site settings. See [Admin interface language](doc:multi-language/admin-language)."),
+    p("13 languages today (`en`, `tr`, `de`, `es`, `fr`, `pt`, `it`, `nl`, `ja`, `zh`, `ko`, `ru`, `ar`, with Arabic RTL). Each user picks theirs in My Account, and an administrator sets the project default in Site settings. See [Admin interface language](doc:multi-language/admin-language)."),
     h3('Can I theme the admin?'),
-    p("The admin follows light, dark or system mode. It is not themeable per project; your public site is entirely yours."),
+    p("The admin follows light, dark or system mode, and you can brand it per project with `admin_theme`: the `default`, `soft-app` and `minimal-rail` presets plus token overrides (`sidebar_bg`, `page_bg`, `card_bg`, `radius`, `font_family`, `force_light`) and an optional `custom_css` file. Your public site stays entirely yours."),
   ),
 
   page(

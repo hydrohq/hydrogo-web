@@ -22,13 +22,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="mt-10 space-y-10 text-sm leading-relaxed text-pb-text dark:text-zinc-300">
       <section>
         <h2 class="text-xl font-bold text-pb-text dark:text-white tracking-tight mb-3">
-          1. Transparent Opt-In Telemetry Policy
+          1. Transparent Opt-Out Telemetry Policy
         </h2>
         <p>
           HydroGo is a software engine built with transparency and data sovereignty in mind.
         </p>
         <div class="surface-card border-l-4 border-l-[#0284c7] mt-4 p-5 text-xs text-pb-text dark:border-l-[#38bdf8] dark:text-zinc-200 space-y-2">
-          <p><strong>Disabled by Default (Strict Opt-In):</strong> Self-hosted HydroGo binaries do <strong>NOT</strong> send telemetry unless an administrator reads the exact JSON payload preview under <strong>Admin → System → System Updates</strong> and explicitly clicks to enable it. Set <code>HYDRO_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to lock telemetry permanently off.</p>
+          <p><strong>On by Default, One Click to Opt Out:</strong> A self-hosted HydroGo binary sends one anonymous install heartbeat per 24 hours. The exact JSON payload is shown under <strong>Admin → System → System Updates</strong>, where one click disables it (optionally deleting stored history). Set <code>HYDRO_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to lock telemetry permanently off, and <code>HYDRO_TELEMETRY=1</code> to force it on.</p>
           <p><strong>What Is Never Sent:</strong> Zero IP addresses, domains, hostnames, emails, customer records, media, or stack traces. Only coarse buckets (version, edition, OS/arch, DB dialect, memory/traffic/5xx buckets, and random anonymous <code>install_id</code> UUID; 2-letter country derived transiently at the edge without storing raw IP). You can disable telemetry and delete your past record in one click.</p>
         </div>
       </section>

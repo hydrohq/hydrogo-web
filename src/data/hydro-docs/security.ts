@@ -69,7 +69,7 @@ export const security: DocSection = {
       ul(
         "**Field Encryption & Key Rotation:** Mark sensitive fields `encrypted: true` (AES-256-GCM) with optional `blind_index: true` for domain-separated exact filters and online key rotation.",
         "**Retention, Legal Holds & DSAR:** Enforce per-collection `retention_days`, exempt individual records with `legal_hold_field`, export GDPR/KVKK DSAR bundles, and mask PII automatically when restoring non-production environments.",
-        "**Data Residency & Compliance Reports:** Configure `residency` (`region`, `country`, `classification`, `data_controller`, `dpo_contact`) and generate live audit-ready JSON/HTML posture reports via `GET /api/v1/admin/compliance` or `hydro compliance report`.",
+        "**Data Residency & Compliance Reports:** Configure `residency` (`country_code`, `region`, `datacenter`, `node_id`, `storage_region`, `backup_region`) and generate live audit-ready JSON/HTML posture reports via `GET /api/v1/admin/compliance` or `hydro compliance report`.",
       ),
     ),
 

@@ -87,7 +87,7 @@ function blockToMarkdown(block: Block): string {
     }
 
     case "diagram": {
-      return `*Architecture Diagram: ${block.name} (Single-binary layout: Embedded SQLite + Memory Buffer + Gin Router + Admin SPA)*\n\n`;
+      return `*Architecture Diagram: ${block.name} (Single-binary layout: Embedded SQLite + Memory Buffer + stdlib net/http Router + Admin SPA)*\n\n`;
     }
 
     default:
@@ -139,10 +139,10 @@ HydroGo is a single-binary application engine written in Go, licensed under Poly
 - [Arda Labs Studio](https://ardalabs.dev/): Engineering studio and creator of HydroGo.
 
 ## Comprehensive Full Text Context for LLMs
-- [Full Documentation (llms-full.txt)](https://hydrogo.dev/llms-full.txt): Complete, unified markdown export containing all 14 HydroGo sections, code samples, REST API tables, YAML schemas, and MCP specifications.
+- [Full Documentation (llms-full.txt)](https://hydrogo.dev/llms-full.txt): Complete, unified markdown export containing all 17 HydroGo sections, code samples, REST API tables, YAML schemas, and MCP specifications.
 
 ## Core & Enterprise Add-on Modules
-- **Core (free to use under PolyForm Shield):** Single-binary executable, SQLite WAL / Postgres RLS / MySQL, REST/SSE & MCP APIs, embedded Svelte 5 admin studio with schema-driven product relation tabs, cart & catalog, Ed25519-signed updates with opt-in auto-updates & 60s health rollback, and transparent opt-in telemetry.
+- **Core (free to use under PolyForm Shield):** Single-binary executable, SQLite WAL / Postgres RLS / MySQL, REST/SSE & MCP APIs, embedded Svelte 5 admin studio with schema-driven product relation tabs, cart & catalog, Ed25519-signed updates with opt-in auto-updates & 60s health rollback, and one-anonymous-ping-per-install telemetry that is on by default and can be switched off (HYDRO_TELEMETRY=0, DO_NOT_TRACK=1, or the Admin toggle).
 - **Enterprise add-on modules (commercial, not included in Core):** Regional payment gateways (PayTR, iyzico, Wire/EFT), multi-carrier shipping connectors (Yurtiçi Kargo, Geliver), fiscal e-invoicing (BizimHesap), SMS/IYS/WhatsApp Business messaging, private signed update gateway, and custom integrations by Arda Labs (contact: info@ardalabs.dev).
 
 ## Documentation Index

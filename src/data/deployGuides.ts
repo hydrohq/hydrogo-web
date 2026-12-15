@@ -138,10 +138,14 @@ hydro serve --ssl=auto --domain api.yourdomain.com`,
         description:
           'Configure S3-compatible media storage so Droplet disk stays small and images convert cleanly to WebP.',
         code: `media:
-  storage: s3
-  s3:
-    endpoint: nyc3.digitaloceanspaces.com
-    bucket: my-hydro-media`,
+  storage_driver: s3
+  s3_endpoint: nyc3.digitaloceanspaces.com
+  s3_bucket: my-hydro-media
+  s3_region: nyc3
+  # secrets can also come from HYDRO_MEDIA_S3_ACCESS_KEY / HYDRO_MEDIA_S3_SECRET_KEY
+  s3_access_key: ""
+  s3_secret_key: ""
+  s3_use_ssl: true`,
       },
     ],
     hardening: [

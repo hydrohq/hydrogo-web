@@ -92,21 +92,26 @@ import InstallTabs from '../components/InstallTabs.astro';
           </div>
           <pre class="overflow-x-auto p-5 font-mono text-xs leading-relaxed"><code>id: articles
 label: Article
-plural: Articles
 group: Editorial
+revisions: true
 fields:
-  - name: title
-    type: string
+  - id: title
+    label: Title
+    kind: text
     required: true
-  - name: slug
-    type: slug
+    searchable: true
+  - id: slug
+    label: Slug
+    kind: text
     unique: true
-  - name: body
-    type: richtext
+  - id: body
+    label: Body
+    kind: richtext
     localized: true
-  - name: category
-    type: relation
-    target: categories</code></pre>
+  - id: category
+    label: Category
+    kind: relation
+    to: categories</code></pre>
         </div>
       </div>
     </section>

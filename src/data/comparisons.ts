@@ -85,7 +85,7 @@ export const comparisons: ComparisonEntry[] = [
       {
         title: 'Import records cleanly with Dry-Run CSV/XLSX',
         detail:
-          'Export DocType rows to XLSX or CSV and validate every row via /_import/dry-run before committing idempotently.',
+          'Export DocType rows to XLSX or CSV and validate every row via POST /_import?dry_run=1 (plus GET /_template for a starter sheet) before committing idempotently to /_import/commit.',
       },
       {
         title: 'Attach specialized Go business logic',
