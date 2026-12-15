@@ -166,7 +166,7 @@ export const changelog: ChangelogEntry[] = [
     highlights: [
       'Schema-driven `ProductRelationTab` for managing product-to-product and custom related collections directly in the product editor.',
       'Built-in un-attended auto-update scheduler (`off` / `patch` / `minor`) with configurable maintenance hours and 6h failure backoff.',
-      'Admin Studio update availability checks, changelog viewer, and transparent opt-in telemetry controls.',
+      'Admin Studio update availability checks, changelog viewer, and transparent anonymous telemetry controls (today on by default and opt-out via Admin or `HYDRO_TELEMETRY=0`).',
     ],
   },
   {

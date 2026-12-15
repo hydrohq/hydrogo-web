@@ -78,7 +78,7 @@ hydro upgrade rollback --yes   # restores .prev binary if needed`),
       h2('Safe opt-in auto-updates & health watchdog'),
       p("Unattended updates are **off by default** (`channel: off`) and can be enabled per-instance from **System → System Updates → Automatic Updates** (or locked via `HYDRO_AUTO_UPDATE=off|patch|minor`):"),
       ul(
-        "**Channels & Release Tracks:** `off` (manual only), `patch` (`0.x.y → 0.x.z`), or `minor`, paired with signed release tracks (`stable`, `beta`, `alpha`) via `update.track` (`v0.15.0+`). Releases marked `auto_update: false` or violating `min_upgrade_from` / `min_go_version` are blocked cleanly.",
+        "**Channels & Release Tracks:** `off` (manual only), `patch` (`0.x.y → 0.x.z`), or `minor`, paired with signed release tracks (`stable`, `beta`, `alpha`) selected in **System → System Updates** or with `HYDRO_UPDATE_TRACK` (there is no `update.track` YAML key; `update:` holds only `manifest_url`, `public_key` and `allow_private_host`) (`v0.15.0+`). Releases marked `auto_update: false` or violating `min_upgrade_from` / `min_go_version` are blocked cleanly.",
         "**Maintenance window & jitter:** Applies only inside the configured local hour window (default `03:00–05:00`) with a random 0–15 minute startup jitter.",
         "**Pre-update backup & 60s health watchdog:** Before restarting, HydroGo takes a pre-migration database snapshot, keeps a `.prev` binary copy, verifies `schema_version` compatibility, and starts a 60s readiness watchdog that automatically rolls back on failure.",
       ),

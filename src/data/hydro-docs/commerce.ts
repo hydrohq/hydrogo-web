@@ -51,24 +51,21 @@ export const commerce: DocSection = {
       h2('Server-Side Price Integrity'),
       warn("The client never specifies prices. When calling `POST /api/v1/commerce/cart/items`, the frontend sends only `{variant_id, quantity}`. HydroGo inspects the database catalog, verifies active promotional rules, and calculates line totals server-side."),
       h2('Idempotent Checkout Example'),
+      p("The cart is resolved from the member session or the anonymous cart cookie, so the checkout body names only the guest contact details and the idempotency key. `idempotency_key` is required and belongs in the JSON body; the `Idempotency-Key` header is used by outbound webhooks and admin mutation actions, not by this endpoint."),
       code('bash', `curl -X POST https://cms.example.com/api/v1/commerce/checkout \\
   -H "Content-Type: application/json" \\
-  -H "Idempotency-Key: 8a7f92b4-5c1e-43a9-b36d-1092837465ab" \\
   -d '{
-    "customer": {
-      "name": "Ahmet Yılmaz",
-      "email": "ahmet@example.com",
-      "phone": "+905551234567"
-    },
-    "shipping_address": {
-      "address_line1": "Büyükdere Cad. No: 122",
-      "city": "İstanbul",
-      "district": "Şişli",
-      "postal_code": "34394",
-      "country": "TR"
-    },
+    "idempotency_key": "8a7f92b4-5c1e-43a9-b36d-1092837465ab",
+    "guest_name": "Ahmet Yılmaz",
+    "guest_email": "ahmet@example.com",
+    "guest_phone": "+905551234567",
+    "guest_address": "Büyükdere Cad. No: 122",
+    "guest_city": "İstanbul",
+    "guest_district": "Şişli",
+    "guest_postal_code": "34394",
+    "guest_country": "TR",
     "payment_method": "card"
-  }'`),
+  }'`, 'POST /api/v1/commerce/checkout'),
       h2('Catalog reads & Admin screens'),
       p("Public product catalog reads use the collection endpoint `GET /api/v1/content/products` (the `products` collection must have `public: true` in its YAML schema). In the admin panel, commerce views live under `/admin/commerce` (orders, products, inventory reservations, discounts, and reconciliation)."),
       h2('Admin Commerce API'),
@@ -130,8 +127,8 @@ bash hydro-stripe/apply.sh ./hydrogo --build
 bash hydro-modules/apply.sh ./hydrogo
 cd ./hydrogo && go build -tags hydromodules,hydrostripe -o bin/hydro ./cmd/hydro`),
       h2('2. Configure Credentials (`config.yaml` or Environment)'),
-      code('yaml', `modules:
-  commerce: true
+      code('yaml', `# modules is a list of enabled module names, never a map
+modules: [core, auth, members, pages, media, site, news, collections, commerce]
 
 stripe:
   secret_key: ""        # Prefer HYDRO_STRIPE_SECRET_KEY in environment / systemd EnvironmentFile

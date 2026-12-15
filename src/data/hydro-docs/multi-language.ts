@@ -81,7 +81,7 @@ const team = await hydro.listContent('team', { locale });`),
       ol(
         "Sign in as an administrator and open **Site settings**.",
         "On the **General** tab, find **Admin language (project default)**.",
-        "Choose **English**, **Türkçe** or **Automatic (browser language)**, then save.",
+        "Choose any of the 13 built-in languages, or **Automatic (browser language)**, then save.",
       ),
       p("The default is used for everyone who has not chosen their own language in My Account. The value is stored in the site setting `admin.default_locale`."),
       table(
@@ -93,7 +93,7 @@ const team = await hydro.listContent('team', { locale });`),
       ol(
         "The signed-in user's own choice in My Account.",
         "Otherwise the project default from Site settings.",
-        "If that is **Automatic**, the language of the browser (`en` or `tr`), and English when the browser language is not supported.",
+        "If that is **Automatic**, the browser's own primary subtag when it matches one of the 13 supported languages, and English otherwise.",
       ),
       h2('For integrators'),
       table(

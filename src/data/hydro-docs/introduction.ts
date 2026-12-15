@@ -117,5 +117,58 @@ export const introduction: DocSection = {
       p("Three kinds of credential work against admin endpoints through the same middleware: a **session cookie** with a CSRF header (the admin SPA), a **Bearer token**, or an **API key**. See [Authentication](doc:rest-api/authentication)."),
       warn("Keep brand names, menus, dates and demo credentials out of the core codebase; they belong in seed data, config or your own frontend. This is a rule contributors follow, and a good habit in your own projects too."),
     ),
+
+    page(
+      'whats-new',
+      'What shipped in v0.15 and v0.16',
+      "The operational primitives and modules added in the two releases behind the current binary, with the modules to enable and the endpoints to call.",
+      p("HydroGo 0.16 keeps the single binary and adds an operations layer: approvals, dashboards, a ledger and mobile clients. Everything below is already in the current release, and every SQL change is an expand-and-contract migration, so `hydro migrate` upgrades older installs in place."),
+      h2('v0.16.0: operations, mobile and finance'),
+      table(
+        ['Feature', 'Module', 'What you get'],
+        ['Approval inbox', '`workflows`', 'A workflow step with `action: approval` pauses the run until an approver decides. Approve and reject from `/admin/approvals` or the API.'],
+        ['Declarative dashboards', 'core', 'YAML dashboards in `dashboards_dir` (or `admin_app.dashboards`) render KPI cards plus bar, line and donut charts on top of the exact-decimal Aggregate API, filtered by field and role permissions.'],
+        ['Double-entry ledger', '`ledger`', '`ledger_accounts`, `ledger_journals` and `ledger_lines` with exact balances, immutable reversal entries, statements and daily cash reconciliation.'],
+        ['Mobile auth', '`auth`', 'Short-lived JWT access tokens plus rotating, reuse-detected refresh tokens for native apps.'],
+        ['Push devices', '`push`', 'One registry for FCM, APNs and Web Push tokens, including a `privacy_mode` toggle and admin revocation of active devices.'],
+      ),
+      h3('Approval endpoints'),
+      code('bash', `GET  /api/v1/admin/approvals             # pending and decided approvals
+GET  /api/v1/admin/approvals/{id}
+POST /api/v1/admin/approvals/{id}/approve
+POST /api/v1/admin/approvals/{id}/reject`),
+      h3('Ledger endpoints'),
+      code('bash', `GET  /api/v1/admin/ledger/accounts
+POST /api/v1/admin/ledger/accounts
+POST /api/v1/admin/ledger/journals
+GET  /api/v1/admin/ledger/journals/{id}
+POST /api/v1/admin/ledger/journals/{id}/reverse
+GET  /api/v1/admin/ledger/accounts/{id}/balance
+GET  /api/v1/admin/ledger/accounts/{id}/statement
+GET  /api/v1/admin/ledger/reconcile`),
+      h3('Mobile auth and push devices'),
+      code('bash', `POST /api/v1/auth/mobile/login      # {email, password, device_id, device_name, platform}
+POST /api/v1/auth/mobile/refresh    # rotating refresh token
+POST /api/v1/auth/mobile/logout
+GET  /api/v1/push/config            # public web push key
+POST /api/v1/push/devices           # register an FCM / APNs / Web Push token
+GET  /api/v1/push/devices
+DELETE /api/v1/push/devices/{id}
+POST /api/v1/admin/push/broadcast`),
+      note("Mobile clients send the access token as `Authorization: Bearer ...` and never need a CSRF header. Refresh tokens rotate on every use, and a replayed token revokes the whole device family."),
+      h2('v0.15.0: the declarative ERP/CRM layer'),
+      ul(
+        "**Master-detail `lines`** with server-computed row totals and parent `rollup` fields in exact fixed-point arithmetic.",
+        "**Saved tabs, Kanban and calendar views** (`views.tabs`, `views.kanban`, `views.calendar`) with live badge counts and double-booking protection.",
+        "**Record and bulk actions, `related_lists` and `amend`** for immutable records that change through `-v2` / `-v3` revisions.",
+        "**Aggregate API** on the public list (`?aggregate=&group_by=&date_trunc=`) and at `GET /api/v1/admin/content/{type}/aggregate`, using exact rational maths.",
+        "**Server-side print engine** (`A4`, `A5`, `80mm`) with an optional PDF sidecar, and dry-run CSV/XLSX import plus downloadable templates.",
+        "**Search synonyms** globally (`search.synonyms`) and per collection (`search_synonyms`), mirrored into SQLite FTS5, PostgreSQL `tsvector`, MySQL `FULLTEXT` and Meilisearch.",
+        "**Field encryption with blind indexes**, retention windows, legal holds, DSAR bundles and non-production PII masking.",
+        "**Residency metadata, compliance reports, an outbound egress firewall and admin network fencing.**",
+        "**Air-gapped update mirrors**, release tracks, plugin SQL migrations, private attachments, `hydro pack`, notification providers with consent checks, and the typed `@hydrohq/client` SDK.",
+      ),
+      tip("Read the [Changelog](https://github.com/hydrohq/hydrogo/blob/main/CHANGELOG.md) for the full list, including the fixes in each patch release."),
+    ),
   ],
 };

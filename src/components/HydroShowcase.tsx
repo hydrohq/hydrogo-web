@@ -78,9 +78,9 @@ fields:
   },
   {
     id: 'mcp',
-    title: 'Native MCP & Opt-In Telemetry',
+    title: 'Native MCP & Transparent Telemetry',
     description:
-      'Connect Claude Code, Cursor, or Codex via stdio or /api/v1/mcp with SHA-256 hash-chained audit logs. Runtime telemetry stays strictly off unless enabled explicitly.',
+      'Connect Claude Code, Cursor, or Codex via stdio or /api/v1/mcp with SHA-256 hash-chained audit logs. Telemetry is one anonymous install ping a day, on by default, off in one click.',
     docHref: '/docs/mcp/overview',
     docLabel: 'MCP agent setup',
     filename: '.cursor/mcp.json',
