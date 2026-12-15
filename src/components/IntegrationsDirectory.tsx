@@ -141,14 +141,14 @@ const INTEGRATIONS: IntegrationItem[] = [
     href: '/docs#integrations/community-addons',
   },
 
-  // Enterprise (Private Commercial - hydro-enterprise)
+  // Enterprise (Early Access / Commercial Roadmap - built on core add-on hooks)
   {
     id: 'saml-sso',
     name: 'SAML 2.0 Enterprise SSO',
     tier: 'Enterprise',
     category: 'Auth & Identity',
-    summary: 'SP metadata, AuthnRequest redirect, RSA-SHA256 assertion verification, and group-to-role mapping for Okta & Entra ID.',
-    badge: 'enterprise_sso',
+    summary: 'Early Access roadmap on core auth add-on hooks: SP metadata, AuthnRequest redirect, RSA-SHA256 verification, and role mapping for Okta & Entra ID.',
+    badge: 'Early Access · enterprise_sso (Core hook ready)',
     href: '/docs#integrations/enterprise-suite',
   },
   {
@@ -156,8 +156,8 @@ const INTEGRATIONS: IntegrationItem[] = [
     name: 'SCIM 2.0 User Provisioning',
     tier: 'Enterprise',
     category: 'Auth & Identity',
-    summary: 'Automated employee onboarding, role updates, and instant session-revoking offboarding via /scim/v2/Users.',
-    badge: 'enterprise_sso',
+    summary: 'Early Access roadmap on core auth add-on hooks: automated onboarding, role updates, and instant session revocation via /scim/v2/Users.',
+    badge: 'Early Access · enterprise_sso (Core hook ready)',
     href: '/docs#integrations/enterprise-suite',
   },
   {
@@ -165,8 +165,8 @@ const INTEGRATIONS: IntegrationItem[] = [
     name: 'SIEM Audit Exporter (Splunk & Datadog)',
     tier: 'Enterprise',
     category: 'Search, Storage & Automation',
-    summary: 'Continuous tamper-evident audit log streaming to Splunk HEC, Datadog Logs, or JSON webhooks.',
-    badge: 'enterprise_sso',
+    summary: 'Early Access roadmap on core audit-sink hooks: tamper-evident audit streaming to Splunk HEC, Datadog Logs, or JSON webhooks.',
+    badge: 'Early Access · enterprise_sso (Core hook ready)',
     href: '/docs#integrations/enterprise-suite',
   },
   {
@@ -174,8 +174,8 @@ const INTEGRATIONS: IntegrationItem[] = [
     name: 'Shippo Global Multi-Carrier',
     tier: 'Enterprise',
     category: 'Shipping & ERP',
-    summary: 'Live rate quotes, label PDFs, cancellations, and tracking webhooks across USPS, UPS, FedEx, and DHL.',
-    badge: 'enterprise_commerce_global',
+    summary: 'Early Access roadmap on core shipping hooks: live rate quotes, label PDFs, cancellations, and tracking webhooks across USPS, UPS, FedEx, and DHL.',
+    badge: 'Early Access · enterprise_commerce_global (Core hook ready)',
     href: '/docs#integrations/enterprise-suite',
   },
   {
@@ -183,8 +183,8 @@ const INTEGRATIONS: IntegrationItem[] = [
     name: 'Stripe Tax (US Sales Tax & EU VAT/OSS)',
     tier: 'Enterprise',
     category: 'Payments & Tax',
-    summary: 'Automated real-time jurisdiction tax calculation and transaction recording at checkout.',
-    badge: 'enterprise_commerce_global',
+    summary: 'Early Access roadmap on core payment/tax hooks: real-time jurisdiction tax calculation and transaction recording at checkout.',
+    badge: 'Early Access · enterprise_commerce_global (Core hook ready)',
     href: '/docs#integrations/enterprise-suite',
   },
   {
@@ -192,8 +192,8 @@ const INTEGRATIONS: IntegrationItem[] = [
     name: 'Xero Accounting & Invoices',
     tier: 'Enterprise',
     category: 'Shipping & ERP',
-    summary: 'OAuth2 token-rotating InvoiceProvider syncing paid orders to Xero with integer-cent accuracy.',
-    badge: 'enterprise_commerce_global',
+    summary: 'Early Access roadmap on core invoice hooks: OAuth2 InvoiceProvider syncing paid orders to Xero with integer-cent accuracy.',
+    badge: 'Early Access · enterprise_commerce_global (Core hook ready)',
     href: '/docs#integrations/enterprise-suite',
   },
   {
@@ -201,8 +201,8 @@ const INTEGRATIONS: IntegrationItem[] = [
     name: 'Twilio Global SMS & WhatsApp',
     tier: 'Enterprise',
     category: 'Email & Messaging',
-    summary: 'International E.164 SMS and WhatsApp Business messaging over Twilio REST API.',
-    badge: 'enterprise_messaging',
+    summary: 'Early Access roadmap on core messaging hooks: international E.164 SMS and WhatsApp Business messaging over Twilio REST API.',
+    badge: 'Early Access · enterprise_messaging (Core hook ready)',
     href: '/docs#integrations/enterprise-suite',
   },
 

@@ -19,7 +19,7 @@ function renderHighlightText(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded border border-[#E4E4E7] bg-[#FAFAFA] px-1.5 py-0.5 font-mono text-[12px] text-[#18181B] dark:border-[#26262A] dark:bg-[#18181B] dark:text-zinc-200"
+          className="break-all rounded border border-[#E4E4E7] bg-[#FAFAFA] px-1.5 py-0.5 font-mono text-[12px] text-[#18181B] dark:border-[#26262A] dark:bg-[#18181B] dark:text-zinc-200"
         >
           {part.slice(1, -1)}
         </code>
@@ -79,7 +79,7 @@ export default function ChangelogList({ initialReleases }: Props) {
                     className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]"
                     aria-hidden="true"
                   />
-                  <span>{renderHighlightText(item)}</span>
+                  <span className="min-w-0 break-words">{renderHighlightText(item)}</span>
                 </li>
               ))}
             </ul>

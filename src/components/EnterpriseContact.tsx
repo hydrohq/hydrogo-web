@@ -134,16 +134,16 @@ export default function EnterpriseContact() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-lg font-semibold text-[#18181B] dark:text-white">Enterprise Add-Ons</h3>
               <span className="rounded-full border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-0.5 text-[11px] font-medium text-[#52525B] dark:border-[#26262A] dark:bg-[#18181B] dark:text-[#A1A1AA]">
-                Not in Core · Commercial
+                Early Access · Commercial Roadmap
               </span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-              Global enterprise compliance, logistics, and regional payment packs maintained separately by ArdaLabs.
+              Production regional packs and Early Access enterprise add-ons built on HydroGo&apos;s compile-time hooks.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-[#18181B] dark:text-zinc-200">
-              <li>SAML 2.0 SSO (Okta, Entra ID), SCIM 2.0 provisioning &amp; SIEM export (Splunk, Datadog)</li>
-              <li>Shippo multi-carrier (USPS/UPS/FedEx/DHL), Stripe Tax &amp; Xero accounting sync</li>
-              <li>Twilio global SMS/WhatsApp + Regional Pack: Turkey (PayTR, iyzico, Shopier, Geliver, BizimHesap)</li>
+              <li><strong>In production (`hydro-modules`):</strong> Regional Pack: Turkey (PayTR, iyzico, Shopier, Geliver, Yurtiçi Kargo, BizimHesap)</li>
+              <li><strong>Early Access (`enterprise_sso`):</strong> SAML 2.0 SSO (Okta, Entra ID), SCIM 2.0 &amp; SIEM export (Splunk, Datadog)</li>
+              <li><strong>Early Access (`enterprise_commerce_global` &amp; messaging):</strong> Shippo, Stripe Tax, Xero sync &amp; Twilio SMS/WhatsApp</li>
               <li>Private signed update gateway &amp; custom architecture rollouts</li>
             </ul>
             <div className="mt-7 flex flex-wrap items-center gap-5">
