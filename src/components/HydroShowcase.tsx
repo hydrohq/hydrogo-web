@@ -25,16 +25,17 @@ const CHAPTERS: Chapter[] = [
     docLabel: 'Content types guide',
     filename: 'content-types/articles.yaml',
     lang: 'yaml',
-    code: `name: articles
-slug: articles
-localized: true
-revisions: true
+    code: `id: articles
+label: Article
+title_field: title
 public: true
+revisions: true
 fields:
-  - { name: title, type: string, required: true }
-  - { name: slug, type: string, unique: true }
-  - { name: summary, type: text }
-  - { name: body, type: richtext }`,
+  - {id: title,    label: Title,    kind: text,     required: true, searchable: true}
+  - {id: slug,     label: Slug,     kind: text,     unique: true}
+  - {id: summary,  label: Summary,  kind: textarea}
+  - {id: body,     label: Body,     kind: richtext, localized: true}
+  - {id: category, label: Category, kind: relation, to: categories}`,
   },
   {
     id: 'commerce',
@@ -45,16 +46,18 @@ fields:
     docLabel: 'Commerce architecture',
     filename: 'content-types/products.yaml',
     lang: 'yaml',
-    code: `name: products
-slug: products
+    code: `id: products
+label: Product
+title_field: title
 public: true
 fields:
-  - { name: title, type: string, required: true }
-  - { name: sku, type: string, unique: true }
-  - { name: price_cents, type: integer, required: true }
-  - name: related_products
-    type: relation
-    target: products
+  - {id: title,      label: Title, kind: text,   required: true, searchable: true}
+  - {id: sku,        label: SKU,   kind: text,   unique: true}
+  - {id: price_cents, label: Price (cents), kind: number, required: true, min: 0}
+  - id: related_products
+    label: Related products
+    kind: relation
+    to: products
     many: true`,
   },
   {
