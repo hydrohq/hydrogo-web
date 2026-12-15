@@ -1,6 +1,6 @@
 ---
 interface RoadmapItem {
-  badge: 'Coming Soon' | 'In Development' | 'Planned';
+  badge: 'Shipped' | 'Coming Soon' | 'In Development' | 'Planned';
   badgeTone: 'cyan' | 'emerald' | 'neutral';
   area: string;
   title: string;
@@ -10,13 +10,13 @@ interface RoadmapItem {
 
 const ROADMAP_ITEMS: RoadmapItem[] = [
   {
-    badge: 'Coming Soon',
-    badgeTone: 'cyan',
+    badge: 'Shipped',
+    badgeTone: 'emerald',
     area: 'Workflows',
     title: 'Visual Workflow & Automation Studio',
     description:
       'Visual node, branch, delay, and approval designer built directly on top of HydroGo durable YAML workflows.',
-    highlights: ['Multi-step branch conditions', 'Human-in-the-loop approvals & live run trace'],
+    highlights: ['Interactive DAG canvas, Draft/Publish & Test-Run trace', 'One-click record triggers & human-in-the-loop approvals'],
   },
   {
     badge: 'In Development',
@@ -97,7 +97,7 @@ function badgeClasses(tone: RoadmapItem['badgeTone']): string {
           Built for ERP, CRM, and custom workflows — what’s shipping next.
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-[#52525B] sm:text-[15px] dark:text-[#A1A1AA]">
-          HydroGo v0.16 ships master-detail lines, Kanban, calendars, exact decimal rollups, durable YAML workflows, approval inboxes, declarative dashboards, a double-entry ledger, and mobile auth with push devices today. Next releases deepen enterprise identity, visual workflow authoring, and multi-org B2B portals.
+          HydroGo v0.17 adds the Visual Workflow Studio, collection KPI strips, exact-decimal table calculators, clickable state steppers, and category-filtered command search on top of durable YAML workflows, approval inboxes, declarative dashboards, and the double-entry ledger. Next releases deepen enterprise identity, curated sector packs, and multi-org B2B portals.
         </p>
       </div>
       <a
