@@ -23,6 +23,7 @@ const ITEMS: CommandItem[] = [
   { group: 'Compare', label: 'HydroGo vs. Directus', hint: '/compare/directus', href: '/compare/directus' },
   { group: 'Compare', label: 'HydroGo vs. Strapi + Medusa', hint: '/compare/strapi-medusa', href: '/compare/strapi-medusa' },
   { group: 'Compare', label: 'HydroGo vs. PocketBase', hint: '/compare/pocketbase', href: '/compare/pocketbase' },
+  { group: 'Compare', label: 'HydroGo vs. Laravel Go', hint: '/compare/laravel-go', href: '/compare/laravel-go' },
   { group: 'Compare', label: 'HydroGo vs. Payload CMS', hint: '/compare/payload', href: '/compare/payload' },
   { group: 'Compare', label: 'HydroGo vs. Go frameworks (Code-First)', hint: '/compare/go-frameworks', href: '/compare/go-frameworks' },
   { group: 'Deploy', label: 'Deploy on Hetzner Cloud', hint: '/deploy/hetzner', href: '/deploy/hetzner' },

@@ -372,6 +372,88 @@ export const comparisons: ComparisonEntry[] = [
     ],
   },
   {
+    slug: 'laravel-go',
+    competitor: 'Laravel Go',
+    shortName: 'Laravel Go',
+    category: 'Code-First Go Framework vs. Turnkey Engine',
+    headline: 'HydroGo vs. Laravel Go',
+    summary:
+      'Compare Laravel’s official net/http code-first Go framework (models, policies, Inertia UI, and code workflows) against a single-binary backend shipping a 13-language Admin Studio, YAML schemas, commerce, and native MCP out of the box.',
+    verdict:
+      'Laravel Go wins when your Go engineers want to build bespoke applications from scratch with idiomatic Go structs, generic queries, Inertia.js views, and code-first durable workflows. HydroGo wins when teams want an instant 13-language Admin Studio, YAML-driven CMS and ERP-lite operations, headless commerce, and database-enforced Postgres RLS without hand-rolling backoffice plumbing.',
+    rows: [
+      {
+        area: 'Architecture & Starting Point',
+        competitor: 'Official Laravel net/http full-stack Go framework where routes, models, and UI are written in Go code',
+        hydrogo: 'Single compiled Go binary ready in 10 seconds with embedded Svelte 5 Admin Studio & OpenAPI 3.1',
+      },
+      {
+        area: 'Admin UI & Backoffice',
+        competitor: 'Build custom admin panels yourself with Inertia.js (React, Vue, or Svelte) in your repo',
+        hydrogo: 'Built-in 13-language Admin Studio with Editable Dashboard Studio, Compound Filters, Saved Views, Kanban, Resource Calendar & Approval Inbox',
+      },
+      {
+        area: 'Data Modeling & Migrations',
+        competitor: 'Plain Go structs with generic model.Query[T]() builders and code-authored migrations',
+        hydrogo: 'Git-reviewable content-types/*.yaml with master-detail lines, exact-decimal *big.Rat rollups & 3-dialect expand-and-contract migrations',
+      },
+      {
+        area: 'Durable Workflows & Approvals',
+        competitor: 'Code-first durable workflows using run.Do, run.Sleep, workflow.Resume, and run.Inbox primitives',
+        hydrogo: 'Declarative workflows/*.yaml (single source of truth) + Visual DAG Studio, built-in /admin/approvals inbox & Go go.handler escape hatch',
+      },
+      {
+        area: 'CMS, Media & Headless Commerce',
+        competitor: 'Write editorial CMS, media transforms, catalogs, carts, and inventory locking yourself',
+        hydrogo: 'Built-in pages, news & WebP/S3 media plus opt-in commerce (delta stock ledger) and opt-in double-entry ledger primitives',
+      },
+      {
+        area: 'Multi-Tenancy & Security Boundaries',
+        competitor: 'Session auth, policies, and database-querying abilities enforced in Go application code',
+        hydrogo: 'RBAC + per-field read_permission/write_permission, PostgreSQL FORCE ROW LEVEL SECURITY, hash-chained audit logs, egress firewall & field encryption',
+      },
+      {
+        area: 'AI Agents & Extensibility',
+        competitor: 'Ships bundled docs and framework skills so coding agents edit, migrate, and recompile Go source',
+        hydrogo: 'Native stdio/HTTP MCP server edits schemas & content live without recompile, plus hydro build Go plugins for bespoke Go logic',
+      },
+      {
+        area: 'Operations & Upgrades',
+        competitor: 'Compile and deploy a standard Go binary alongside your Inertia frontend bundle and DB',
+        hydrogo: 'Zero-config SQLite WAL to Postgres/MySQL, standalone Auto-TLS (--ssl=auto), Ed25519 signed updates & 60s .prev rollback',
+      },
+    ],
+    whenCompetitorWins: [
+      'You are engineering a custom-domain Go application where bespoke business logic and an Inertia.js frontend are the core product.',
+      'Your team loves Laravel conventions—expressive routing, policy classes, queues, and code-first run.Do durable workflows—directly in Go.',
+      'You prefer authoring every database table, query, and admin screen as compiled Go code rather than declarative YAML and an embedded Studio.',
+    ],
+    whenHydroGoWins: [
+      'You want an immediate 13-language Admin Studio, CMS, CRM/ERP-lite operational views, and headless commerce ready on day one.',
+      'Non-engineering operators and editors need a turnkey UI while developers build customer frontends or small Go plugins cleanly.',
+      'Compliance and operations require SQL-enforced Postgres FORCE RLS, tamper-evident audit chains, native MCP, and signed updates with .prev rollback.',
+    ],
+    migrationSteps: [
+      {
+        title: 'Bootstrap the domain preset instead of wiring boilerplate',
+        detail:
+          'Generate your baseline config, starter schemas, dashboards, and approval workflows in one command without writing CRUD handlers.',
+        command: 'hydro new app --preset saas # or erp-lite',
+      },
+      {
+        title: 'Express models and workflows declaratively in YAML',
+        detail:
+          'Capture content types in content-types/*.yaml and durable event/cron automations in workflows/*.yaml (keeping YAML as the single source of truth).',
+      },
+      {
+        title: 'Drop into Go plugins only for bespoke logic',
+        detail:
+          'Use hydro plugin new to register custom routes, Before*/After* hooks, or go.handler workflow steps and compile cleanly via hydro build.',
+        command: 'hydro plugin new billing && hydro build',
+      },
+    ],
+  },
+  {
     slug: 'payload',
     competitor: 'Payload CMS',
     shortName: 'Payload CMS',
