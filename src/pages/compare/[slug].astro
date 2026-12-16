@@ -117,21 +117,21 @@ const { entry } = Astro.props;
         </h2>
         <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {entry.migrationSteps.map((step, idx) => (
-            <div class="surface-card surface-card-hover p-6">
-              <span class="kicker-label">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
-                Step 0{idx + 1}
-              </span>
-              <h3 class="mt-3 text-base font-semibold text-pb-text dark:text-white">
-                {step.title}
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
-                {step.detail}
-              </p>
+            <div class="surface-card surface-card-hover flex flex-col justify-between p-6">
+              <div>
+                <span class="kicker-label">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+                  Step 0{idx + 1}
+                </span>
+                <h3 class="mt-3 text-base font-semibold text-pb-text dark:text-white">
+                  {step.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-pb-hint dark:text-pb-dark-muted">
+                  {step.detail}
+                </p>
+              </div>
               {step.command && (
-                <pre class="mt-4 overflow-x-auto rounded-xl border border-[#26262A] bg-[#111113] px-3.5 py-2.5 font-mono text-xs text-zinc-100">
-                  <code>{step.command}</code>
-                </pre>
+                <pre class="mt-4 whitespace-pre-wrap break-words rounded-xl border border-[#26262A] bg-[#111113] px-3.5 py-2.5 font-mono text-xs leading-relaxed text-zinc-100"><span class="select-none text-[#38bdf8]">$ </span><code>{step.command}</code></pre>
               )}
             </div>
           ))}
