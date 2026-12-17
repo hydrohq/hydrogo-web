@@ -12,7 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
+    "@astrojs/react": "^7.1.10",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "astro": "^7.4.14",
@@ -25,11 +25,11 @@
   },
   "devDependencies": {
     "@types/prismjs": "^1.26.6",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.7.1",
     "postcss": "^8.5.34",
-    "simple-icons": "^16.40.0",
+    "simple-icons": "^16.41.0",
     "typescript": "^5.7.3",
     "wrangler": "^4.171.1"
   }
