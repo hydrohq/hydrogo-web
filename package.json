@@ -12,12 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
+    "@astrojs/react": "^7.1.11",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "astro": "^7.4.14",
-    "lucide-react": "^1.88.0",
-    "motion": "^15.0.1",
+    "astro": "^7.5.3",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
     "prismjs": "^1.30.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -25,12 +25,12 @@
   },
   "devDependencies": {
     "@types/prismjs": "^1.26.6",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.7.1",
     "postcss": "^8.5.34",
-    "simple-icons": "^16.40.0",
+    "simple-icons": "^16.41.0",
     "typescript": "^5.7.3",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.176.2"
   }
 }
