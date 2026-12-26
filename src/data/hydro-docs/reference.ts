@@ -66,6 +66,9 @@ export const reference: DocSection = {
         ['Command', 'What it does'],
         ['`hydro content-type new ID [--dir content-types]`', 'Write a content type skeleton.'],
         ['`hydro content-type validate [--dir content-types]`', 'Validate every content type file.'],
+        ['`hydro verify [--config PATH] [--dir PATH] [--workflows-dir PATH] [--dashboards-dir PATH] [--live] [--strict] [--json]`', 'Run static schema/workflow/dashboard/PII/confirm/state/i18n audits and optional live RBAC, validation, CAS, and state-transition checks (`v0.22.0+`).'],
+        ['`hydro generate tests [--dir PATH] [--out DIR] [--ui] [--check]`', 'Generate Playwright API role-permission specs (and `--ui` smoke/overflow/confirm-gate specs); `--check` exits non-zero on drift (`v0.22.0+`).'],
+        ['`hydro i18n check [--config PATH] [--json] [--strict]`', 'Audit YAML multi-language label, help, placeholder, and confirm coverage across configured locales (`v0.20.0+`).'],
         ['`hydro create-admin --email EMAIL --password-stdin [runtime flags]`', 'Create an admin user; the password is read from stdin.'],
         ['`hydro seed --count=20 --locale=tr|en --clean --confirm-demo [--force-prod] [runtime flags]`', 'Fill a database with demo content. Guarded: refuses production unless forced.'],
         ['`hydro clean --demo [--target demo|staging|production] [--force-prod] [runtime flags]`', 'Remove demo content.'],
@@ -104,6 +107,9 @@ export const reference: DocSection = {
       ),
       h2('Common recipes'),
       code('bash', `hydro validate --config config.yaml
+hydro verify --config config.yaml --live --strict
+hydro generate tests --dir content-types --out e2e/generated --ui --check
+hydro i18n check --config config.yaml --strict
 hydro migrate --config config.yaml && hydro serve --config config.yaml
 hydro test --package ./modules/news/... --timeout 2m
 hydro run --address 0.0.0.0:8090`),

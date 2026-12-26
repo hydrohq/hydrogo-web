@@ -6,6 +6,45 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.22.0',
+    date: 'December 26, 2026',
+    highlights: [
+      '**Exhaustive Live Route Matrix & `confirmguard` (`#235`):** Added `tools/confirmguard` static CI gate enforcing confirmation dialogs on destructive admin mutations, and `TestExhaustiveRouteSecurityAndResilienceMatrix` executing **3,267 real HTTP cases** across **386 live routes × 6 actors** (`anonymous`, `member`, `viewer`, `editor`, `scoped_sa`, `admin`). Fixed two real `500` errors: `POST /auth/me/mfa/enroll` & `/enable` (`ErrMFAUnavailable` → `503`) and `POST /api/v1/admin/media/{id}/ready` (`sql.ErrNoRows` → `404`).',
+      '**`hydro verify` Static+Live Audit & `hydro generate tests --ui/--check` (`#236`):** Added `internal/verify` + `hydro verify [--config] [--dir] [--live] [--strict] [--json]` covering static checks (`security.public_pii`, `ux.danger_without_confirm`, `states.unreachable`, missing i18n) and live API execution (`erp-lite` 76/76, `crm-core` 58/58). Extended `hydro generate tests` with `--ui` Playwright specs, `--check` drift exit, and state-guard tests.',
+      '**Concurrency Invariants, Go Native Fuzzing, 120-Render UI Matrix & Nightly QA (`#237`):** Added `tests/contract/exhaustive_invariants_test.go` (20-way double-entry ledger + 5 reversals, 10-way `Idempotency-Key` storm, 20-way gap-free sequences, 25-way chained audit verification), native Go fuzz targets (`FuzzParseExpr`, `FuzzConfirmPromptYAML`, `FuzzDefinitionYAML` — 228k+ smoke execs, 0 panics), `e2e/journeys/exhaustive-ui-audit.spec.ts` (120 renders across desktop/mobile × light/dark × EN/TR/AR RTL), and `.github/workflows/nightly-qa.yml`.',
+    ],
+  },
+  {
+    version: 'v0.21.0',
+    date: 'December 25, 2026',
+    highlights: [
+      '**Declarative YAML Confirmations (`confirm:`):** Added shorthand (`true`/`false`) and full mapping support (`title`/`titles`, `message`/`messages`, `button`/`buttons`, `style`, `require_text`) on `actions`, `states.transitions`, and `conversions` with strict YAML key validation and typed `requireText` gating across all 13 locales.',
+      '**Semantic Styles, Field UX & `bulk_actions` (`#233`):** Added `style` (`default`/`primary`/`danger`) and localized `labels`, field `help`/`helps`, `placeholder`/`placeholders`, and validated `default` values, `ListBulkToolbar` `bulk_actions` support, and extended `hydro i18n check` auditing.',
+    ],
+  },
+  {
+    version: 'v0.20.1',
+    date: 'December 25, 2026',
+    highlights: [
+      '**Admin Confirmation Guardrails (`#231`):** Added consistent confirmation prompts across 12 unconfirmed admin actions (member disable/enable, workflow toggles/delete, active device/session revokes, OAuth toggle, saved view/attachment/note/tab deletes, demo reset, discount re-enable) across all 13 locales.',
+    ],
+  },
+  {
+    version: 'v0.20.0',
+    date: 'December 25, 2026',
+    highlights: [
+      '**Elevated Admin UI & Responsive 12-Col Dashboards (`#229`):** Refined light/dark surface tokens, full-width responsive views, balanced 12-column declarative dashboard grids with gradient charts and activity heatmap, compact Header `● Demo` pill, `My Week` hub, 4-tab CRM activity timeline (`All`/`Notes`/`History`/`Comms`), calendar resource swimlanes, and radial relation graph.',
+      '**Multi-Language Schemas, `hydro i18n check` & Extension i18n:** Added YAML locale maps across dashboards, content types, and workspaces; database-free `hydro i18n check --strict`; and `registerMessages` / `tKey` / `AdminExtension.messages` across all 13 locales (including Arabic RTL).',
+    ],
+  },
+  {
+    version: 'v0.19.0',
+    date: 'December 25, 2026',
+    highlights: [
+      '**CRM & ERP-Lite Core Primitives (`#223`–`#227`):** Added declarative `conversions:` document chains (`Quote → Order → Delivery → Invoice → Receipt`), record notes/`@mentions`/attachments/follow-up tasks (`202612160001_record_notes`), transactional bulk field edit & atomic record merge (`/_bulk-update`, `/_merge`), unified record communication timeline (`202612160002_notify_outbox_record_ref`), Trial Balance & AR/AP Aging financial statements, and starter packs `examples/packs/crm-core` & `erp-lite`.',
+    ],
+  },
+  {
     version: 'v0.18.1',
     date: 'December 16, 2026',
     highlights: [

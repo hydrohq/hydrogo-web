@@ -21,8 +21,8 @@ const STORIES: StoryRow[] = [
     description:
       'Declare collections, master-detail line items, exact decimal rollups, permissions, and workflows once. HydroGo updates SQLite WAL, PostgreSQL forced RLS, or MySQL tables and mounts lists, Kanban boards, calendars, and print previews automatically.',
     bullets: [
-      'Master-detail lines, exact rational rollups & immutable amend (-v2) workflows',
-      'Hybrid CMS/CRM/ERP workspace switcher, theme presets & zero-glue OpenAPI SDK',
+      'Master-detail lines, conversions: chains & declarative confirm:/require_text YAML UX',
+      '13-language + RTL Studio, My Week hub, 4-tab CRM timeline & calendar swimlanes',
       'Server-enforced field permissions, search synonyms & dry-run CSV/XLSX imports',
     ],
     ctaLabel: 'See how schemas work',
@@ -54,9 +54,9 @@ const STORIES: StoryRow[] = [
     description:
       'Run across strict enterprise networks or single-VPS setups. HydroGo verifies Ed25519 release signatures across stable/beta/alpha tracks or internal file:// mirrors, enforces outbound egress firewalls, and generates live compliance reports.',
     bullets: [
+      'Built-in hydro verify --live, confirmguard, 3,267-case route matrix & Go fuzzing',
       'AES-256-GCM encrypted fields, legal holds, DSAR bundles & CIDR/GeoIP fencing',
       'Pre-update DB snapshots, split-brain schema guards & 60s .prev auto-rollback',
-      'On-premise OpenAI-compatible AI adapters with per-tenant budget ledger',
     ],
     ctaLabel: 'How self-updates work',
     ctaHref: '/updates',
