@@ -66,7 +66,7 @@ export const reference: DocSection = {
         ['Command', 'What it does'],
         ['`hydro content-type new ID [--dir content-types]`', 'Write a content type skeleton.'],
         ['`hydro content-type validate [--dir content-types]`', 'Validate every content type file.'],
-        ['`hydro verify [--config PATH] [--dir PATH] [--workflows-dir PATH] [--dashboards-dir PATH] [--live] [--strict] [--json]`', 'Run static schema/workflow/dashboard/PII/confirm/state/i18n audits and optional live RBAC, validation, CAS, and state-transition checks (`v0.22.0+`).'],
+        ['`hydro verify [--config PATH] [--dir PATH] [--workflows-dir PATH] [--dashboards-dir PATH] [--live] [--strict] [--json]`', 'Run static schema/workflow/dashboard/PII/confirm/state/i18n audits and optional live RBAC, validation, format, CAS, and state-transition checks (`v0.22.0+`, semantic format probes in `v0.23.0+`).'],
         ['`hydro generate tests [--dir PATH] [--out DIR] [--ui] [--check]`', 'Generate Playwright API role-permission specs (and `--ui` smoke/overflow/confirm-gate specs); `--check` exits non-zero on drift (`v0.22.0+`).'],
         ['`hydro i18n check [--config PATH] [--json] [--strict]`', 'Audit YAML multi-language label, help, placeholder, and confirm coverage across configured locales (`v0.20.0+`).'],
         ['`hydro create-admin --email EMAIL --password-stdin [runtime flags]`', 'Create an admin user; the password is read from stdin.'],
