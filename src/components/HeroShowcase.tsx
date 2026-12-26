@@ -223,7 +223,7 @@ export default function HeroShowcase({ initialVersion = 'v0.16.0' }: { initialVe
                   }`}
                 >
                   <Play className="h-3.5 w-3.5" />
-                  <span>Film (1:30)</span>
+                  <span>Film (0:18)</span>
                 </button>
               </div>
 
@@ -273,12 +273,12 @@ export default function HeroShowcase({ initialVersion = 'v0.16.0' }: { initialVe
               </div>
             </div>
 
-            {/* 2. 16-SECOND LAUNCH FILM */}
+            {/* 2. 18-SECOND LAUNCH FILM */}
             <div className={activeTab === 'film' ? 'block' : 'hidden'}>
               <div className="group relative aspect-video bg-[#09090B]">
                 <video
                   ref={videoRef}
-                  src="/video/hydrogo-launch-v023.mp4"
+                  src="/video/hydrogo-promo-v023-fast.mp4"
                   poster="/images/hydrogo-promo-poster.png"
                   muted
                   loop
@@ -292,7 +292,7 @@ export default function HeroShowcase({ initialVersion = 'v0.16.0' }: { initialVe
                   }}
                   onClick={togglePlay}
                   className="block h-full w-full cursor-pointer object-cover"
-                  aria-label="HydroGo 90-second product walkthrough film"
+                  aria-label="HydroGo 18-second product launch film"
                 />
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/15">
