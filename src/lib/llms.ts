@@ -122,12 +122,12 @@ export function generateLlmsTxt(): string {
 
 > The single-binary Go CMS, CRM/ERP-lite primitives, commerce backend, and AI-native application engine.
 
-HydroGo is a single-binary application engine written in Go, licensed under PolyForm Shield 1.0.0. It combines SQLite WAL / PostgreSQL forced RLS / MySQL, declarative YAML content types (with \`confirm:\`/\`require_text\`, \`conversions:\`, \`lines\`, \`views\`), an embedded 13-language (LTR + RTL) Svelte 5 Admin Studio, universal commerce pipelines, built-in verification (\`hydro verify --live\`, \`hydro generate tests --ui --check\`, \`confirmguard\`, Go fuzzing), and a native Model Context Protocol (MCP) server.
+HydroGo is a single-binary application engine written in Go, licensed under PolyForm Shield 1.0.0. It combines SQLite WAL / PostgreSQL forced RLS / MySQL, declarative YAML content types (with \`confirm:\`/\`require_text\`, \`format:\` semantic CRM/ERP fields, \`conversions:\`, \`lines\`, \`views\`), an embedded 13-language (LTR + RTL) Svelte 5 Admin Studio with spreadsheet inline editing (\`PATCH\`), 30-day collection Trash, personal Favorites, and inbound comms timelines, universal commerce pipelines, built-in verification (\`hydro verify --live\`, \`hydro generate tests --ui --check\`, \`confirmguard\`, Go fuzzing), and a native Model Context Protocol (MCP) server.
 
 ## Core URLs
 - [HydroGo Home](https://hydrogo.dev/): Product overview, 3-tab quickstart, live API explorer, benchmarks.
 - [Live Admin Demo](https://hydrogo.dev/demo/): Interactive in-browser Admin Studio sandbox (zero backend required).
-- [Release Changelog](https://hydrogo.dev/changelog): Full release history through v0.22.0.
+- [Release Changelog](https://hydrogo.dev/changelog): Full release history through v0.23.0.
 - [CMS & Schemas](https://hydrogo.dev/cms): Declarative YAML content models, Svelte 5 Studio, SQLite/Postgres/MySQL.
 - [Headless Commerce](https://hydrogo.dev/commerce): Variants, atomic stock holds, coupons, refunds, 0% platform fees.
 - [AI Agents & MCP](https://hydrogo.dev/mcp): Embedded stdio + Streamable HTTP MCP server, OAuth 2.1, agent skills.
@@ -174,7 +174,7 @@ export function generateLlmsFullTxt(): string {
 
 > Official comprehensive technical context for AI assistants, LLMs, and software agents.
 > Source: https://hydrogo.dev
-> Updated: 2026-12-26 (v0.22.0)
+> Updated: 2026-12-26 (v0.23.0)
 
 ================================================================================
 # HYDROGO FRAMEWORK OVERVIEW & ARCHITECTURE

@@ -6,6 +6,17 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: 'v0.23.0',
+    date: 'December 26, 2026',
+    highlights: [
+      '**Semantic CRM/ERP Field Formats (`#240`):** Added `format` (`email`, `phone`, `url` on `text`; `currency`, `percent`, `rating` with 0–5 default bounds on `number`), `currency`, and `currency_field` across schema validation, OpenAPI enrichment, CSV/XLSX import templates, `hydro verify --live` negative probes, Studio modal, and smart table/form rendering (`mailto:`, `tel:`, safe `http(s)` links, copy buttons, star ratings).',
+      '**Spreadsheet Inline Table Editing & `PATCH` API (`#240`–`#241`):** Added `PATCH /api/v1/admin/content/{type}/{id}` (`{"fields": {...}, "version": N}`) with optimistic `version` CAS, `Idempotency-Key`, conditional `read_only_when`, field-level `permission`/`write_permission`, and `Access.Owner` enforcement. Upgraded `ListTableView` with double-click/`Enter`/`F2` cell editing, `Tab`/`Shift+Tab`/arrow grid navigation, 220ms debounced row preview, sticky first data column, and persistent drag-resizable columns.',
+      '**30-Day Collection Soft-Delete (`Trash`, `#241`):** Added 3-dialect RLS migration `202612260001_collection_trash_favorites_comms` and `/api/v1/admin/content-trash/{type}` (`GET`, `POST /{trash_id}/restore`, `DELETE /{trash_id}`) preserving encrypted fields at rest and respecting `on_delete: restrict`, `Access.Owner`, `PeriodLock`, and GDPR retention cleanup, paired with `CollectionTrashModal` guarded by `ConfirmDialog`.',
+      '**Personal Sidebar `Favorites` (`#241`):** Added `/api/v1/admin/favorites` scoped per `(tenant_id, user.ID)` so operators can pin collections, saved views, and records right inside the sidebar.',
+      '**Inbound Comms Ingest & Unified Timeline (`#241`):** Added `POST /api/v1/admin/comms/inbound` with RFC 5322 `"Name <email>"` parsing, auto-matching against `format: email`/`phone` fields, `message_id` deduplication, masked sender display, and unified chronological merging in `Comms` and `All` activity timelines. Also fixed an SQLite nested-audit deadlock on atomic CSV/XLSX imports and `_batch` transactions.',
+    ],
+  },
+  {
     version: 'v0.22.0',
     date: 'December 26, 2026',
     highlights: [
