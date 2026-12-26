@@ -278,7 +278,7 @@ export default function HeroShowcase({ initialVersion = 'v0.16.0' }: { initialVe
               <div className="group relative aspect-video bg-[#09090B]">
                 <video
                   ref={videoRef}
-                  src="/video/hydrogo-promo-v023-fast.mp4"
+                  src="/video/hydrogo-promo-v023-fast.mp4?v=2"
                   poster="/images/hydrogo-promo-poster.png"
                   muted
                   loop
