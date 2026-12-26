@@ -123,6 +123,15 @@ const latestVersion = await getBuildLatestVersion();
                 <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Ed25519-signed release + migration gate + automatic 60s rollback
               </td>
             </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium text-[#18181B] dark:text-white">QA &amp; verification</td>
+              <td class="px-6 py-4 text-[#52525B] dark:text-[#A1A1AA]">
+                <span class="font-mono text-xs mr-1.5 opacity-70">✕</span> Glue external test bots &amp; hope RBAC, forms, or RTL don’t regress
+              </td>
+              <td class="px-6 py-4 text-[#18181B] dark:text-zinc-200">
+                <span class="font-mono text-xs mr-1.5 font-bold text-[#0284c7] dark:text-[#38bdf8]">✓</span> Built-in <code class="font-mono text-xs">hydro verify --live</code>, Playwright UI/API gen, <code class="font-mono text-xs">confirmguard</code> &amp; fuzzing
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
