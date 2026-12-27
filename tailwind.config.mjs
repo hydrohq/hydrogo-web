@@ -7,14 +7,14 @@ export default {
       colors: {
         pb: {
           bg: '#FFFFFF',
-          base: '#FAFAFA',
-          alt1: '#E4E4E7',
-          alt2: '#D4D4D8',
-          alt3: '#A1A1AA',
-          alt4: '#71717A',
-          text: '#18181B',
-          hint: '#52525B',
-          disabled: '#A1A1AA',
+          base: '#F8F9FB',
+          alt1: '#E4E6EC',
+          alt2: '#D4D8E1',
+          alt3: '#A1A6B3',
+          alt4: '#6E7382',
+          text: '#141518',
+          hint: '#525663',
+          disabled: '#A1A6B3',
           // Accessible Go Blue (4.9:1 with white text) + bright cyan for dark accents
           goblue: {
             DEFAULT: '#007699',
@@ -32,11 +32,11 @@ export default {
             subtle: '#EBF7FB',
           },
           dark: {
-            bg: '#09090B',
-            surface: '#111113',
-            card: '#111113',
-            elevated: '#18181B',
-            border: '#26262A',
+            bg: '#0B0B0E',
+            surface: '#121216',
+            card: '#121216',
+            elevated: '#18181D',
+            border: '#25262C',
             text: '#FAFAFA',
             muted: '#A1A1AA',
           },
@@ -44,7 +44,7 @@ export default {
       },
       fontFamily: {
         sans: ['"Geist Variable"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['"Geist Variable"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
         pb: '0 2px 10px -2px rgba(11, 18, 32, 0.06)',

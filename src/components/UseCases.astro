@@ -1,32 +1,119 @@
 ---
 // One backend, four common starting points. Each maps to a `hydro new` preset.
 const cases = [
-  { title: 'Content site', body: 'Pages, news, media and an editor your client can use without you.', preset: 'blog' },
-  { title: 'CRM & Client Ops', body: 'Companies, deals, Kanban boards, activity timelines and role-scoped fields from YAML.', preset: 'crm' },
-  { title: 'ERP & Operations', body: 'Master-detail lines, exact decimal rollups, calendars, print templates and audit trails.', preset: 'erp-lite' },
-  { title: 'Store & Commerce', body: 'Catalog, atomic delta stock ledger, variant pricing, checkout and regional gateways.', preset: 'commerce' },
+  {
+    title: 'Content site',
+    body: 'Pages, news, media and an editor your client can use without you.',
+    preset: 'blog',
+    icon: 'file',
+  },
+  {
+    title: 'CRM & Client Ops',
+    body: 'Companies, deals, Kanban boards, activity timelines and role-scoped fields from YAML.',
+    preset: 'crm',
+    icon: 'layers',
+  },
+  {
+    title: 'ERP & Operations',
+    body: 'Master-detail lines, exact decimal rollups, calendars, print templates and audit trails.',
+    preset: 'erp-lite',
+    icon: 'table',
+  },
+  {
+    title: 'Store & Commerce',
+    body: 'Catalog, atomic delta stock ledger, variant pricing, checkout and regional gateways.',
+    preset: 'commerce',
+    icon: 'bag',
+  },
 ];
 ---
 
-<section class="border-b border-[#E4E4E7] bg-white py-20 lg:py-24 dark:border-[#26262A] dark:bg-[#09090B]" aria-labelledby="use-cases-title">
+<section class="border-b border-[#E4E6EC] bg-white py-20 lg:py-24 dark:border-[#25262C] dark:bg-[#0B0B0E]" aria-labelledby="use-cases-title">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="ink-pill">
-      <span class="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true"></span>
+      <span class="h-1.5 w-1.5 rounded-full bg-[#007699] dark:bg-[#38bdf8]" aria-hidden="true"></span>
       <span>Start from a preset</span>
     </div>
-    <h2 id="use-cases-title" class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.035em] text-[#18181B] sm:text-[2.35rem] sm:leading-[1.1] dark:text-white">
+    <h2 id="use-cases-title" class="mt-4 heading-balance text-3xl font-semibold tracking-[-0.035em] text-[#141518] sm:text-[2.35rem] sm:leading-[1.1] dark:text-white">
       One backend. Start from what you are building.
     </h2>
     <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-sc-in data-sc-stagger="60">
-      {cases.map((item) => (
-        <li class="flex flex-col rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA]/80 p-6 transition-all duration-200 hover:border-[#D4D4D8] hover:bg-white hover:shadow-[0_14px_32px_-20px_rgba(24,24,27,0.14)] dark:border-[#26262A] dark:bg-[#111113] dark:hover:border-[#3F3F46]">
-          <h3 class="text-base font-semibold text-[#18181B] dark:text-white">{item.title}</h3>
-          <p class="mt-2 flex-1 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">{item.body}</p>
-          <code class="mt-5 block overflow-x-auto whitespace-nowrap rounded-lg border border-[#E4E4E7] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[#18181B] dark:border-[#26262A] dark:bg-[#09090B] dark:text-zinc-200">
-            <span class="mr-1.5 select-none text-[#0284c7] dark:text-[#38bdf8]">$</span>hydro new app --preset {item.preset}
-          </code>
-        </li>
-      ))}
+      {cases.map((item) => {
+        const cmd = `hydro new app --preset ${item.preset}`;
+        return (
+          <li class="flex flex-col rounded-2xl border border-[#E4E6EC] bg-[#F8F9FB] p-6 transition-all duration-200 hover:border-[#D4D8E1] hover:bg-white hover:shadow-[0_14px_32px_-20px_rgba(20,21,24,0.14)] dark:border-[#25262C] dark:bg-[#121216] dark:hover:border-[#3F3F46] dark:hover:bg-[#16161B]">
+            <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-xl border border-[#E4E6EC] bg-white text-[#007699] shadow-sm dark:border-[#25262C] dark:bg-[#18181D] dark:text-[#38bdf8]">
+              {item.icon === 'file' && (
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M8 13h8M8 17h5" />
+                </svg>
+              )}
+              {item.icon === 'layers' && (
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+                  <path d="m3 12 9 5 9-5" />
+                  <path d="m3 17 9 5 9-5" />
+                </svg>
+              )}
+              {item.icon === 'table' && (
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M3 9h18M3 15h18M9 3v18" />
+                </svg>
+              )}
+              {item.icon === 'bag' && (
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
+                </svg>
+              )}
+            </div>
+            <h3 class="text-base font-semibold text-[#141518] dark:text-white">{item.title}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-[#525663] dark:text-[#A1A1AA]">{item.body}</p>
+            <div class="mt-5 flex items-center justify-between gap-2 rounded-lg border border-[#E4E6EC] bg-white px-2.5 py-1.5 dark:border-[#25262C] dark:bg-[#0B0B0E]">
+              <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[11px] text-[#141518] dark:text-zinc-200">
+                <span class="mr-1.5 select-none text-[#007699] dark:text-[#38bdf8]">$</span>{cmd}
+              </code>
+              <button
+                type="button"
+                data-copy-preset={cmd}
+                aria-label={`Copy ${cmd}`}
+                class="pressable inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#525663] hover:bg-[#F8F9FB] hover:text-[#141518] dark:text-[#A1A1AA] dark:hover:bg-[#18181D] dark:hover:text-white"
+              >
+                <svg class="copy-icon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <svg class="check-icon hidden h-3.5 w-3.5 text-[#007699] dark:text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </button>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-copy-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy-preset');
+        if (!text || !navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(function () {
+          var copyIcon = btn.querySelector('.copy-icon');
+          var checkIcon = btn.querySelector('.check-icon');
+          if (copyIcon) copyIcon.classList.add('hidden');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+          setTimeout(function () {
+            if (copyIcon) copyIcon.classList.remove('hidden');
+            if (checkIcon) checkIcon.classList.add('hidden');
+          }, 1400);
+        }).catch(function () {});
+      });
+    });
+  })();
+</script>

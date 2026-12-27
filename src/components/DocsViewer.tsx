@@ -540,6 +540,20 @@ export function DocsViewer({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     const syncFromLocation = () => {
       const pathname = window.location.pathname.replace(/\/+$/, '');
       if (pathname.startsWith('/docs/')) {
@@ -630,6 +644,59 @@ export function DocsViewer({
       .filter((sec) => sec.pages.length > 0);
   }, [searchQuery]);
 
+  const sidebarContent = (
+    <>
+      <div className="relative mb-5">
+        <Search className="absolute left-3.5 top-2.5 h-3.5 w-3.5 text-pb-hint" />
+        <input
+          type="text"
+          placeholder="Search documentation..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="w-full rounded-full border border-[#E4E6EC] bg-[#F8F9FB] pl-9 pr-3.5 py-2 text-xs text-pb-text focus:border-[#007699] focus:bg-white focus:outline-none dark:border-[#25262C] dark:bg-[#121216] dark:text-white dark:focus:border-[#38bdf8]"
+        />
+      </div>
+
+      <div className="space-y-6 text-xs pr-2">
+        {filteredSections.map((sec) => {
+          const Icon = SECTION_ICONS[sec.id] || BookOpen;
+          const isSecActive = sec.id === selectedSectionId;
+          return (
+            <div key={sec.id}>
+              <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-pb-hint dark:text-pb-dark-muted mb-2">
+                <Icon className="h-3.5 w-3.5 text-pb-goblue dark:text-pb-cyan" />
+                <span>{sec.title}</span>
+              </div>
+              <ul className="space-y-1 pl-5 border-l border-pb-alt1 dark:border-pb-dark-border">
+                {sec.pages.map((p) => {
+                  const isPageActive = isSecActive && p.id === selectedPageId;
+                  return (
+                    <li key={p.id}>
+                      <a
+                        href={docHref(sec.id, p.id)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavigate(sec.id, p.id);
+                        }}
+                        className={`block w-full text-left py-1.5 px-2.5 rounded-lg transition cursor-pointer text-xs ${
+                          isPageActive
+                            ? 'bg-[#EBF7FB] border border-[#BCE7F5] font-semibold text-[#007699] dark:bg-[#18181D] dark:border-[#25262C] dark:text-[#38bdf8]'
+                            : 'text-pb-hint hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white'
+                        }`}
+                      >
+                        {p.title}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-pb-alt1 pb-4 dark:border-pb-dark-border">
@@ -637,7 +704,10 @@ export function DocsViewer({
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-pb-alt1 text-pb-hint dark:border-pb-dark-border"
+            aria-label={mobileMenuOpen ? 'Close documentation menu' : 'Open documentation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="docs-mobile-drawer"
+            className="pressable lg:hidden flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-pb-alt1 text-pb-hint hover:bg-pb-base hover:text-pb-text dark:border-pb-dark-border dark:text-pb-dark-muted dark:hover:bg-pb-dark-elevated dark:hover:text-white"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -670,70 +740,38 @@ export function DocsViewer({
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-12">
-        <aside
-          className={`lg:col-span-3 ${
-            mobileMenuOpen ? 'fixed inset-0 z-50 bg-white p-6 overflow-y-auto dark:bg-pb-dark-bg' : 'hidden lg:block'
-          }`}
-        >
-          {mobileMenuOpen && (
-            <div className="flex justify-between items-center mb-4 lg:hidden">
-              <span className="font-bold text-sm">Documentation Menu</span>
-              <button type="button" onClick={() => setMobileMenuOpen(false)}>
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-          )}
-
-          <div className="relative mb-5">
-            <Search className="absolute left-3.5 top-2.5 h-3.5 w-3.5 text-pb-hint" />
-            <input
-              type="text"
-              placeholder="Search documentation..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-full border border-[#E4E4E7] bg-[#FAFAFA] pl-9 pr-3.5 py-2 text-xs text-pb-text focus:border-[#0284c7] focus:bg-white focus:outline-none dark:border-[#26262A] dark:bg-[#111113] dark:text-white dark:focus:border-[#38bdf8]"
-            />
+      {/* Animated mobile docs drawer (left edge) */}
+      <div
+        id="docs-mobile-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Documentation menu"
+        aria-hidden={!mobileMenuOpen}
+        data-open={mobileMenuOpen ? 'true' : 'false'}
+        className="docs-drawer fixed inset-0 z-[100] lg:hidden"
+      >
+        <div
+          className="docs-drawer-backdrop fixed inset-0 cursor-pointer bg-black/45 backdrop-blur-[2px]"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+        <aside className="docs-drawer-panel fixed inset-y-0 left-0 z-[101] w-80 max-w-[86vw] overflow-y-auto border-r border-pb-alt1 bg-white p-5 shadow-2xl dark:border-pb-dark-border dark:bg-pb-dark-surface">
+          <div className="mb-4 flex items-center justify-between border-b border-pb-alt1 pb-3.5 dark:border-pb-dark-border">
+            <span className="text-sm font-semibold text-pb-text dark:text-white">Documentation</span>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close documentation menu"
+              className="pressable cursor-pointer rounded-lg p-1.5 text-pb-hint hover:bg-pb-base hover:text-pb-text dark:text-pb-dark-muted dark:hover:bg-pb-dark-elevated dark:hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
           </div>
-
-          <div className="space-y-6 text-xs pr-2">
-            {filteredSections.map((sec) => {
-              const Icon = SECTION_ICONS[sec.id] || BookOpen;
-              const isSecActive = sec.id === selectedSectionId;
-              return (
-                <div key={sec.id}>
-                  <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-pb-hint dark:text-pb-dark-muted mb-2">
-                    <Icon className="h-3.5 w-3.5 text-pb-goblue" />
-                    <span>{sec.title}</span>
-                  </div>
-                  <ul className="space-y-1 pl-5 border-l border-pb-alt1 dark:border-pb-dark-border">
-                    {sec.pages.map((p) => {
-                      const isPageActive = isSecActive && p.id === selectedPageId;
-                      return (
-                        <li key={p.id}>
-                          <a
-                            href={docHref(sec.id, p.id)}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handleNavigate(sec.id, p.id);
-                            }}
-                            className={`block w-full text-left py-1.5 px-2.5 rounded-lg transition cursor-pointer text-xs ${
-                              isPageActive
-                                ? 'bg-[#EBF7FB] border border-[#BCE7F5] font-semibold text-[#007699] dark:bg-[#18181B] dark:border-[#26262A] dark:text-[#38bdf8]'
-                                : 'text-pb-hint hover:text-pb-text dark:text-pb-dark-muted dark:hover:text-white'
-                            }`}
-                          >
-                            {p.title}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+          {sidebarContent}
         </aside>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-12">
+        <aside className="hidden lg:col-span-3 lg:block">{sidebarContent}</aside>
 
         <article className="lg:col-span-9 min-w-0">
           <div className="border-b border-pb-alt1 pb-6 dark:border-pb-dark-border">

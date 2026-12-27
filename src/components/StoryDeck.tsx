@@ -10,6 +10,7 @@ interface StoryRow {
   ctaHref: string;
   image: string;
   imageAlt: string;
+  windowPath: string;
   reverse?: boolean;
 }
 
@@ -27,8 +28,9 @@ const STORIES: StoryRow[] = [
     ],
     ctaLabel: 'See how schemas work',
     ctaHref: '/cms',
-    image: '/images/art-story-schema.jpg',
-    imageAlt: 'Isometric diagram of a YAML schema compiling into database cylinders, Studio UI, and REST endpoints',
+    image: '/images/studio-dashboard.webp',
+    imageAlt: 'HydroGo Admin Studio dashboard compiling YAML schemas into live views',
+    windowPath: '/admin/dashboard',
   },
   {
     num: '02',
@@ -43,8 +45,9 @@ const STORIES: StoryRow[] = [
     ],
     ctaLabel: 'Explore Commerce Core',
     ctaHref: '/commerce',
-    image: '/images/art-story-commerce.jpg',
-    imageAlt: 'Isometric diagram showing product variant cubes passing through a lock shield into a verified order card',
+    image: '/images/studio-crm-spreadsheet.webp',
+    imageAlt: 'HydroGo Admin Studio spreadsheet view for orders, stock, and line items',
+    windowPath: '/admin/content/orders',
     reverse: true,
   },
   {
@@ -60,21 +63,22 @@ const STORIES: StoryRow[] = [
     ],
     ctaLabel: 'How self-updates work',
     ctaHref: '/updates',
-    image: '/images/art-story-updates.jpg',
-    imageAlt: 'Isometric diagram showing an Ed25519 signed binary passing a health pulse check with a rollback rail',
+    image: '/images/studio-mcp-ai.webp',
+    imageAlt: 'HydroGo Admin Studio MCP control plane and AI audit view',
+    windowPath: '/admin/mcp',
   },
 ];
 
 export default function StoryDeck() {
   return (
-    <section className="border-b border-[#E4E4E7] bg-[#FAFAFA] py-20 lg:py-24 dark:border-[#26262A] dark:bg-[#111113]">
+    <section className="border-b border-[#E4E6EC] bg-[#F8F9FB] py-20 lg:py-24 dark:border-[#25262C] dark:bg-[#121216]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <div className="ink-pill">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#007699] dark:bg-[#38bdf8]" aria-hidden="true" />
             <span>Follow a deploy</span>
           </div>
-          <h2 className="mt-4 heading-balance text-3xl font-semibold tracking-[-0.035em] text-[#18181B] sm:text-[2.35rem] sm:leading-[1.1] dark:text-white">
+          <h2 className="mt-4 heading-balance text-3xl font-semibold tracking-[-0.035em] text-[#141518] sm:text-[2.35rem] sm:leading-[1.1] dark:text-white">
             Three things running the second you boot HydroGo.
           </h2>
         </div>
@@ -86,22 +90,22 @@ export default function StoryDeck() {
               data-sc-act="flow"
               className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 lg:gap-14"
             >
-              <div className={story.reverse ? 'md:col-span-6 md:order-2' : 'md:col-span-6'} data-sc-in>
-                <div className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0284c7] dark:text-[#38bdf8]">
+              <div className={story.reverse ? 'md:col-span-5 md:order-2' : 'md:col-span-5'}>
+                <div className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#007699] dark:text-[#38bdf8]">
                   {story.num} · {story.eyebrow}
                 </div>
-                <h3 className="mt-3 heading-balance text-2xl font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[2rem] sm:leading-[1.12] dark:text-white">
+                <h3 className="mt-3 heading-balance text-2xl font-semibold tracking-[-0.03em] text-[#141518] sm:text-[2rem] sm:leading-[1.12] dark:text-white">
                   {story.title}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#52525B] sm:text-[15px] dark:text-[#A1A1AA]">
+                <p className="mt-4 text-sm leading-relaxed text-[#525663] sm:text-[15px] dark:text-[#A1A1AA]">
                   {story.description}
                 </p>
 
-                <ul className="mt-6 space-y-2.5 text-sm text-[#18181B] dark:text-zinc-200">
+                <ul className="mt-6 space-y-2.5 text-sm text-[#141518] dark:text-zinc-200">
                   {story.bullets.map((b) => (
                     <li key={b} className="flex items-start gap-2.5">
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#0284c7] dark:text-[#38bdf8]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#007699] dark:text-[#38bdf8]"
                         aria-hidden="true"
                       />
                       <span>{b}</span>
@@ -112,7 +116,7 @@ export default function StoryDeck() {
                 <div className="mt-7">
                   <a
                     href={story.ctaHref}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0284c7] transition-colors hover:text-[#0369a1] dark:text-[#38bdf8]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#007699] transition-colors hover:text-[#00617E] dark:text-[#38bdf8]"
                   >
                     <span>{story.ctaLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -120,20 +124,29 @@ export default function StoryDeck() {
                 </div>
               </div>
 
-              <div className={story.reverse ? 'md:col-span-6 md:order-1' : 'md:col-span-6'}>
+              <div className={story.reverse ? 'md:col-span-7 md:order-1' : 'md:col-span-7'}>
                 <div
-                  data-sc-reveal="up"
-                  data-sc-reveal-at="0.05 0.42"
-                  className="rounded-[22px] border border-[#E4E4E7] bg-white/90 p-2 shadow-[0_18px_42px_-24px_rgba(24,24,27,0.14)] dark:border-[#26262A] dark:bg-[#18181B]/80"
+                  className="rounded-[20px] border border-[#E4E6EC] bg-white p-1.5 shadow-[0_18px_42px_-24px_rgba(20,21,24,0.16)] dark:border-[#25262C] dark:bg-[#18181D]"
                 >
-                  <div className="overflow-hidden rounded-[14px] border border-black/[0.06] dark:border-white/10">
+                  <div className="overflow-hidden rounded-[14px] border border-black/[0.06] bg-white dark:border-white/10 dark:bg-[#0B0B0E]">
+                    <div className="flex items-center justify-between border-b border-[#E4E6EC] bg-[#F8F9FB] px-3.5 py-2 dark:border-[#25262C] dark:bg-[#121216]">
+                      <div className="flex items-center gap-1.5" aria-hidden="true">
+                        <span className="h-2 w-2 rounded-full bg-[#D4D8E1] dark:bg-[#32333D]" />
+                        <span className="h-2 w-2 rounded-full bg-[#D4D8E1] dark:bg-[#32333D]" />
+                        <span className="h-2 w-2 rounded-full bg-[#D4D8E1] dark:bg-[#32333D]" />
+                      </div>
+                      <span className="font-mono text-[11px] text-[#525663] dark:text-[#A1A1AA]">
+                        {story.windowPath}
+                      </span>
+                      <span className="w-8" aria-hidden="true" />
+                    </div>
                     <img
                       src={story.image}
                       alt={story.imageAlt}
-                      width={1200}
-                      height={900}
+                      width={2000}
+                      height={1069}
                       className="block h-auto w-full dark:opacity-95"
-                      loading="lazy"
+                      loading="eager"
                     />
                   </div>
                 </div>

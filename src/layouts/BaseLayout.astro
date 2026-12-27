@@ -92,7 +92,7 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
       Skip to main content
     </a>
 
-    <header class="sticky top-0 z-50 border-b border-pb-alt1/90 bg-white/95 backdrop-blur-sm [transform:translate3d(0,0,0)] [backface-visibility:hidden] dark:border-pb-dark-border dark:bg-pb-dark-bg/95">
+    <header class="sticky top-0 z-50 border-b border-pb-alt1/90 bg-white/85 backdrop-blur-md [transform:translate3d(0,0,0)] [backface-visibility:hidden] dark:border-pb-dark-border dark:bg-[#0B0B0E]/85">
       <div class="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href="/" class="flex items-center gap-2.5 shrink-0">
           <img src="/images/hydrogo-icon.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" />
@@ -132,7 +132,9 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
               id="product-mega-menu"
               role="region"
               aria-label="Product navigation"
-              class="hidden absolute left-0 top-full pt-2 z-50 w-[min(44rem,calc(100vw-2rem))]"
+              aria-hidden="true"
+              data-open="false"
+              class="mega-menu-panel absolute left-0 top-full pt-2 z-50 w-[min(44rem,calc(100vw-2rem))]"
             >
               <div class="ink-card-sm bg-white p-5 dark:bg-pb-dark-surface dark:shadow-[0_24px_60px_-18px_rgba(0,0,0,0.75)]">
                 <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
@@ -437,22 +439,28 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
-      class="fixed inset-0 z-[100] hidden"
+      aria-hidden="true"
+      data-open="false"
+      class="mobile-drawer fixed inset-0 z-[100]"
     >
-      <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/55 backdrop-blur-sm cursor-pointer"></div>
-      <div class="fixed inset-y-0 right-0 z-[101] flex w-72 max-w-[85vw] flex-col justify-between overflow-y-auto border-l border-pb-alt1 bg-white p-5 text-pb-text shadow-2xl dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-pb-dark-text">
+      <div id="mobile-sidebar-backdrop" class="mobile-drawer-backdrop fixed inset-0 bg-black/45 backdrop-blur-[2px] cursor-pointer"></div>
+      <div
+        id="mobile-sidebar-panel"
+        inert
+        class="mobile-drawer-panel fixed inset-y-0 right-0 z-[101] flex w-80 max-w-[86vw] flex-col justify-between overflow-y-auto border-l border-pb-alt1 bg-white p-5 text-pb-text shadow-2xl dark:border-pb-dark-border dark:bg-pb-dark-surface dark:text-pb-dark-text"
+      >
         <div>
           <div class="flex items-center justify-between border-b border-pb-alt1 pb-4 dark:border-pb-dark-border">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5">
               <img src="/images/hydrogo-icon.svg" alt="" width="24" height="24" class="h-6 w-6 rounded-md" />
-              <span class="text-sm font-semibold">
+              <span class="text-[15px] font-semibold tracking-[-0.02em]">
                 Hydro<span class="text-pb-goblue dark:text-pb-cyan">Go</span>
               </span>
             </div>
             <button
               type="button"
               id="mobile-sidebar-close"
-              class="pressable rounded-md p-1.5 text-pb-hint hover:bg-pb-base hover:text-pb-text dark:text-pb-dark-muted dark:hover:bg-pb-dark-elevated dark:hover:text-white cursor-pointer"
+              class="pressable rounded-lg p-1.5 text-pb-hint hover:bg-pb-base hover:text-pb-text dark:text-pb-dark-muted dark:hover:bg-pb-dark-elevated dark:hover:text-white cursor-pointer"
               aria-label="Close navigation menu"
             >
               <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -460,24 +468,83 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
               </svg>
             </button>
           </div>
-          <nav aria-label="Mobile" class="mt-5 space-y-1 text-sm font-medium">
-            <a href="/" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Home</a>
-            <a href="/cms" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">CMS &amp; Schemas</a>
-            <a href="/commerce" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Headless Commerce</a>
-            <a href="/mcp" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">AI Agents &amp; MCP</a>
-            <a href="/integrations" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Integrations</a>
-            <a href="/security" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Security &amp; RLS</a>
-            <a href="/updates" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Signed Auto-Updates</a>
-            <a href="/compare" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Compare</a>
-            <a href="/deploy" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Deploy Guides</a>
-            <a href="/docs" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Docs</a>
-            <a href="/blog" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Engineering Notes</a>
-            <a href="/changelog" class="block rounded-lg px-3 py-2 text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated">Changelog</a>
-            <a href="https://github.com/hydrohq/hydrogo" target="_blank" rel="noreferrer" class="block rounded-lg px-3 py-2 text-pb-hint hover:bg-pb-base dark:text-pb-dark-muted dark:hover:bg-pb-dark-elevated">GitHub</a>
+          <nav aria-label="Mobile" class="mt-5 space-y-5 text-[13.5px] font-medium">
+            <div>
+              <div class="px-3 pb-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-pb-hint dark:text-pb-dark-muted">
+                Product
+              </div>
+              <div class="space-y-0.5">
+                {[
+                  { href: '/', label: 'Home' },
+                  { href: '/cms', label: 'CMS & Schemas' },
+                  { href: '/commerce', label: 'Headless Commerce' },
+                  { href: '/mcp', label: 'AI Agents & MCP' },
+                  { href: '/integrations', label: 'Integrations' },
+                  { href: '/security', label: 'Security & RLS' },
+                  { href: '/updates', label: 'Signed Auto-Updates' },
+                ].map((item) => {
+                  const isActive = item.href === '/' ? normalizedPath === '/' : normalizedPath.startsWith(item.href);
+                  return (
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      class={`pressable flex items-center justify-between rounded-lg px-3 py-2 ${
+                        isActive
+                          ? 'bg-pb-goblue-subtle text-pb-goblue font-semibold dark:bg-[#18181D] dark:text-[#38bdf8]'
+                          : 'text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && <span class="h-1.5 w-1.5 rounded-full bg-pb-goblue dark:bg-[#38bdf8]" aria-hidden="true" />}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div class="border-t border-pb-alt1 pt-4 dark:border-pb-dark-border">
+              <div class="px-3 pb-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-pb-hint dark:text-pb-dark-muted">
+                Resources
+              </div>
+              <div class="space-y-0.5">
+                {[
+                  { href: '/compare', label: 'Compare' },
+                  { href: '/deploy', label: 'Deploy Guides' },
+                  { href: '/docs', label: 'Docs' },
+                  { href: '/blog', label: 'Engineering Notes' },
+                  { href: '/changelog', label: 'Changelog' },
+                ].map((item) => {
+                  const isActive = normalizedPath.startsWith(item.href);
+                  return (
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      class={`pressable flex items-center justify-between rounded-lg px-3 py-2 ${
+                        isActive
+                          ? 'bg-pb-goblue-subtle text-pb-goblue font-semibold dark:bg-[#18181D] dark:text-[#38bdf8]'
+                          : 'text-pb-text hover:bg-pb-base dark:text-pb-dark-text dark:hover:bg-pb-dark-elevated'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && <span class="h-1.5 w-1.5 rounded-full bg-pb-goblue dark:bg-[#38bdf8]" aria-hidden="true" />}
+                    </a>
+                  );
+                })}
+                <a
+                  href="https://github.com/hydrohq/hydrogo"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="pressable flex items-center justify-between rounded-lg px-3 py-2 text-pb-hint hover:bg-pb-base hover:text-pb-text dark:text-pb-dark-muted dark:hover:bg-pb-dark-elevated dark:hover:text-white"
+                >
+                  <span>GitHub</span>
+                  <span aria-hidden="true" class="text-xs opacity-60">↗</span>
+                </a>
+              </div>
+            </div>
           </nav>
         </div>
         <div class="mt-6 border-t border-pb-alt1 pt-4 dark:border-pb-dark-border">
-          <a href="/demo/" class="pb-btn pb-btn-primary w-full text-center">Live Demo</a>
+          <a href="/demo/" class="pb-btn pb-btn-primary w-full text-center">Live Demo →</a>
         </div>
       </div>
     </div>
@@ -486,6 +553,7 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
       (function () {
         var toggleBtn = document.getElementById('mobile-nav-toggle');
         var drawer = document.getElementById('mobile-sidebar-drawer');
+        var panel = document.getElementById('mobile-sidebar-panel');
         var backdrop = document.getElementById('mobile-sidebar-backdrop');
         var closeBtn = document.getElementById('mobile-sidebar-close');
         var themeBtn = document.getElementById('theme-toggle-btn');
@@ -498,7 +566,8 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
 
         function setMegaMenu(open) {
           if (!menuPanel || !menuTrigger) return;
-          menuPanel.classList.toggle('hidden', !open);
+          menuPanel.setAttribute('data-open', open ? 'true' : 'false');
+          menuPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
           menuTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
           if (menuChevron) {
             menuChevron.style.transform = open ? 'rotate(180deg)' : '';
@@ -508,7 +577,7 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
         if (menuWrap && menuTrigger && menuPanel) {
           menuTrigger.addEventListener('click', function (e) {
             e.stopPropagation();
-            var isOpen = !menuPanel.classList.contains('hidden');
+            var isOpen = menuPanel.getAttribute('data-open') === 'true';
             setMegaMenu(!isOpen);
           });
           menuWrap.addEventListener('mouseenter', function () {
@@ -546,17 +615,27 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
 
         function openDrawer() {
           if (!drawer) return;
-          drawer.classList.remove('hidden');
+          drawer.setAttribute('data-open', 'true');
+          drawer.setAttribute('aria-hidden', 'false');
+          if (panel) panel.removeAttribute('inert');
           document.body.style.overflow = 'hidden';
           if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
-          if (closeBtn) closeBtn.focus();
+          if (closeBtn) {
+            requestAnimationFrame(function () {
+              closeBtn.focus();
+            });
+          }
         }
         function closeDrawer() {
           if (!drawer) return;
-          drawer.classList.add('hidden');
+          var wasOpen = drawer.getAttribute('data-open') === 'true';
+          drawer.setAttribute('data-open', 'false');
+          drawer.setAttribute('aria-hidden', 'true');
+          if (panel) panel.setAttribute('inert', '');
           document.body.style.overflow = '';
           if (toggleBtn) {
             toggleBtn.setAttribute('aria-expanded', 'false');
+            if (wasOpen) toggleBtn.focus();
           }
         }
         if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
@@ -565,15 +644,20 @@ const isProduct = ['/cms', '/commerce', '/mcp', '/security', '/updates'].some((p
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             setMegaMenu(false);
-            if (drawer && !drawer.classList.contains('hidden')) {
+            if (drawer && drawer.getAttribute('data-open') === 'true') {
               closeDrawer();
-              if (toggleBtn) toggleBtn.focus();
             }
           }
         });
         if (drawer) {
           drawer.querySelectorAll('nav a').forEach(function (link) {
-            link.addEventListener('click', closeDrawer);
+            link.addEventListener('click', function () {
+              drawer.setAttribute('data-open', 'false');
+              drawer.setAttribute('aria-hidden', 'true');
+              if (panel) panel.setAttribute('inert', '');
+              document.body.style.overflow = '';
+              if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+            });
           });
         }
       })();
