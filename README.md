@@ -38,5 +38,5 @@ Contributions to documentation, typos, guides, and site fixes are welcome via pu
 
 ## License
 
-This website and documentation repository is licensed under the [MIT License](./LICENSE).
+The **source code** of this website repository is licensed under the [MIT License](./LICENSE). Brand assets, logos, product screenshots, promotional video, and written content are all rights reserved by Arda Özyıldırım (https://github.com/ardaozyildirim); third-party assets retain their own licenses (see [LICENSE](./LICENSE)).
 The HydroGo core engine (`hydrohq/hydrogo`) is licensed separately under the [PolyForm Shield License 1.0.0](https://github.com/hydrohq/hydrogo/blob/main/LICENSE).
