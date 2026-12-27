@@ -1,6 +1,27 @@
+## Scope
+
+The MIT License below applies **only to the website source code** in this repository (Astro, TypeScript/TSX, CSS, and configuration files).
+
+**Not covered (All rights reserved — © 2026 Arda Özyıldırım (https://github.com/ardaozyildirim)):**
+- The HydroGo name, logos, and icons (`public/favicon.svg`, `public/og.png`, `public/images/hydrogo-*`).
+- Product screenshots and artwork (`public/images/*.png`, `public/images/*.webp`, `public/images/*.jpg`, excluding `public/images/gophers/`).
+- The promotional video and poster (`public/video/`, `public/images/hydrogo-promo-poster.png`).
+- Written documentation, blog, changelog, and marketing copy (`src/pages/**` and prose under `src/data/**`).
+
+Using, copying, or redistributing any of the items listed above requires prior written permission from the copyright holder.
+
+**Third-party assets keep their own licenses:**
+- Inter fonts in `public/fonts/` — SIL Open Font License 1.1.
+- Go gopher artwork in `public/images/gophers/` — originally designed by Renée French, licensed under CC BY 4.0.
+- Vendor scripts under `public/vendor/`.
+
+**Embedded demo:** `public/demo/` is a static build of the HydroGo admin interface and is governed separately by the HydroGo core PolyForm Shield License 1.0.0 (<https://github.com/hydrohq/hydrogo/blob/main/LICENSE>).
+
+---
+
 MIT License
 
-Copyright (c) 2026 HydroGo
+Copyright (c) 2026 Arda Özyıldırım (https://github.com/ardaozyildirim)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
